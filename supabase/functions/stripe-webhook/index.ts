@@ -14,8 +14,12 @@
 // Platby bez client_reference_id (např. Lucčiny jógové platby na stejném
 // Stripe účtu) funkce jen přeskočí.
 //
+// Po odemčení: zapíše platbu do tabulky payments (supabase/payments_table.sql)
+// a pošle rodiči uvítací e-mail přes Resend (jen jednou na platbu).
+//
 // Tajné hodnoty (Supabase → Edge Functions → Secrets):
 //   STRIPE_WEBHOOK_SECRET — vložila Zdeny 27. 11. 2026
+//   RESEND_API_KEY — už existuje kvůli offer-notify; bez něj mail jen nepůjde
 // SUPABASE_URL a SUPABASE_SERVICE_ROLE_KEY dodá Supabase sám.
 //
 // "Verify JWT" musí být u této funkce VYPNUTÉ (volá ji Stripe, ne přihlášený člověk).
@@ -101,8 +105,157 @@ Deno.serve(async (req) => {
   }
 
   console.log('Členství odemčeno přes Stripe:', userId, session.id, session.amount_total, session.currency)
-  return json({ received: true, unlocked: true })
+
+  // E-mail rodiče: ten, kterým se přihlašuje do appky; kdyby chyběl, ten ze Stripu.
+  const { data: authData } = await admin.auth.admin.getUserById(userId)
+  const email = authData?.user?.email ?? session.customer_details?.email ?? null
+
+  // Zápis platby do tabulky payments. Stripe občas stejnou zprávu pošle znovu —
+  // provider_ref je unikátní, takže druhý zápis se tiše přeskočí a mail nepůjde dvakrát.
+  const { data: inserted, error: payErr } = await admin
+    .from('payments')
+    .upsert(
+      {
+        user_id: userId,
+        email,
+        amount_cents: session.amount_total ?? null,
+        currency: session.currency ?? null,
+        provider: 'stripe',
+        provider_ref: session.id,
+      },
+      { onConflict: 'provider_ref', ignoreDuplicates: true },
+    )
+    .select('id')
+
+  if (payErr) {
+    // Členství je odemčené i tak; jen se nepovedl záznam (např. chybí tabulka).
+    console.error('Zápis do payments selhal:', payErr.message)
+    return json({ received: true, unlocked: true, recorded: false })
+  }
+  if (!inserted || inserted.length === 0) {
+    console.log('Platba už zapsaná dřív, mail neposílám znovu:', session.id)
+    return json({ received: true, unlocked: true, duplicate: true })
+  }
+
+  const sent = email ? await sendWelcomeEmail(email) : false
+  if (sent) await admin.from('payments').update({ welcome_sent: true }).eq('id', inserted[0].id)
+
+  return json({ received: true, unlocked: true, recorded: true, welcome_sent: sent })
 })
+
+// ---------------------------------------------------------------------------
+// Uvítací e-mail po zaplacení (Resend; klíč RESEND_API_KEY už je v Secrets
+// kvůli offer-notify / request-notify). Bez klíče se mail jen přeskočí.
+// ---------------------------------------------------------------------------
+const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? ''
+const SITE = 'https://raisingamsterdam.com'
+const FROM = 'RaisingAmsterdam <raisingamsterdam@raisingsmall.com>'
+const REPLY_TO = 'raisingamsterdam.info@gmail.com'
+
+async function sendWelcomeEmail(to: string) {
+  if (!RESEND_API_KEY) {
+    console.warn('RESEND_API_KEY chybí — uvítací mail neodešel')
+    return false
+  }
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: FROM,
+        to: [to],
+        reply_to: REPLY_TO,
+        subject: "You're a member of RaisingAmsterdam — thank you!",
+        html: welcomeHtml(),
+        text: welcomeText(),
+      }),
+    })
+    if (!r.ok) console.error('Resend chyba:', r.status, await r.text())
+    else console.log('Uvítací mail odeslán')
+    return r.ok
+  } catch (e) {
+    console.error('Uvítací mail selhal:', String(e))
+    return false
+  }
+}
+
+const STEPS = [
+  {
+    title: 'Message babysitters on WhatsApp',
+    text: 'Open any babysitter or local service and tap the WhatsApp button. Contact is unlocked for you now.',
+    link: `${SITE}/listings`,
+    cta: 'Browse babysitters',
+  },
+  {
+    title: 'Post what you need',
+    text: 'Tell us the day, the time and your area. Babysitters reply to you, and you can message them directly.',
+    link: `${SITE}/families/new`,
+    cta: 'Post a request',
+  },
+  {
+    title: 'Send an SOS when it is urgent',
+    text: 'Sick day, late meeting, sudden plans? An SOS pings every babysitter who has alerts on, right away.',
+    link: `${SITE}/sos`,
+    cta: 'See how SOS works',
+  },
+]
+
+function welcomeText() {
+  return (
+    `Thank you, and welcome to RaisingAmsterdam!\n\n` +
+    `Your membership is active. You paid once, so there is no subscription and nothing renews.\n\n` +
+    STEPS.map((s, i) => `${i + 1}. ${s.title}\n${s.text}\n${s.link}`).join('\n\n') +
+    `\n\nYour payment receipt is sent separately by Stripe, our payment partner, under the name Yoga Therapy Moment. ` +
+    `If it hasn't reached you, simply reply to this email and we'll gladly send you a copy.\n\n` +
+    `Sign in with this email address to use your membership on any phone or computer.\n` +
+    `Questions? Just reply to this email.\n\n` +
+    `Warmly,\nRaisingAmsterdam\n${SITE}`
+  )
+}
+
+function welcomeHtml() {
+  const steps = STEPS.map(
+    (s, i) => `
+    <tr><td style="padding:0 0 18px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td width="34" valign="top" style="padding-top:2px;">
+          <div style="width:26px;height:26px;border-radius:13px;background:#34d399;color:#0b1f17;font-weight:800;font-size:14px;line-height:26px;text-align:center;">${i + 1}</div>
+        </td>
+        <td valign="top">
+          <p style="margin:0 0 4px;font-size:16px;font-weight:700;color:#111827;">${s.title}</p>
+          <p style="margin:0 0 6px;font-size:15px;line-height:1.5;color:#374151;">${s.text}</p>
+          <a href="${s.link}" style="font-size:15px;font-weight:700;color:#0b7fc4;text-decoration:none;">${s.cta} &rarr;</a>
+        </td>
+      </tr></table>
+    </td></tr>`,
+  ).join('')
+
+  return `
+<div style="background:#042C53;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px 28px;">
+    <p style="margin:0 0 20px;font-size:20px;font-weight:700;color:#042C53;">Raising<span style="color:#0b7fc4;">Amsterdam</span></p>
+    <h1 style="margin:0 0 12px;font-size:24px;line-height:1.3;color:#111827;">Thank you, you're a member!</h1>
+    <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#374151;">
+      Your membership is active. You paid once, so there is no subscription and nothing renews.
+      Here is how to get the most out of it:
+    </p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${steps}</table>
+    <a href="${SITE}/listings"
+       style="display:block;margin-top:6px;background:#34d399;color:#0b1f17;text-decoration:none;text-align:center;font-size:17px;font-weight:700;padding:16px 20px;border-radius:12px;">
+      Find a babysitter now
+    </a>
+    <p style="margin:24px 0 0;font-size:14px;line-height:1.5;color:#374151;">
+      Your payment receipt is sent separately by Stripe, our payment partner, under the name
+      <strong>Yoga Therapy Moment</strong>. If it hasn't reached you, simply reply to this email
+      and we'll gladly send you a copy.
+    </p>
+    <p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#6b7280;">
+      Sign in with this email address to use your membership on any phone or computer.
+      Questions? Just reply to this email.
+    </p>
+  </div>
+</div>`
+}
 
 // Ověření podpisu podle Stripe: hlavička "t=<čas>,v1=<podpis>[,v1=…]",
 // podpis = HMAC-SHA256(klíč, "<čas>.<surový text>") v hex.
