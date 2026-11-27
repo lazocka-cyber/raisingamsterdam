@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-import { MEMBERSHIP_BUY_URL, MEMBERSHIP_PRICE } from '../lib/listingUtils'
+import {
+  MEMBERSHIP_BUY_URL,
+  MEMBERSHIP_PRICE,
+  MEMBERSHIP_STRIPE_PRICE,
+  MEMBERSHIP_STRIPE_SELLER,
+  stripeCheckoutUrl,
+} from '../lib/listingUtils'
 import PaymentNote from '../components/PaymentNote'
+import { motion } from 'motion/react'
+import { Hourglass, Confetti } from '../components/PaymentAnimations'
 
 const GREEN = '#34d399'
 const PURPLE = '#a78bfa'
@@ -13,6 +21,9 @@ const NAVY = '#042C53'
 // it checks the Gumroad licence with the secret service-role key and sets
 // is_member. The browser can no longer set is_member itself — that column is
 // locked in the database, so the only way in is through this verified path.
+// Stripe (main way since 27. 11. 2026): the Edge Function `stripe-webhook`
+// sets is_member when Stripe confirms the payment. Stripe sends the parent
+// back to /membership?paid=1 and this page waits until the profile flips.
 
 const inputStyle = {
   background: 'rgba(255,255,255,0.06)',
@@ -37,6 +48,11 @@ function Perk({ children }) {
 
 export default function Membership() {
   const { user, isMember, refreshProfile } = useAuth()
+  const [searchParams] = useSearchParams()
+  const justPaid = searchParams.get('paid') === '1'
+  // After a Stripe payment the webhook usually lands within seconds.
+  // 'waiting' → keep checking the profile; 'slow' → gave up checking, show help.
+  const [paidStatus, setPaidStatus] = useState(justPaid ? 'waiting' : null)
 
   const [licenseKey, setLicenseKey] = useState('')
   const [loading, setLoading] = useState(false)
@@ -60,14 +76,33 @@ export default function Membership() {
     }
   }, [user])
 
+  // Back from Stripe: check the profile every 2 s for up to a minute.
+  useEffect(() => {
+    if (!justPaid || !user || isMember) return
+    let tries = 0
+    const timer = setInterval(async () => {
+      tries += 1
+      await refreshProfile()
+      if (tries >= 30) {
+        clearInterval(timer)
+        setPaidStatus('slow')
+      }
+    }, 2000)
+    return () => clearInterval(timer)
+  }, [justPaid, user, isMember])
+
   // Not signed in → ask them to join first (free).
   if (!user) {
     return (
       <section className="mx-auto px-6 py-16" style={{ maxWidth: 520 }}>
         <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-10 text-center">
-          <h1 className="text-white text-2xl font-bold">Become a member</h1>
+          <h1 className="text-white text-2xl font-bold">
+            {justPaid ? 'Thank you for your payment!' : 'Become a member'}
+          </h1>
           <p className="text-white/65 mt-3">
-            Sign in first (it's free) — then unlock contact whenever you're ready.
+            {justPaid
+              ? 'Sign in with the same account you used before paying, and your membership will be there.'
+              : "Sign in first (it's free) — then unlock contact whenever you're ready."}
           </p>
           <Link
             to="/register?for=signin"
@@ -84,8 +119,23 @@ export default function Membership() {
   if (isMember || done) {
     return (
       <section className="mx-auto px-6 py-16" style={{ maxWidth: 520 }}>
-        <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-10 text-center">
-          <div style={{ fontSize: 40 }}>🎉</div>
+        <motion.div
+          style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16, position: 'relative' }}
+          className="p-10 text-center"
+          initial={{ opacity: 0, y: 24, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+        >
+          {/* Confetti only right after unlocking (key or Stripe), not on every visit. */}
+          {(done || justPaid) && <Confetti />}
+          <motion.div
+            style={{ fontSize: 44, display: 'inline-block' }}
+            initial={{ scale: 0, rotate: -40 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 12, delay: 0.15 }}
+          >
+            🎉
+          </motion.div>
           <h1 className="text-white text-2xl font-bold mt-2">You're a member!</h1>
           <p className="text-white/65 mt-3">
             You can now message babysitters and local services directly on WhatsApp —
@@ -104,10 +154,50 @@ export default function Membership() {
               </Link>
             )}
           </div>
+        </motion.div>
+      </section>
+    )
+  }
+
+  // Back from Stripe, membership not visible yet.
+  if (paidStatus) {
+    return (
+      <section className="mx-auto px-6 py-16" style={{ maxWidth: 520 }}>
+        <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-10 text-center">
+          {paidStatus === 'waiting' ? (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <Hourglass size={64} />
+              </div>
+              <h1 className="text-white text-2xl font-bold mt-4">Payment received</h1>
+              <p className="text-white/65 mt-3">Unlocking your membership… this takes a few seconds.</p>
+            </>
+          ) : (
+            <>
+              <h1 className="text-white text-2xl font-bold">Almost there</h1>
+              <p className="text-white/65 mt-3" style={{ lineHeight: 1.6 }}>
+                Your payment is still being confirmed. Please refresh this page in a few minutes.
+                If it still doesn't unlock, email{' '}
+                <a className="underline" href="mailto:raisingamsterdam.info@gmail.com">
+                  raisingamsterdam.info@gmail.com
+                </a>{' '}
+                and we'll sort it out right away.
+              </p>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                style={{ marginTop: 22, background: GREEN, color: NAVY, borderRadius: 10, padding: '11px 22px', fontWeight: 700 }}
+              >
+                Refresh
+              </button>
+            </>
+          )}
         </div>
       </section>
     )
   }
+
+  const stripeUrl = stripeCheckoutUrl(user.id)
 
   async function handleUnlock(e) {
     e.preventDefault()
@@ -145,8 +235,17 @@ export default function Membership() {
     <section className="mx-auto px-6 py-12" style={{ maxWidth: 520 }}>
       <h1 className="text-white text-3xl font-bold">Unlock contact</h1>
       <p className="mt-2 text-white/60">
-        <strong className="text-white">{MEMBERSHIP_PRICE} once</strong>, incl. VAT — no
-        subscription, no recurring fees.
+        {stripeUrl ? (
+          <>
+            <strong className="text-white">{MEMBERSHIP_STRIPE_PRICE} once</strong> for the first 100
+            families (then {MEMBERSHIP_PRICE}), incl. VAT — no subscription, no recurring fees.
+          </>
+        ) : (
+          <>
+            <strong className="text-white">{MEMBERSHIP_PRICE} once</strong>, incl. VAT — no
+            subscription, no recurring fees.
+          </>
+        )}
       </p>
 
       <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-6 mt-6">
@@ -164,23 +263,72 @@ export default function Membership() {
           <Perk>Support a small, ad-free community for expat parents 💛</Perk>
         </ul>
 
+        {stripeUrl && (
+          <>
+            <a
+              href={stripeUrl}
+              style={{
+                display: 'block',
+                marginTop: 22,
+                textAlign: 'center',
+                background: `linear-gradient(90deg, ${GREEN}, ${BLUE})`,
+                color: NAVY,
+                borderRadius: 12,
+                padding: 15,
+                fontWeight: 800,
+                fontSize: 16,
+              }}
+            >
+              Get access · {MEMBERSHIP_STRIPE_PRICE}
+            </a>
+            <p className="text-white/75 text-sm" style={{ marginTop: 10, lineHeight: 1.6 }}>
+              <strong className="text-white">Pay with iDEAL, card or Apple Pay.</strong> Secure
+              checkout by Stripe. Your membership unlocks automatically right after paying — no
+              key needed. The checkout and your bank statement show{' '}
+              <strong className="text-white">{MEMBERSHIP_STRIPE_SELLER}</strong>, our payment
+              partner.
+            </p>
+            <p
+              className="text-white/70 text-sm font-semibold"
+              style={{ marginTop: 24, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.1)' }}
+            >
+              Or pay with Gumroad (card, PayPal):
+            </p>
+          </>
+        )}
+
         <a
           href={MEMBERSHIP_BUY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          style={{
-            display: 'block',
-            marginTop: 22,
-            textAlign: 'center',
-            background: `linear-gradient(90deg, ${GREEN}, ${BLUE})`,
-            color: NAVY,
-            borderRadius: 12,
-            padding: 15,
-            fontWeight: 800,
-            fontSize: 16,
-          }}
+          style={
+            stripeUrl
+              ? {
+                  display: 'block',
+                  marginTop: 10,
+                  textAlign: 'center',
+                  background: 'transparent',
+                  color: 'white',
+                  border: '1px solid rgba(255,255,255,0.25)',
+                  borderRadius: 12,
+                  padding: 13,
+                  fontWeight: 700,
+                  fontSize: 15,
+                }
+              : {
+                  display: 'block',
+                  marginTop: 22,
+                  textAlign: 'center',
+                  background: `linear-gradient(90deg, ${GREEN}, ${BLUE})`,
+                  color: NAVY,
+                  borderRadius: 12,
+                  padding: 15,
+                  fontWeight: 800,
+                  fontSize: 16,
+                }
+          }
         >
-          Get access · {MEMBERSHIP_PRICE}
+          {stripeUrl ? `Pay via Gumroad · ${MEMBERSHIP_PRICE}` : `Get access · ${MEMBERSHIP_PRICE}`}
         </a>
         <PaymentNote style={{ marginTop: 10 }} />
 

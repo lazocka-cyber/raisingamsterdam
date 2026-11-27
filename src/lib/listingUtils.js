@@ -88,3 +88,16 @@ export const MEMBERSHIP_BUY_URL = 'https://peuterpraktisch.gumroad.com/l/raising
 // Až se kód vyčerpá nebo zruší, nastav MEMBERSHIP_DISCOUNT_URL na null a řádek se slevou zmizí.
 export const MEMBERSHIP_DISCOUNT_URL = 'https://peuterpraktisch.gumroad.com/l/raisingamsterdam/FIRST100'
 export const MEMBERSHIP_DISCOUNT_PRICE = '€15'
+// Hlavní placení od 27. 11. 2026: Stripe odkaz (účet Lucky, iDEAL/karta/Apple Pay).
+// Appka k odkazu přidá ?client_reference_id=<id rodiče>; Edge funkce stripe-webhook
+// pak rodiči sama zapíše is_member. Po platbě Stripe vrací na /membership?paid=1.
+// Prvních 100 plateb hlídá Lucka ručně; pak se tu změní odkaz a cena.
+export const MEMBERSHIP_STRIPE_URL = 'https://buy.stripe.com/00w7sL4pl31d6MC6a24ZG03'
+export const MEMBERSHIP_STRIPE_PRICE = '€15'
+// Název, který rodič uvidí na platební stránce a na výpisu z banky.
+export const MEMBERSHIP_STRIPE_SELLER = 'Yoga Therapy Moment'
+
+export function stripeCheckoutUrl(userId) {
+  if (!MEMBERSHIP_STRIPE_URL || !userId) return null
+  return `${MEMBERSHIP_STRIPE_URL}?client_reference_id=${encodeURIComponent(userId)}`
+}
