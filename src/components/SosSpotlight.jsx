@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { MEMBERSHIP_PRICE } from '../lib/listingUtils'
+import { MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_SHORT } from '../lib/listingUtils'
 import SirenIcon from './SirenIcon'
 
 // SOS — the app's most important feature — front and centre on Home and
@@ -125,7 +125,7 @@ export default function SosSpotlight({ forSitters = true }) {
       </div>
 
       <p className="text-white/55" style={{ fontSize: 13.5, marginTop: 14 }}>
-        Sending an SOS is for members: {MEMBERSHIP_PRICE} once, no subscription. Helping out is free.
+        Sending an SOS is for members: {MEMBERSHIP_NOW_PRICE} once{MEMBERSHIP_OFFER_ON && ` (${MEMBERSHIP_OFFER_SHORT})`}, no subscription. Helping out is free.
       </p>
     </div>
   )

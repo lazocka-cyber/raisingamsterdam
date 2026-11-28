@@ -238,7 +238,7 @@ export default function Membership() {
         {stripeUrl ? (
           <>
             <strong className="text-white">{MEMBERSHIP_STRIPE_PRICE} once</strong> for the first 100
-            families (then {MEMBERSHIP_PRICE}), incl. VAT — no subscription, no recurring fees.
+            families this December (then {MEMBERSHIP_PRICE}), incl. VAT — no subscription, no recurring fees.
           </>
         ) : (
           <>

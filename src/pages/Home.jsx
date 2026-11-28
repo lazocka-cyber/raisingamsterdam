@@ -101,7 +101,6 @@ function SitterCard({ listing }) {
 
 export default function Home() {
   const [sitters, setSitters] = useState([])
-  const [count, setCount] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -112,7 +111,6 @@ export default function Home() {
         .eq('category', 'babysitter')
         .order('created_at', { ascending: false })
       if (cancelled || error || !data) return
-      setCount(data.length)
       // Faces first: babysitters with a photo, newest on top.
       const withPhoto = data.filter((l) => l.photo_url)
       const rest = data.filter((l) => !l.photo_url)
@@ -143,7 +141,7 @@ export default function Home() {
           <Door
             to="/listings?cat=babysitter"
             title="I need a babysitter"
-            sub={count ? `See ${count} babysitters · free to look` : 'See babysitters · free to look'}
+            sub="See babysitters · free to look"
             bg={BLUE}
             color="#06243f"
           />

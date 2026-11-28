@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-import { BADGE, daysAgo, MEMBERSHIP_PRICE, openListingContact } from '../lib/listingUtils'
+import { BADGE, daysAgo, MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_SHORT, openListingContact } from '../lib/listingUtils'
 import { Stars } from '../components/Stars'
 import NotifyButton from '../components/NotifyButton'
 
@@ -214,7 +214,8 @@ export default function MyRequests() {
             {totalOffers} {totalOffers === 1 ? 'babysitter wants' : 'babysitters want'} to help you
           </p>
           <p className="text-white/65 text-sm" style={{ marginTop: 4 }}>
-            Unlock WhatsApp to message them directly. {MEMBERSHIP_PRICE} once, no subscription.
+            Unlock WhatsApp to message them directly. {MEMBERSHIP_NOW_PRICE} once, no subscription.
+            {MEMBERSHIP_OFFER_ON && ` ${MEMBERSHIP_OFFER_SHORT}.`}
           </p>
           <Link
             to="/membership"
@@ -229,7 +230,7 @@ export default function MyRequests() {
               fontWeight: 800,
             }}
           >
-            🔓 Unlock WhatsApp · {MEMBERSHIP_PRICE}
+            🔓 Unlock WhatsApp · {MEMBERSHIP_NOW_PRICE}
           </Link>
         </div>
       )}

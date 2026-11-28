@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-import { LISTING_COLUMNS, MEMBERSHIP_PRICE } from '../lib/listingUtils'
+import { LISTING_COLUMNS, MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_SHORT } from '../lib/listingUtils'
 import SosAlertsCard from '../components/SosAlertsCard'
 import SirenIcon from '../components/SirenIcon'
 
@@ -489,7 +489,7 @@ function MembershipBanner() {
     >
       <h2 className="text-white font-bold text-lg">🔓 Unlock contact</h2>
       <p className="text-white/65 text-sm mt-1">
-        {MEMBERSHIP_PRICE} once — no subscription. Send an SOS when you need someone fast,
+        {MEMBERSHIP_NOW_PRICE} once{MEMBERSHIP_OFFER_ON && ` (${MEMBERSHIP_OFFER_SHORT})`} — no subscription. Send an SOS when you need someone fast,
         and message babysitters and local services directly on WhatsApp, as often as you like.
       </p>
       <Link

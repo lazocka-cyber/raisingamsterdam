@@ -97,6 +97,14 @@ export const MEMBERSHIP_STRIPE_PRICE = '€15'
 // Název, který rodič uvidí na platební stránce a na výpisu z banky.
 export const MEMBERSHIP_STRIPE_SELLER = 'Yoga Therapy Moment'
 
+// Prosincová sleva (prvních 100 platících rodin, pak zpět na MEMBERSHIP_PRICE).
+// Všude, kde appka ukazuje cenu, bere ji odsud. Až sleva skončí: MEMBERSHIP_STRIPE_URL
+// přepnout na odkaz s plnou cenou a MEMBERSHIP_OFFER_ON nastavit na false.
+export const MEMBERSHIP_OFFER_ON = Boolean(MEMBERSHIP_STRIPE_URL)
+export const MEMBERSHIP_NOW_PRICE = MEMBERSHIP_OFFER_ON ? MEMBERSHIP_STRIPE_PRICE : MEMBERSHIP_PRICE
+export const MEMBERSHIP_OFFER_SHORT = `December offer, then ${MEMBERSHIP_PRICE}`
+export const MEMBERSHIP_OFFER_LONG = `December offer for the first 100 families. After that ${MEMBERSHIP_PRICE}.`
+
 export function stripeCheckoutUrl(userId) {
   if (!MEMBERSHIP_STRIPE_URL || !userId) return null
   return `${MEMBERSHIP_STRIPE_URL}?client_reference_id=${encodeURIComponent(userId)}`

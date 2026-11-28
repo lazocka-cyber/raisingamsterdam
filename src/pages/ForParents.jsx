@@ -1,15 +1,13 @@
-import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { setParentIntent } from '../lib/intent'
-import { MEMBERSHIP_PRICE } from '../lib/listingUtils'
+import { MEMBERSHIP_PRICE, MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_LONG } from '../lib/listingUtils'
 import SosSpotlight from '../components/SosSpotlight'
 import SeeBabysittersLink from '../components/SeeBabysittersLink'
 
 // Landing page for PARENTS (ads, group posts, flyers): /for-parents.
 // One job: get a parent to post a free request. Everything here is true today —
-// the counts are live from the database, the phone screen is labelled "Example".
+// no counts are shown (28. 11. 2026), the phone screen is labelled "Example".
 
 const NAVY = '#042C53'
 const GREEN = '#34d399'
@@ -25,7 +23,7 @@ const SERVICES = ['Tutors & homework help', 'Dutch lessons for parents', 'Kids y
 const STEPS = [
   { n: 1, title: 'Post what you need', text: 'Your neighbourhood, the days you need help and your kids’ ages. Free.' },
   { n: 2, title: 'Babysitters reply', text: 'Babysitters who can help tap “I can help”. You see their profile and references.' },
-  { n: 3, title: 'Message them on WhatsApp', text: `Pick who you like. One payment of ${MEMBERSHIP_PRICE} unlocks WhatsApp for every babysitter and service.` },
+  { n: 3, title: 'Message them on WhatsApp', text: `Pick who you like. One payment of ${MEMBERSHIP_NOW_PRICE} unlocks WhatsApp for every babysitter and service.${MEMBERSHIP_OFFER_ON ? ` ${MEMBERSHIP_OFFER_LONG}` : ''}` },
 ]
 
 function CtaButton({ onClick, children, small }) {
@@ -53,25 +51,6 @@ function CtaButton({ onClick, children, small }) {
 export default function ForParents() {
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [counts, setCounts] = useState(null)
-
-  useEffect(() => {
-    let cancelled = false
-    supabase
-      .from('listings')
-      .select('category')
-      .then(({ data }) => {
-        if (cancelled || !data) return
-        setCounts({
-          sitters: data.filter((l) => l.category === 'babysitter').length,
-          services: data.filter((l) => l.category === 'services').length,
-        })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
   // The request form first, the account last (5. 10. 2026).
   function start() {
     if (!user) setParentIntent()
@@ -100,24 +79,41 @@ export default function ForParents() {
             <div style={{ marginTop: 26, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
               <CtaButton onClick={start}>Post your free request →</CtaButton>
               <SeeBabysittersLink />
+              {MEMBERSHIP_OFFER_ON && (
+                <p
+                  style={{
+                    border: `1.5px solid ${GREEN}`,
+                    background: 'rgba(52,211,153,0.12)',
+                    borderRadius: 14,
+                    padding: '10px 14px',
+                    color: 'white',
+                    fontSize: 16,
+                    lineHeight: 1.45,
+                    maxWidth: 440,
+                  }}
+                >
+                  <b style={{ color: GREEN }}>December offer:</b> {MEMBERSHIP_NOW_PRICE} once instead of{' '}
+                  <s className="text-white/60">{MEMBERSHIP_PRICE}</s>, for the first 100 families.
+                </p>
+              )}
               <p className="text-white/55" style={{ fontSize: 14 }}>
-                Free to post · {MEMBERSHIP_PRICE} once to message · No subscription
+                Free to post · {MEMBERSHIP_NOW_PRICE} once to message · No subscription
               </p>
             </div>
-            {counts && (
+            {(
               <div className="flex flex-wrap gap-3" style={{ marginTop: 22 }}>
                 <span style={{ background: 'rgba(167,139,250,0.16)', border: `1px solid ${PURPLE}66`, color: '#ddd6fe', borderRadius: 999, padding: '8px 16px', fontWeight: 700, fontSize: 14 }}>
-                  {counts.sitters} babysitters
+                  Babysitters
                 </span>
                 <span style={{ background: 'rgba(96,208,255,0.14)', border: `1px solid ${CYAN}66`, color: '#bae6fd', borderRadius: 999, padding: '8px 16px', fontWeight: 700, fontSize: 14 }}>
-                  {counts.services} family services
+                  Family services
                 </span>
                 <span style={{ background: 'rgba(52,211,153,0.14)', border: `1px solid ${GREEN}66`, color: '#a7f3d0', borderRadius: 999, padding: '8px 16px', fontWeight: 700, fontSize: 14 }}>
                   References from families
                 </span>
               </div>
             )}
-            {counts && (
+            {(
               <p className="text-white/60" style={{ fontSize: 14, marginTop: 14 }}>
                 We’re new in Amsterdam. The more families post, the more babysitters join. Posting costs nothing.
               </p>
@@ -221,7 +217,7 @@ export default function ForParents() {
             {[
               ['Post your requests', 'Free', GREEN],
               ['See who wants to help', 'Free', GREEN],
-              ['WhatsApp every babysitter & service', `${MEMBERSHIP_PRICE} once`, CYAN],
+              ['WhatsApp every babysitter & service', `${MEMBERSHIP_NOW_PRICE} once`, CYAN],
               ['Send an SOS when you need someone fast', 'Included', CYAN],
               ['Access', 'Lifetime', CYAN],
             ].map(([a, b, col]) => (
@@ -231,7 +227,10 @@ export default function ForParents() {
               </div>
             ))}
           </div>
-          <p className="text-white/45" style={{ fontSize: 13, marginTop: 12 }}>Incl. VAT. You only pay when you want to message someone.</p>
+          <p className="text-white/45" style={{ fontSize: 13, marginTop: 12 }}>
+            Incl. VAT. You only pay when you want to message someone.
+            {MEMBERSHIP_OFFER_ON && ` ${MEMBERSHIP_OFFER_LONG}`}
+          </p>
           <div style={{ marginTop: 20 }}>
             <CtaButton onClick={start} small>Post your free request →</CtaButton>
           </div>
