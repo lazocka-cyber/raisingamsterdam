@@ -97,6 +97,8 @@ export default function MyRequests() {
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
   const [busyId, setBusyId] = useState(null)
+  // Closing can't be undone, so the first tap only asks; the second one closes.
+  const [confirmId, setConfirmId] = useState(null)
   const [toast, setToast] = useState(location.state?.toast || '')
 
   useEffect(() => {
@@ -161,6 +163,7 @@ export default function MyRequests() {
     setBusyId(id)
     const { error } = await supabase.from('family_requests').update({ status: 'closed' }).eq('id', id)
     setBusyId(null)
+    setConfirmId(null)
     if (!error) setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, status: 'closed' } : r)))
   }
 
@@ -284,15 +287,43 @@ export default function MyRequests() {
                   ))}
                 </div>
 
-                {open && (
+                {open && confirmId !== r.id && (
                   <button
                     type="button"
-                    disabled={busyId === r.id}
-                    onClick={() => closeRequest(r.id)}
+                    onClick={() => setConfirmId(r.id)}
                     style={{ marginTop: 14, background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', fontSize: 13, textDecoration: 'underline', cursor: 'pointer' }}
                   >
                     Found someone ✓ close this request
                   </button>
+                )}
+                {open && confirmId === r.id && (
+                  <div
+                    role="alertdialog"
+                    aria-label="Close this request?"
+                    style={{ marginTop: 14, border: '1px solid rgba(255,255,255,0.2)', borderRadius: 12, padding: '14px 16px' }}
+                  >
+                    <p className="text-white font-bold">Close this request?</p>
+                    <p className="text-white/65 text-sm" style={{ marginTop: 4 }}>
+                      Babysitters will no longer see it and can't reply. This can't be undone.
+                    </p>
+                    <div className="flex flex-col gap-2" style={{ marginTop: 12 }}>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmId(null)}
+                        style={{ background: GREEN, color: NAVY, border: 'none', borderRadius: 10, padding: '11px 16px', fontWeight: 800, fontSize: 15, cursor: 'pointer' }}
+                      >
+                        Keep it open
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busyId === r.id}
+                        onClick={() => closeRequest(r.id)}
+                        style={{ background: 'none', color: 'white', border: '1px solid rgba(255,255,255,0.35)', borderRadius: 10, padding: '10px 16px', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}
+                      >
+                        {busyId === r.id ? 'Closing…' : 'Yes, close it'}
+                      </button>
+                    </div>
+                  </div>
                 )}
               </div>
             )
