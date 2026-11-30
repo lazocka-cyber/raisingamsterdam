@@ -654,7 +654,7 @@ export default {
   'English-speaking babysitters for international families. You message them on WhatsApp.':
     'Engelssprekende oppassen voor internationale gezinnen. Je stuurt ze een bericht op WhatsApp.',
   'I need a babysitter': 'Ik zoek een oppas',
-  'See babysitters · free to look': 'Bekijk oppassen · gratis rondkijken',
+  'See babysitters · free to look': 'Gratis rondkijken',
   'I am a babysitter': 'Ik ben oppas',
   'Get found by families · always free': 'Laat gezinnen je vinden · altijd gratis',
   'Babysitters get a ping on their phone': 'Oppassen krijgen een melding op hun telefoon',
