@@ -58,6 +58,12 @@ const pages = [
     description: 'Post your neighbourhood, days and your kids\' ages for free. Babysitters in Amsterdam reply and you choose who to message. One payment, no subscription.',
     heading: 'Post once. Babysitters in Amsterdam come to you.',
     copy: 'Parents in Amsterdam post a free request. Babysitters who can help reply. One payment of 24.95 euro unlocks WhatsApp for every babysitter and family service, with no subscription.',
+    nl: {
+      title: 'Oppas vinden in Amsterdam | Plaats een gratis oproep | RaisingAmsterdam',
+      description: 'Plaats gratis je buurt, de dagen en de leeftijd van je kinderen. Oppassen in Amsterdam reageren en jij kiest wie je een bericht stuurt. Eén betaling, geen abonnement.',
+      heading: 'Plaats één oproep. Oppassen in Amsterdam komen naar jou.',
+      copy: 'Ouders in Amsterdam plaatsen een gratis oproep. Oppassen die kunnen helpen reageren. Met één betaling van 24,95 euro ontgrendel je WhatsApp voor elke oppas en dienst voor gezinnen, zonder abonnement.',
+    },
   },
   {
     path: 'families',
@@ -72,6 +78,12 @@ const pages = [
     description: 'See how RaisingAmsterdam membership unlocks direct contact with babysitters, services and other parents in Amsterdam.',
     heading: 'RaisingAmsterdam membership',
     copy: 'Join the community for free, browse local listings and meetups, and choose when you want to unlock direct contact.',
+    nl: {
+      title: 'RaisingAmsterdam lidmaatschap voor ouders in Amsterdam',
+      description: 'Lees hoe het lidmaatschap van RaisingAmsterdam direct contact ontgrendelt met oppassen, diensten en andere ouders in Amsterdam.',
+      heading: 'RaisingAmsterdam lidmaatschap',
+      copy: 'Meld je gratis aan, bekijk lokale advertenties en bijeenkomsten, en kies zelf wanneer je direct contact wilt ontgrendelen.',
+    },
   },
   {
     path: 'register',
@@ -80,6 +92,12 @@ const pages = [
     heading: 'Join RaisingAmsterdam',
     copy: 'Create a free account to browse, post a listing and meet other expat parents. Babysitters can watch the two-minute tutorial to see the complete listing process.',
     links: [['Watch the babysitter listing tutorial on YouTube', 'https://www.youtube.com/watch?v=GcOP2vPfZio']],
+    nl: {
+      title: 'Meld je aan bij RaisingAmsterdam & plaats je oppasadvertentie',
+      description: 'Meld je gratis aan bij de community voor ouders in Amsterdam, of bekijk de uitleg van 2 minuten waarin oppassen zien hoe ze een advertentie plaatsen.',
+      heading: 'Meld je aan bij RaisingAmsterdam',
+      copy: 'Maak een gratis account aan om rond te kijken, een advertentie te plaatsen en andere ouders te ontmoeten. Oppassen zien in de uitleg van twee minuten hoe het plaatsen van een advertentie werkt.',
+    },
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
@@ -108,8 +126,34 @@ const escapeHtml = (value) => value
   .replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;')
 
+// Dutch versions (since 30. 11. 2026): a page with an `nl` block is also written
+// to /nl/<path> with its own title, description and canonical. Both language
+// versions point at each other with hreflang, so Google shows the right one.
+// Pages without `nl` are not indexed under /nl (vercel.json serves the noindex
+// app shell there) until their interface is translated.
+function hreflangLinks(page) {
+  if (!page.nl) return ''
+  return [
+    ['en', `${SITE}/${page.path}`],
+    ['nl', `${SITE}/nl/${page.path}`],
+    ['x-default', `${SITE}/${page.path}`],
+  ]
+    .map(([lang, href]) => `\n    <link rel="alternate" hreflang="${lang}" href="${href}" />`)
+    .join('')
+}
+
+function dutchPage(page) {
+  return { ...page, ...page.nl, path: `nl/${page.path}`, lang: 'nl', hreflang: hreflangLinks(page), links: undefined, jsonLd: undefined }
+}
+
 function replaceHead(html, page, robots = 'index, follow, max-snippet:-1, max-image-preview:large') {
   const canonical = `${SITE}/${page.path}`
+  if (page.lang === 'nl') {
+    html = html
+      .replace('<html lang="en">', '<html lang="nl">')
+      .replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="nl_NL" />')
+  }
+  const alternates = page.hreflang ?? hreflangLinks(page)
   const jsonLd = page.jsonLd
     ? `\n    <script type="application/ld+json">${JSON.stringify(page.jsonLd)}</script>`
     : ''
@@ -123,11 +167,19 @@ function replaceHead(html, page, robots = 'index, follow, max-snippet:-1, max-im
     .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${canonical}" />`)
     .replace(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${escapeHtml(page.title)}" />`)
     .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`)
-    .replace('</head>', `${jsonLd}\n  </head>`)
+    .replace('</head>', `${alternates}${jsonLd}\n  </head>`)
 }
 
+const sharedLinksNl = [
+  ['Oppas vinden in Amsterdam', '/nl/for-parents'],
+  ['Meld je aan bij RaisingAmsterdam', '/nl/register'],
+  ['RaisingAmsterdam lidmaatschap', '/nl/membership'],
+  ['Oppassen en diensten voor gezinnen (Engels)', '/listings'],
+  ['Gidsen voor ouders (Engels)', '/guides'],
+]
+
 function renderFallback(page) {
-  const links = [...(page.links || []), ...sharedLinks]
+  const links = [...(page.links || []), ...(page.lang === 'nl' ? sharedLinksNl : sharedLinks)]
     .map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`)
     .join('')
   return `<main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.copy)}</p><nav aria-label="RaisingAmsterdam pages"><ul>${links}</ul></nav></main>`
@@ -145,7 +197,8 @@ async function writeRoute(path, html) {
 
 const template = await readFile(new URL('index.html', DIST), 'utf8')
 
-for (const page of pages) {
+const dutchPages = pages.filter((page) => page.nl).map(dutchPage)
+for (const page of [...pages, ...dutchPages]) {
   await writeRoute(page.path, setRoot(replaceHead(template, page), renderFallback(page)))
 }
 
@@ -170,4 +223,4 @@ const notFoundPage = {
 const notFoundHtml = setRoot(replaceHead(template, notFoundPage, 'noindex, follow'), renderFallback(notFoundPage))
 await writeFile(new URL('404.html', DIST), notFoundHtml)
 
-console.log(`Generated ${pages.length} public SEO pages, ${noIndexRoutes.length} noindex app routes and 404.html.`)
+console.log(`Generated ${pages.length} public SEO pages, ${dutchPages.length} Dutch pages, ${noIndexRoutes.length} noindex app routes and 404.html.`)

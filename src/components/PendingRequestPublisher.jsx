@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { clearRequestDraft, draftFromUser, loadRequestDraft } from '../lib/requestDraft'
+import { t } from '../i18n'
 
 // Posts the request a parent filled in before they had an account
 // (see lib/requestDraft.js), right after they sign in, and opens My requests.
@@ -37,9 +38,9 @@ export default function PendingRequestPublisher() {
           state: {
             toast: error
               ? error.code === '42501'
-                ? 'You already have 3 open requests. Close one under My requests first.'
-                : "Couldn't post your request — please post it again."
-              : 'Your request is live! Babysitters can see it now.',
+                ? t('You already have 3 open requests. Close one under My requests first.')
+                : t("Couldn't post your request — please post it again.")
+              : t('Your request is live! Babysitters can see it now.'),
           },
         })
       })

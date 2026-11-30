@@ -34,6 +34,7 @@ import PostSos from './pages/PostSos.jsx'
 import DeleteAccount from './pages/DeleteAccount.jsx'
 import ListingGate from './components/ListingGate.jsx'
 import PendingRequestPublisher from './components/PendingRequestPublisher.jsx'
+import { BASE, LANG, switchLang, t } from './i18n/index.js'
 
 // Page background — soft indigo since 29. 10. 2026 (was navy #042C53)
 const PAGE_BG = '#2E2A5C'
@@ -86,13 +87,76 @@ function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
   if (loading) {
     return (
-      <div className="px-6 py-16 text-center text-white/60">Loading…</div>
+      <div className="px-6 py-16 text-center text-white/60">{t('Loading…')}</div>
     )
   }
   if (!user) {
     return <Navigate to="/register?for=signin" replace />
   }
   return children
+}
+
+// EN / NL switch — always visible in the top bar, also on a phone.
+// The choice is remembered (see src/i18n/index.js).
+function LangSwitch() {
+  const item = (code, label) => (
+    <button
+      type="button"
+      lang={code}
+      aria-label={label}
+      aria-pressed={LANG === code}
+      onClick={() => switchLang(code)}
+      style={{
+        padding: '5px 7px',
+        borderRadius: 7,
+        fontSize: 12,
+        fontWeight: 700,
+        letterSpacing: 0.4,
+        border: 'none',
+        cursor: LANG === code ? 'default' : 'pointer',
+        background: LANG === code ? 'rgba(255,255,255,0.18)' : 'transparent',
+        color: LANG === code ? 'white' : 'rgba(255,255,255,0.6)',
+      }}
+    >
+      {code.toUpperCase()}
+    </button>
+  )
+  // On a phone the top bar has room for one small button only (logo + SOS +
+  // menu already fill a 360px screen), so it shows the language you can switch TO.
+  const other = LANG === 'nl' ? 'en' : 'nl'
+  return (
+    <>
+      <button
+        type="button"
+        lang={other}
+        aria-label={other === 'nl' ? 'Nederlands' : 'English'}
+        onClick={() => switchLang(other)}
+        className="sm:hidden"
+        style={{
+          padding: '5px 7px',
+          borderRadius: 8,
+          fontSize: 12,
+          fontWeight: 700,
+          letterSpacing: 0.4,
+          cursor: 'pointer',
+          background: 'transparent',
+          color: 'white',
+          border: '1px solid rgba(255,255,255,0.3)',
+        }}
+      >
+        {other.toUpperCase()}
+      </button>
+      <div
+        role="group"
+        aria-label="Language / Taal"
+        className="hidden sm:flex"
+        style={{ gap: 2, padding: 2, borderRadius: 9, border: '1px solid rgba(255,255,255,0.18)' }}
+      >
+        {item('en', 'English')}
+        {item('nl', 'Nederlands')}
+      </div>
+    </>
+  )
 }
 
 function NavBar() {
@@ -110,42 +174,42 @@ function NavBar() {
   const navLinks = (
     <>
       <NavLink to="/" end className={linkClass} onClick={() => setOpen(false)}>
-        Home
+        {t('Home')}
       </NavLink>
       <NavLink to="/listings" className={linkClass} onClick={() => setOpen(false)}>
-        Listings
+        {t('Listings')}
       </NavLink>
       <NavLink to="/meetups" className={linkClass} onClick={() => setOpen(false)}>
-        Meet
+        {t('Meet')}
       </NavLink>
       <NavLink to="/guides" className={linkClass} onClick={() => setOpen(false)}>
-        Guides
+        {t('Guides')}
       </NavLink>
       <NavLink to="/families" className={linkClass} onClick={() => setOpen(false)}>
-        Families
+        {t('Families')}
       </NavLink>
       {user ? (
         <>
           <NavLink to="/dashboard" className={linkClass} onClick={() => setOpen(false)}>
-            Dashboard
+            {t('Dashboard')}
           </NavLink>
           <NavLink to="/my-listings" className={linkClass} onClick={() => setOpen(false)}>
-            My listings
+            {t('My listings')}
           </NavLink>
           <NavLink to="/my-requests" className={linkClass} onClick={() => setOpen(false)}>
-            My requests
+            {t('My requests')}
           </NavLink>
           <button
             type="button"
             onClick={handleSignOut}
             className="px-4 py-2 rounded-md text-sm font-medium text-left text-white/70 hover:text-white hover:bg-white/10 transition-colors"
           >
-            Sign out
+            {t('Sign out')}
           </button>
         </>
       ) : (
         <NavLink to="/register?for=signin" className={linkClass} onClick={() => setOpen(false)}>
-          Sign in / Join free
+          {t('Sign in / Join free')}
         </NavLink>
       )}
     </>
@@ -156,7 +220,7 @@ function NavBar() {
       className="border-b border-white/10"
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <nav className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4">
+      <nav className="mx-auto max-w-6xl flex items-center justify-between px-4 min-[370px]:px-6 py-4">
         <Link
           to="/"
           className="text-white text-lg font-bold tracking-tight"
@@ -173,13 +237,15 @@ function NavBar() {
           {/* SOS — the app's most important feature, always visible (also on mobile) */}
           <NavLink
             to="/sos"
-            title="Need a babysitter today? Send an SOS"
+            title={t('Need a babysitter today? Send an SOS')}
             onClick={() => setOpen(false)}
             className={({ isActive }) => `sos-pill${isActive ? ' sos-pill--active' : ''}`}
           >
             <span className="sos-pill__dot" aria-hidden="true" />
             SOS
           </NavLink>
+
+          <LangSwitch />
 
           {/* Mobile hamburger */}
           <button
@@ -244,15 +310,15 @@ function Layout({ children }) {
               <path d="M10 11v6M14 11v6" />
               <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
             </svg>
-            Delete account
+            {t('Delete account')}
           </Link>
           <span className="mx-2">·</span>
-          <a href="/privacy.html" className="underline hover:text-white/70 align-middle">Privacy</a>
+          <a href="/privacy.html" className="underline hover:text-white/70 align-middle">{t('Privacy')}</a>
           <span className="mx-2">·</span>
-          <a href="/terms.html" className="underline hover:text-white/70 align-middle">Terms</a>
+          <a href="/terms.html" className="underline hover:text-white/70 align-middle">{t('Terms')}</a>
 
           <div className="mt-2">
-            More from us:{' '}
+            {t('More from us:')}{' '}
             <a href="https://www.raisingsmall.com" className="underline hover:text-white/70">RaisingSmall</a>
             <span className="mx-2">·</span>
             <a href="https://mysticapatyka.com/" className="underline hover:text-white/70">Mystická Apatyka</a>
@@ -269,7 +335,7 @@ function Layout({ children }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASE || undefined}>
       <AuthProvider>
         <AuthCallback />
         <PendingRequestPublisher />

@@ -3,17 +3,21 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { hasParentIntent, setParentIntent } from '../lib/intent'
 import { draftFromUser, loadRequestDraft } from '../lib/requestDraft'
+import { t, tr } from '../i18n'
 
 const PURPLE = '#a78bfa'
 // Tutoriál pro chůvy na YouTube — když je ID prázdné, sekce s videem se nevykreslí
 const YOUTUBE_VIDEO_ID = 'GcOP2vPfZio'
 // Neutral: the same message reaches new babysitters, returning users and parents.
-const CODE_MSG =
-  'Type the code here. New babysitter? Next you post your free listing so families can find you.'
-const CODE_MSG_PARENT =
-  'Type the code here, then post your free request. Babysitters near you reply.'
-const CODE_MSG_DRAFT =
-  'Type the code here and your request goes live. Babysitters near you can then reply.'
+const CODE_MSG = t(
+  'Type the code here. New babysitter? Next you post your free listing so families can find you.',
+)
+const CODE_MSG_PARENT = t(
+  'Type the code here, then post your free request. Babysitters near you reply.',
+)
+const CODE_MSG_DRAFT = t(
+  'Type the code here and your request goes live. Babysitters near you can then reply.',
+)
 
 // Facebook, Instagram & co. open links in their own built-in browser. Google
 // blocks sign-in there (403 disallowed_useragent), and an e-mail link opens in
@@ -71,7 +75,7 @@ function GoogleButton({ onClick }) {
         <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
         <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
       </svg>
-      Continue with Google
+      {t('Continue with Google')}
     </button>
   )
 }
@@ -103,7 +107,7 @@ export default function Register() {
   // Arrived from an expired or already-used e-mail link (see AuthCallback).
   const [error, setError] = useState(() =>
     new URLSearchParams(window.location.search).get('link') === 'expired'
-      ? 'That sign-in link has expired or was already used. Enter your email below and we\'ll send you a fresh one.'
+      ? t("That sign-in link has expired or was already used. Enter your email below and we'll send you a fresh one.")
       : '',
   )
   // Set once the e-mail with the code has been sent: the form then asks for the code.
@@ -146,7 +150,7 @@ export default function Register() {
         setCode('')
       }
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
+      setError(err.message || t('Something went wrong. Please try again.'))
     } finally {
       setLoading(false)
     }
@@ -168,14 +172,14 @@ export default function Register() {
         type: 'email',
       })
       if (verifyError) {
-        setError("That code doesn't match or has expired. Check the newest e-mail, or send a new code.")
+        setError(t("That code doesn't match or has expired. Check the newest e-mail, or send a new code."))
         return
       }
       // A saved request: PendingRequestPublisher posts it and opens My requests.
       if (localDraft || draftFromUser(data?.user)) return
       navigate(home, { replace: true })
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
+      setError(err.message || t('Something went wrong. Please try again.'))
     } finally {
       setLoading(false)
     }
@@ -193,7 +197,7 @@ export default function Register() {
           className="text-sm font-semibold mb-4"
           style={{ color: '#34d399', background: 'none', border: 'none', cursor: 'pointer' }}
         >
-          &#9654; Watch how it works (2 min)
+          &#9654; {t('Watch how it works (2 min)')}
         </button>
       )}
 
@@ -207,14 +211,14 @@ export default function Register() {
         }}
       >
         <h1 className="text-white text-2xl font-bold text-center">
-          {draft ? 'Last step: publish your request' : forParent ? 'Post your free request' : forSitter ? (<>Babysit for families in <span style={{ color: '#60d0ff' }}>Amsterdam</span></>) : 'Sign in or join free'}
+          {draft ? t('Last step: publish your request') : forParent ? t('Post your free request') : forSitter ? tr('Babysit for families in <0>Amsterdam</0>', (c) => <span style={{ color: '#60d0ff' }}>{c}</span>) : t('Sign in or join free')}
         </h1>
         {forSitter && !draft ? (
           <ul className="mt-4" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {['Free for babysitters. Always.', 'Families message you on WhatsApp.', 'Your profile is ready in 2 minutes.'].map((t) => (
-              <li key={t} className="text-white font-semibold" style={{ display: 'flex', gap: 10, fontSize: 16 }}>
+            {[t('Free for babysitters. Always.'), t('Families message you on WhatsApp.'), t('Your profile is ready in 2 minutes.')].map((line) => (
+              <li key={line} className="text-white font-semibold" style={{ display: 'flex', gap: 10, fontSize: 16 }}>
                 <span aria-hidden="true" style={{ color: '#34d399' }}>✓</span>
-                {t}
+                {line}
               </li>
             ))}
           </ul>
@@ -222,10 +226,10 @@ export default function Register() {
           <>
           <p className="text-white/60 text-sm text-center mt-2">
             {draft
-              ? 'Your request is saved. Create your free account so babysitters can see it, and you can see who replies.'
+              ? t('Your request is saved. Create your free account so babysitters can see it, and you can see who replies.')
               : forParent
-              ? 'Create your free account, then tell babysitters what you need. They reply, you choose who to message.'
-              : 'One free account for everything on RaisingAmsterdam. No password, we email you a code.'}
+              ? t('Create your free account, then tell babysitters what you need. They reply, you choose who to message.')
+              : t('One free account for everything on RaisingAmsterdam. No password, we email you a code.')}
           </p>
           {(draft || forParent) && (
             <p
@@ -233,8 +237,8 @@ export default function Register() {
               style={{ color: '#34d399', fontWeight: 600 }}
             >
               {draft
-                ? 'Step 2 of 2: your free account'
-                : 'Step 1 of 2: create your account · Step 2: post your request'}
+                ? t('Step 2 of 2: your free account')
+                : t('Step 1 of 2: create your account · Step 2: post your request')}
             </p>
           )}
 
@@ -256,7 +260,7 @@ export default function Register() {
                   fontWeight: 600,
                 }}
               >
-                Check your email 📬 We sent a {CODE_DIGITS}-digit code to {sentTo}.{' '}
+                {t('Check your email 📬 We sent a {n}-digit code to {email}.', { n: CODE_DIGITS, email: sentTo })}{' '}
                 {draft ? CODE_MSG_DRAFT : forParent ? CODE_MSG_PARENT : CODE_MSG}
               </p>
               <input
@@ -265,24 +269,24 @@ export default function Register() {
                 autoComplete="one-time-code"
                 required
                 autoFocus
-                placeholder={`${CODE_DIGITS}-digit code`}
+                placeholder={t('{n}-digit code', { n: CODE_DIGITS })}
                 maxLength={10}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 style={{ ...inputStyle, fontSize: 22, letterSpacing: 6, textAlign: 'center' }}
               />
               <button type="submit" disabled={loading || code.replace(/\D/g, '').length < CODE_DIGITS} style={buttonStyle}>
-                {loading ? 'Checking…' : 'Sign in'}
+                {loading ? t('Checking…') : t('Sign in')}
               </button>
               <p className="text-white/45 text-xs text-center">
-                No e-mail? Check your spam folder, or{' '}
+                {t('No e-mail? Check your spam folder, or')}{' '}
                 <button
                   type="button"
                   onClick={handleEmailSubmit}
                   disabled={loading}
                   style={{ color: '#60d0ff', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textDecoration: 'underline' }}
                 >
-                  send a new code
+                  {t('send a new code')}
                 </button>
                 {' · '}
                 <button
@@ -290,7 +294,7 @@ export default function Register() {
                   onClick={() => { setSentTo(''); setCode(''); setError('') }}
                   style={{ color: '#60d0ff', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textDecoration: 'underline' }}
                 >
-                  use a different email
+                  {t('use a different email')}
                 </button>
               </p>
             </form>
@@ -302,7 +306,7 @@ export default function Register() {
                   <GoogleButton onClick={handleGoogleSignIn} />
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'rgba(255,255,255,0.4)', fontSize: 13 }}>
                     <span style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.15)' }} />
-                    or
+                    {t('or')}
                     <span style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.15)' }} />
                   </div>
                 </>
@@ -312,20 +316,20 @@ export default function Register() {
               <form onSubmit={handleEmailSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <p className="text-white/60 text-sm">
                   {inApp
-                    ? `Enter your email and we'll send you a ${CODE_DIGITS}-digit code. No password needed.`
-                    : `No Google account? We'll email you a ${CODE_DIGITS}-digit code.`}
+                    ? t("Enter your email and we'll send you a {n}-digit code. No password needed.", { n: CODE_DIGITS })
+                    : t("No Google account? We'll email you a {n}-digit code.", { n: CODE_DIGITS })}
                 </p>
                 <input
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="Your email"
+                  placeholder={t('Your email')}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   style={inputStyle}
                 />
                 <button type="submit" disabled={loading} style={buttonStyle}>
-                  {loading ? 'Sending…' : 'Send me a code'}
+                  {loading ? t('Sending…') : t('Send me a code')}
                 </button>
               </form>
             </>
@@ -334,15 +338,17 @@ export default function Register() {
           {error && <p style={{ color: '#f87171', fontSize: 14 }}>{error}</p>}
 
           <p className="text-white/45 text-xs text-center" style={{ marginTop: 4 }}>
-            Already bought access? Sign in, then add your key on the{' '}
-            <Link to="/membership" style={{ color: '#60d0ff' }}>Membership</Link> page.
+            {tr(
+              'Already bought access? Sign in, then add your key on the <0>Membership</0> page.',
+              (c) => <Link to="/membership" style={{ color: '#60d0ff' }}>{c}</Link>,
+            )}
           </p>
           {forSitter ? (
             <p className="text-white/45 text-xs text-center">
-              Looking for a babysitter instead?{' '}
-              <Link to="/listings?cat=babysitter" style={{ color: '#60d0ff' }}>See babysitters</Link>
+              {t('Looking for a babysitter instead?')}{' '}
+              <Link to="/listings?cat=babysitter" style={{ color: '#60d0ff' }}>{t('See babysitters')}</Link>
               <br />
-              Offering a family service? Join here too, it is free.
+              {t('Offering a family service? Join here too, it is free.')}
             </p>
           ) : null}
         </div>
@@ -355,10 +361,10 @@ export default function Register() {
       {YOUTUBE_VIDEO_ID && forSitter && (
         <div id="tutorial-video" className="w-full mt-8" style={{ maxWidth: 460 }}>
           <h2 className="text-white text-lg font-semibold text-center">
-            See how to post your listing
+            {t('See how to post your listing')}
           </h2>
           <p className="text-white/60 text-sm text-center mt-1">
-            2 minutes, start to finish
+            {t('2 minutes, start to finish')}
           </p>
           <div
             className="aspect-video mt-4 rounded-xl overflow-hidden"
@@ -368,7 +374,7 @@ export default function Register() {
               <iframe
                 className="w-full h-full"
                 src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1`}
-                title="How to post your listing on RaisingAmsterdam"
+                title={t('How to post your listing on RaisingAmsterdam')}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
@@ -378,7 +384,7 @@ export default function Register() {
               <button
                 type="button"
                 onClick={() => setVideoOpen(true)}
-                aria-label="Play the 2-minute video on how to post your listing"
+                aria-label={t('Play the 2-minute video on how to post your listing')}
                 style={{
                   position: 'relative',
                   display: 'block',
@@ -392,7 +398,7 @@ export default function Register() {
               >
                 <img
                   src={`https://img.youtube.com/vi/${YOUTUBE_VIDEO_ID}/maxresdefault.jpg`}
-                  alt="Preview of the tutorial showing babysitters how to post a listing on RaisingAmsterdam"
+                  alt={t('Preview of the tutorial showing babysitters how to post a listing on RaisingAmsterdam')}
                   style={{
                     display: 'block',
                     width: '100%',

@@ -6,6 +6,7 @@ import { AGE_GROUP_OPTIONS, AVAILABILITY_OPTIONS } from '../lib/listingUtils'
 import { loadRequestDraft, saveRequestDraft } from '../lib/requestDraft'
 import { setParentIntent } from '../lib/intent'
 import { hasContactDetails, CONTACT_ERROR } from '../lib/contactGuard'
+import { t } from '../i18n'
 
 // A parent's free request ("Families looking for help"). No phone number:
 // the parent contacts sitters on WhatsApp after unlocking membership.
@@ -25,7 +26,7 @@ function PillGroup({ options, selected, onToggle }) {
           onClick={() => onToggle(opt)}
           className={`pl-pill${selected.includes(opt) ? ' pl-pill--on' : ''}`}
         >
-          {opt}
+          {t(opt)}
         </button>
       ))}
     </div>
@@ -52,11 +53,11 @@ export default function PostFamilyRequest() {
     e.preventDefault()
     setError('')
     if (area.trim().length < 2) {
-      setError('Add your neighbourhood so babysitters know where you are.')
+      setError(t('Add your neighbourhood so babysitters know where you are.'))
       return
     }
     if (days.length === 0) {
-      setError('Pick at least one moment you need help.')
+      setError(t('Pick at least one moment you need help.'))
       return
     }
     if (hasContactDetails(note) || hasContactDetails(area)) {
@@ -88,21 +89,21 @@ export default function PostFamilyRequest() {
       // 42501 = blocked by the database rule "max 3 open requests per account".
       setError(
         dbError.code === '42501'
-          ? 'You already have 3 open requests. Close one under My requests first.'
-          : "Couldn't post your request — please try again.",
+          ? t('You already have 3 open requests. Close one under My requests first.')
+          : t("Couldn't post your request — please try again."),
       )
       return
     }
     navigate('/my-requests', {
-      state: { toast: 'Your request is live! Babysitters can see it now.' },
+      state: { toast: t('Your request is live! Babysitters can see it now.') },
       replace: true,
     })
   }
 
   return (
     <section className="mx-auto px-6 py-10" style={{ maxWidth: 560, '--accent': ACCENT }}>
-      <h1 className="text-3xl font-bold text-white">What help do you need?</h1>
-      <p className="mt-2 text-white/60">Free. Babysitters near you reply.</p>
+      <h1 className="text-3xl font-bold text-white">{t('What help do you need?')}</h1>
+      <p className="mt-2 text-white/60">{t('Free. Babysitters near you reply.')}</p>
 
       <form
         onSubmit={handleSubmit}
@@ -117,7 +118,7 @@ export default function PostFamilyRequest() {
         }}
       >
         <label className="flex flex-col gap-2">
-          <span className="text-white/70 text-sm">Neighbourhood</span>
+          <span className="text-white/70 text-sm">{t('Neighbourhood')}</span>
           <input
             value={area}
             onChange={(e) => setArea(e.target.value)}
@@ -128,26 +129,26 @@ export default function PostFamilyRequest() {
         </label>
 
         <div className="flex flex-col gap-2">
-          <span className="text-white/70 text-sm">When?</span>
+          <span className="text-white/70 text-sm">{t('When?')}</span>
           <PillGroup options={AVAILABILITY_OPTIONS} selected={days} onToggle={toggle(setDays)} />
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-white/70 text-sm">Age of your children</span>
+          <span className="text-white/70 text-sm">{t('Age of your children')}</span>
           <PillGroup options={AGE_GROUP_OPTIONS} selected={ages} onToggle={toggle(setAges)} />
         </div>
 
         <label className="flex flex-col gap-2">
           <span className="text-white/70 text-sm">
-            A few words (optional){' '}
-            <span className="text-white/40">· no phone number or email</span>
+            {t('A few words (optional)')}{' '}
+            <span className="text-white/40">{t('· no phone number or email')}</span>
           </span>
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
             rows={3}
             maxLength={500}
-            placeholder="One toddler, bedtime at 19:30. English or Dutch."
+            placeholder={t('One toddler, bedtime at 19:30. English or Dutch.')}
             className="pl-input"
             style={{ resize: 'vertical' }}
           />
@@ -173,12 +174,12 @@ export default function PostFamilyRequest() {
             cursor: 'pointer',
           }}
         >
-          {submitting ? 'Posting…' : user ? 'Post my request' : 'Post my request →'}
+          {submitting ? t('Posting…') : user ? t('Post my request') : t('Post my request →')}
         </button>
         <p className="text-white/40 text-xs text-center" style={{ marginTop: -8 }}>
           {user
-            ? 'No phone number needed. You choose who to message.'
-            : 'Next: a free account, so you can see who replies. No phone number needed.'}
+            ? t('No phone number needed. You choose who to message.')
+            : t('Next: a free account, so you can see who replies. No phone number needed.')}
         </p>
       </form>
     </section>

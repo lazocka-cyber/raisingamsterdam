@@ -10,6 +10,8 @@
   "rewrites": [
     { "source": "/listings/:id", "destination": "/app-shell.html" },
     { "source": "/reference/:id", "destination": "/app-shell.html" },
-    { "source": "/post-listing/:id", "destination": "/app-shell.html" }
+    { "source": "/post-listing/:id", "destination": "/app-shell.html" },
+    { "source": "/nl", "destination": "/app-shell.html" },
+    { "source": "/nl/:path*", "destination": "/app-shell.html" }
   ]
 }

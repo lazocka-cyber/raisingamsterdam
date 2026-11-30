@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_SHORT } from '../lib/listingUtils'
 import SirenIcon from './SirenIcon'
+import { t } from '../i18n'
 
 // SOS — the app's most important feature — front and centre on Home and
 // /for-parents. The copy stays true to how SOS works: members post an SOS,
@@ -11,7 +12,7 @@ const RED = '#ef4444'
 const ORANGE = '#f97316'
 const SOS_GRADIENT = `linear-gradient(90deg, ${RED}, ${ORANGE})`
 
-const STEPS = ['Post an SOS', 'Their phones ping', 'They WhatsApp you']
+const STEPS = [t('Post an SOS'), t('Their phones ping'), t('They WhatsApp you')]
 
 export default function SosSpotlight({ forSitters = true }) {
   return (
@@ -44,11 +45,10 @@ export default function SosSpotlight({ forSitters = true }) {
       </span>
 
       <h2 className="text-white font-bold" style={{ fontSize: 'clamp(28px, 5vw, 38px)', lineHeight: 1.08, letterSpacing: -0.6, marginTop: 14 }}>
-        Need a babysitter today?
+        {t('Need a babysitter today?')}
       </h2>
       <p className="text-white/80" style={{ fontSize: 17, lineHeight: 1.55, marginTop: 10, maxWidth: 560 }}>
-        Send an SOS. Babysitters and services who turned on alerts get a ping on their
-        phone right away, and message you on WhatsApp.
+        {t('Send an SOS. Babysitters and services who turned on alerts get a ping on their phone right away, and message you on WhatsApp.')}
       </p>
 
       <ol className="flex flex-wrap" style={{ gap: 8, marginTop: 16 }}>
@@ -105,7 +105,7 @@ export default function SosSpotlight({ forSitters = true }) {
           }}
         >
           <SirenIcon size={20} />
-          Send an SOS
+          {t('Send an SOS')}
         </Link>
         <Link
           to="/sos"
@@ -120,12 +120,12 @@ export default function SosSpotlight({ forSitters = true }) {
             fontSize: 15,
           }}
         >
-          {forSitters ? 'Babysitter? Turn on SOS alerts' : 'Open the SOS board'}
+          {forSitters ? t('Babysitter? Turn on SOS alerts') : t('Open the SOS board')}
         </Link>
       </div>
 
       <p className="text-white/55" style={{ fontSize: 13.5, marginTop: 14 }}>
-        Sending an SOS is for members: {MEMBERSHIP_NOW_PRICE} once{MEMBERSHIP_OFFER_ON && ` (${MEMBERSHIP_OFFER_SHORT})`}, no subscription. Helping out is free.
+        {t('Sending an SOS is for members: {price} once{offer}, no subscription. Helping out is free.', { price: MEMBERSHIP_NOW_PRICE, offer: MEMBERSHIP_OFFER_ON ? ` (${MEMBERSHIP_OFFER_SHORT})` : '' })}
       </p>
     </div>
   )

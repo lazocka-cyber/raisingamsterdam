@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { BADGE, daysAgo, MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_SHORT, openListingContact } from '../lib/listingUtils'
 import { Stars } from '../components/Stars'
 import NotifyButton from '../components/NotifyButton'
+import { t } from '../i18n'
 
 // The parent's side of "Families looking for help": her requests and who
 // offered help. WhatsApp stays locked until membership (get_listing_contact
@@ -55,7 +56,7 @@ function OfferRow({ offer, rating, isMember }) {
               <Stars value={rating.avg_rating} size={11} /> {rating.review_count}
             </>
           ) : (
-            <span>{badge.label} · new</span>
+            <span>{badge.label} · {t('new')}</span>
           )}
         </p>
       </Link>
@@ -78,7 +79,7 @@ function OfferRow({ offer, rating, isMember }) {
           WhatsApp
         </button>
       ) : (
-        <span title="Unlock with membership" style={{ fontSize: 18, opacity: 0.55 }} aria-label="locked">
+        <span title={t('Unlock with membership')} style={{ fontSize: 18, opacity: 0.55 }} aria-label={t('locked')}>
           🔒
         </span>
       )}
@@ -104,8 +105,8 @@ export default function MyRequests() {
   useEffect(() => {
     if (!location.state?.toast) return
     window.history.replaceState({}, '')
-    const t = setTimeout(() => setToast(''), 8000)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setToast(''), 8000)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -173,13 +174,13 @@ export default function MyRequests() {
   return (
     <section className="mx-auto px-6 py-10" style={{ maxWidth: 640 }}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-white">My requests</h1>
+        <h1 className="text-3xl font-bold text-white">{t('My requests')}</h1>
         <button
           type="button"
           onClick={() => navigate('/families/new')}
           style={{ background: GREEN, color: NAVY, border: 'none', borderRadius: 10, padding: '10px 18px', fontWeight: 700, cursor: 'pointer' }}
         >
-          + New request
+          {t('+ New request')}
         </button>
       </div>
 
@@ -214,10 +215,10 @@ export default function MyRequests() {
           }}
         >
           <p className="text-white font-bold" style={{ fontSize: 18 }}>
-            {totalOffers} {totalOffers === 1 ? 'babysitter wants' : 'babysitters want'} to help you
+            {totalOffers === 1 ? t('1 babysitter wants to help you') : t('{n} babysitters want to help you', { n: totalOffers })}
           </p>
           <p className="text-white/65 text-sm" style={{ marginTop: 4 }}>
-            Unlock WhatsApp to message them directly. {MEMBERSHIP_NOW_PRICE} once, no subscription.
+            {t('Unlock WhatsApp to message them directly. {price} once, no subscription.', { price: MEMBERSHIP_NOW_PRICE })}
             {MEMBERSHIP_OFFER_ON && ` ${MEMBERSHIP_OFFER_SHORT}.`}
           </p>
           <Link
@@ -233,24 +234,24 @@ export default function MyRequests() {
               fontWeight: 800,
             }}
           >
-            🔓 Unlock WhatsApp · {MEMBERSHIP_NOW_PRICE}
+            🔓 {t('Unlock WhatsApp')} · {MEMBERSHIP_NOW_PRICE}
           </Link>
         </div>
       )}
 
       <div className="mt-6 flex flex-col gap-4">
         {loading ? (
-          <p className="text-white/50">Loading your requests…</p>
+          <p className="text-white/50">{t('Loading your requests…')}</p>
         ) : loadError ? (
-          <p style={{ color: '#fca5a5' }}>Couldn't load your requests. Check your connection and refresh the page.</p>
+          <p style={{ color: '#fca5a5' }}>{t("Couldn't load your requests. Check your connection and refresh the page.")}</p>
         ) : requests.length === 0 ? (
           <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-10 text-center">
-            <p className="text-white/70 text-lg">You haven't posted a request yet.</p>
+            <p className="text-white/70 text-lg">{t("You haven't posted a request yet.")}</p>
             <Link
               to="/families/new"
               style={{ display: 'inline-block', marginTop: 16, background: CTA_GRADIENT, color: NAVY, borderRadius: 10, padding: '11px 20px', fontWeight: 800 }}
             >
-              Post a free request
+              {t('Post a free request')}
             </Link>
           </div>
         ) : (
@@ -263,22 +264,24 @@ export default function MyRequests() {
                   <div>
                     <p className="text-white font-bold">📍 {r.area}</p>
                     <p className="text-white/50 text-xs" style={{ marginTop: 2 }}>
-                      {[...(r.days ?? []), ...(r.age_groups ?? [])].join(' · ')}
+                      {[...(r.days ?? []), ...(r.age_groups ?? [])].map((v) => t(v)).join(' · ')}
                     </p>
                   </div>
                   <span className="text-white/40 text-xs" style={{ whiteSpace: 'nowrap' }}>
-                    {open ? `posted ${daysAgo(r.created_at)}` : 'closed'}
+                    {open ? t('posted {when}', { when: daysAgo(r.created_at) }) : t('closed')}
                   </span>
                 </div>
 
                 <p className="text-white text-sm font-semibold" style={{ marginTop: 14 }}>
                   {list.length === 0
-                    ? 'No replies yet'
-                    : `${list.length} ${list.length === 1 ? 'reply' : 'replies'}`}
+                    ? t('No replies yet')
+                    : list.length === 1
+                      ? t('1 reply')
+                      : t('{n} replies', { n: list.length })}
                 </p>
                 {list.length === 0 && open && (
                   <p className="text-white/50 text-sm" style={{ marginTop: 4 }}>
-                    Babysitters can see your request now. Check back here for replies.
+                    {t('Babysitters can see your request now. Check back here for replies.')}
                   </p>
                 )}
                 <div className="flex flex-col gap-2" style={{ marginTop: 10 }}>
@@ -293,18 +296,18 @@ export default function MyRequests() {
                     onClick={() => setConfirmId(r.id)}
                     style={{ marginTop: 14, background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', fontSize: 13, textDecoration: 'underline', cursor: 'pointer' }}
                   >
-                    Found someone ✓ close this request
+                    {t('Found someone ✓ close this request')}
                   </button>
                 )}
                 {open && confirmId === r.id && (
                   <div
                     role="alertdialog"
-                    aria-label="Close this request?"
+                    aria-label={t('Close this request?')}
                     style={{ marginTop: 14, border: '1px solid rgba(255,255,255,0.2)', borderRadius: 12, padding: '14px 16px' }}
                   >
-                    <p className="text-white font-bold">Close this request?</p>
+                    <p className="text-white font-bold">{t('Close this request?')}</p>
                     <p className="text-white/65 text-sm" style={{ marginTop: 4 }}>
-                      Babysitters will no longer see it and can't reply. This can't be undone.
+                      {t("Babysitters will no longer see it and can't reply. This can't be undone.")}
                     </p>
                     <div className="flex flex-col gap-2" style={{ marginTop: 12 }}>
                       <button
@@ -312,7 +315,7 @@ export default function MyRequests() {
                         onClick={() => setConfirmId(null)}
                         style={{ background: GREEN, color: NAVY, border: 'none', borderRadius: 10, padding: '11px 16px', fontWeight: 800, fontSize: 15, cursor: 'pointer' }}
                       >
-                        Keep it open
+                        {t('Keep it open')}
                       </button>
                       <button
                         type="button"
@@ -320,7 +323,7 @@ export default function MyRequests() {
                         onClick={() => closeRequest(r.id)}
                         style={{ background: 'none', color: 'white', border: '1px solid rgba(255,255,255,0.35)', borderRadius: 10, padding: '10px 16px', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}
                       >
-                        {busyId === r.id ? 'Closing…' : 'Yes, close it'}
+                        {busyId === r.id ? t('Closing…') : t('Yes, close it')}
                       </button>
                     </div>
                   </div>

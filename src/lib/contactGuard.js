@@ -1,3 +1,5 @@
+import { t } from '../i18n'
+
 // Free-text fields of a parent's request must not carry contact details:
 // the parent unlocks WhatsApp with membership. Same rule lives in the database
 // (supabase/family_requests_no_contact.sql) so it can't be bypassed via the API.
@@ -15,5 +17,6 @@ export function hasContactDetails(text) {
   return LONG_NUMBER.test(text) || OTHER_CONTACT.test(text)
 }
 
-export const CONTACT_ERROR =
-  "Please don't write a phone number, email or link here. You unlock WhatsApp after a babysitter replies."
+export const CONTACT_ERROR = t(
+  "Please don't write a phone number, email or link here. You unlock WhatsApp after a babysitter replies.",
+)

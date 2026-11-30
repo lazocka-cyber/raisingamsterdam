@@ -1,6 +1,7 @@
 // Shared listing helpers — used by Listings.jsx and ListingDetail.jsx.
 
 import { supabase } from './supabase'
+import { t } from '../i18n'
 
 // Explicit list of listing columns the app reads — deliberately EXCLUDES `phone`.
 // The phone number is private and is fetched on demand via the get_listing_contact
@@ -16,11 +17,11 @@ export async function openListingContact(listingId) {
     p_listing_id: listingId,
   })
   if (error) {
-    alert('Unlocking contact is for members. Please activate your membership first.')
+    alert(t('Unlocking contact is for members. Please activate your membership first.'))
     return
   }
   if (!data) {
-    alert('This listing has no contact number yet.')
+    alert(t('This listing has no contact number yet.'))
     return
   }
   window.open(`https://wa.me/${waNumber(data)}`, '_blank', 'noopener,noreferrer')
@@ -28,17 +29,17 @@ export async function openListingContact(listingId) {
 
 // Category badge colours (match the form's section accent colours).
 export const BADGE = {
-  babysitter: { label: 'Babysitter', color: '#a78bfa' },
-  services: { label: 'Services', color: '#60d0ff' },
-  community: { label: 'Community', color: '#f97316' },
+  babysitter: { label: t('Babysitter'), color: '#a78bfa' },
+  services: { label: t('Services'), color: '#60d0ff' },
+  community: { label: t('Community'), color: '#f97316' },
 }
 
 // Map of stored experience_years value → human label (mirrors PostListing).
 export const EXPERIENCE_LABELS = {
-  0: 'Less than 1 year',
-  1: '1-2 years',
-  3: '3-5 years',
-  5: '5+ years',
+  0: t('Less than 1 year'),
+  1: t('1-2 years'),
+  3: t('3-5 years'),
+  5: t('5+ years'),
 }
 
 // Prefix € when the price is a bare number ("18" → "€18"); otherwise show
@@ -60,6 +61,8 @@ export function waNumber(phone) {
 
 // Options shared by the listing form and family requests (same wording, so a
 // request "Weekends" matches a sitter's "Weekends").
+// These English strings are what the database stores, filters by and what goes
+// into e-mails: never translate them here, only when showing them — t(option).
 export const AVAILABILITY_OPTIONS = [
   'Monday-Friday mornings',
   'Monday-Friday afternoons',
@@ -74,9 +77,9 @@ export const AGE_GROUP_OPTIONS = ['0-1 year', '1-2 years', '2-4 years', '4-6 yea
 export function daysAgo(value) {
   if (!value) return ''
   const days = Math.floor((Date.now() - new Date(value).getTime()) / 86400000)
-  if (days <= 0) return 'today'
-  if (days === 1) return 'yesterday'
-  return `${days} days ago`
+  if (days <= 0) return t('today')
+  if (days === 1) return t('yesterday')
+  return t('{n} days ago', { n: days })
 }
 
 // Membership price as the parent pays it in the Netherlands (incl. 21 % VAT).
@@ -102,8 +105,8 @@ export const MEMBERSHIP_STRIPE_SELLER = 'Yoga Therapy Moment'
 // přepnout na odkaz s plnou cenou a MEMBERSHIP_OFFER_ON nastavit na false.
 export const MEMBERSHIP_OFFER_ON = Boolean(MEMBERSHIP_STRIPE_URL)
 export const MEMBERSHIP_NOW_PRICE = MEMBERSHIP_OFFER_ON ? MEMBERSHIP_STRIPE_PRICE : MEMBERSHIP_PRICE
-export const MEMBERSHIP_OFFER_SHORT = `December offer, then ${MEMBERSHIP_PRICE}`
-export const MEMBERSHIP_OFFER_LONG = `December offer for the first 100 families. After that ${MEMBERSHIP_PRICE}.`
+export const MEMBERSHIP_OFFER_SHORT = t('December offer, then {price}', { price: MEMBERSHIP_PRICE })
+export const MEMBERSHIP_OFFER_LONG = t('December offer for the first 100 families. After that {price}.', { price: MEMBERSHIP_PRICE })
 
 export function stripeCheckoutUrl(userId) {
   if (!MEMBERSHIP_STRIPE_URL || !userId) return null

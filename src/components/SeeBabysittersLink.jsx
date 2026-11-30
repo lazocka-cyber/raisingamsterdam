@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
+import { t } from '../i18n'
 
 // Secondary link under the main CTA on /for-parents: "See babysitters →".
 // A small hand taps next to it every few seconds (ring ripple + arrow nudge)
@@ -36,7 +37,7 @@ export default function SeeBabysittersLink() {
       to="/listings?cat=babysitter"
       style={{ color: CYAN, fontWeight: 600, fontSize: 16, padding: '4px 2px', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}
     >
-      <span>See babysitters</span>
+      <span>{t('See babysitters')}</span>
       <motion.span
         aria-hidden="true"
         style={{ display: 'inline-block' }}
