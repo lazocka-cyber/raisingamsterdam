@@ -121,31 +121,91 @@ function LangSwitch() {
       {code.toUpperCase()}
     </button>
   )
-  // On a phone the top bar has room for one small button only (logo + SOS +
-  // menu already fill a 360px screen), so it shows the language you can switch TO.
-  const other = LANG === 'nl' ? 'en' : 'nl'
+  // On a phone the top bar has no room for both buttons (logo + SOS + menu fill
+  // a 360px screen), so it shows the current language with a small arrow;
+  // tapping it opens the two choices (Zdeny, 30. 11. 2026).
+  const [open, setOpen] = useState(false)
+  const choice = (code, label) => (
+    <button
+      type="button"
+      lang={code}
+      role="menuitemradio"
+      aria-checked={LANG === code}
+      onClick={() => (LANG === code ? setOpen(false) : switchLang(code))}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        width: '100%',
+        padding: '10px 14px',
+        fontSize: 15,
+        fontWeight: LANG === code ? 700 : 500,
+        color: 'white',
+        background: LANG === code ? 'rgba(255,255,255,0.12)' : 'transparent',
+        border: 'none',
+        borderRadius: 8,
+        cursor: 'pointer',
+        textAlign: 'left',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      <span style={{ width: 14, color: '#34d399' }} aria-hidden="true">{LANG === code ? '✓' : ''}</span>
+      {label}
+    </button>
+  )
   return (
     <>
-      <button
-        type="button"
-        lang={other}
-        aria-label={other === 'nl' ? 'Nederlands' : 'English'}
-        onClick={() => switchLang(other)}
-        className="sm:hidden"
-        style={{
-          padding: '5px 7px',
-          borderRadius: 8,
-          fontSize: 12,
-          fontWeight: 700,
-          letterSpacing: 0.4,
-          cursor: 'pointer',
-          background: 'transparent',
-          color: 'white',
-          border: '1px solid rgba(255,255,255,0.3)',
-        }}
-      >
-        {other.toUpperCase()}
-      </button>
+      <div className="sm:hidden" style={{ position: 'relative' }}>
+        <button
+          type="button"
+          aria-label="Language / Taal"
+          aria-haspopup="menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 3,
+            padding: '5px 6px',
+            borderRadius: 8,
+            fontSize: 12,
+            fontWeight: 700,
+            letterSpacing: 0.4,
+            cursor: 'pointer',
+            background: open ? 'rgba(255,255,255,0.15)' : 'transparent',
+            color: 'white',
+            border: '1px solid rgba(255,255,255,0.3)',
+          }}
+        >
+          {LANG.toUpperCase()}
+          <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 3.5l3 3 3-3" />
+          </svg>
+        </button>
+        {open && (
+          <>
+            {/* tap anywhere else to close */}
+            <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
+            <div
+              role="menu"
+              style={{
+                position: 'absolute',
+                right: 0,
+                top: 'calc(100% + 8px)',
+                zIndex: 41,
+                padding: 6,
+                borderRadius: 12,
+                background: PAGE_BG,
+                border: '1px solid rgba(255,255,255,0.25)',
+                boxShadow: '0 16px 40px rgba(0,0,0,0.45)',
+              }}
+            >
+              {choice('en', 'English')}
+              {choice('nl', 'Nederlands')}
+            </div>
+          </>
+        )}
+      </div>
       <div
         role="group"
         aria-label="Language / Taal"
@@ -220,7 +280,7 @@ function NavBar() {
       className="border-b border-white/10"
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <nav className="mx-auto max-w-6xl flex items-center justify-between px-4 min-[370px]:px-6 py-4">
+      <nav className="mx-auto max-w-6xl flex items-center justify-between px-3 min-[370px]:px-4 min-[385px]:px-6 py-4">
         <Link
           to="/"
           className="text-white text-lg font-bold tracking-tight"
@@ -229,7 +289,7 @@ function NavBar() {
           Raising<span className="text-sky-300">Amsterdam</span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 min-[385px]:gap-2">
           {/* Desktop links — only where they all fit; otherwise the menu button
               takes over and the SOS button stays visible next to it. */}
           <div className={`hidden items-center gap-1 ${user ? 'xl:flex' : 'lg:flex'}`}>{navLinks}</div>
