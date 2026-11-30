@@ -326,4 +326,267 @@ export default {
   'Use this link to get the discount': 'Gebruik deze link voor de korting',
   '<0>Secure payment via Gumroad.</0> Gumroad is a US payment platform that creators worldwide have used since 2011. It is less known in Europe, so the name may be new to you. You can pay by card, PayPal or Apple Pay where available. We never see your card details, and your access key arrives by email right away. Gumroad charges in US dollars, so your bank may add a small conversion fee.':
     '<0>Veilig betalen via Gumroad.</0> Gumroad is een Amerikaans betaalplatform dat makers wereldwijd sinds 2011 gebruiken. In Europa is het minder bekend, dus de naam is misschien nieuw voor je. Je kunt betalen met creditcard, PayPal of Apple Pay waar dat beschikbaar is. Wij zien je kaartgegevens nooit en je toegangssleutel komt meteen per e-mail. Gumroad rekent af in Amerikaanse dollars, dus je bank kan een kleine omrekenkost rekenen.',
+
+  // ── Languages a babysitter speaks (stored in English) ───────────────────
+  English: 'Engels',
+  Dutch: 'Nederlands',
+  French: 'Frans',
+  German: 'Duits',
+  Spanish: 'Spaans',
+  Other: 'Anders',
+  'To be agreed with the parents': 'In overleg met de ouders',
+
+  // ── "Your listing isn't live" dialog (ListingGate) ───────────────────────
+  "Your listing isn't live yet!": 'Je advertentie staat nog niet online!',
+  'Signing up is only step 1. Until you post your listing, <0>parents cannot see you at all</0> — your profile is invisible.':
+    'Aanmelden is pas stap 1. Zolang je je advertentie niet plaatst, <0>kunnen ouders je helemaal niet zien</0>. Je profiel is onzichtbaar.',
+  '✍️ Finish my listing (2 min)': '✍️ Maak mijn advertentie af (2 min)',
+  'Leave anyway — I understand nobody can find me': 'Toch weggaan. Ik begrijp dat niemand mij kan vinden',
+
+  // ── References (ReferencesManager) ───────────────────────────────────────
+  'Copy this link:': 'Kopieer deze link:',
+  "Couldn't save — please try again.": 'Opslaan is niet gelukt. Probeer het opnieuw.',
+  '⭐ Get references': '⭐ Vraag referenties',
+  "Families you've worked for can vouch for you — no account needed. You approve each one before it shows.":
+    'Gezinnen waarvoor je hebt gewerkt kunnen iets over je schrijven, zonder account. Jij keurt elke referentie goed voordat hij zichtbaar is.',
+  'Send on WhatsApp': 'Stuur via WhatsApp',
+  'Copied ✓': 'Gekopieerd ✓',
+  'Copy link': 'Kopieer link',
+  '1 new reference to approve': '1 nieuwe referentie om goed te keuren',
+  '{n} new references to approve': '{n} nieuwe referenties om goed te keuren',
+  'Show on my profile': 'Toon op mijn profiel',
+  "Don't show": 'Niet tonen',
+  '{n} on your profile': '{n} op je profiel',
+  Hide: 'Verbergen',
+
+  // ── SOS alerts card ──────────────────────────────────────────────────────
+  'Turn on SOS alerts': 'Zet SOS-meldingen aan',
+  'Families who need a sitter fast send an SOS. With alerts on, your phone pings right away and you can be the one who helps.':
+    'Gezinnen die snel een oppas nodig hebben sturen een SOS. Met meldingen aan krijg je meteen een melding op je telefoon en kun jij degene zijn die helpt.',
+
+  // ── /dashboard ───────────────────────────────────────────────────────────
+  'Post your first listing': 'Plaats je eerste advertentie',
+  'Tell families who you are and how you can help.': 'Vertel gezinnen wie je bent en hoe je kunt helpen.',
+  Start: 'Begin',
+  'Add a photo': 'Voeg een foto toe',
+  'A friendly face gets far more replies from parents.':
+    'Met een vriendelijk gezicht krijg je veel meer reacties van ouders.',
+  'Add photo': 'Foto toevoegen',
+  'Complete your profile': 'Maak je profiel compleet',
+  'Add a description, the languages you speak and your availability.':
+    'Voeg een beschrijving toe, de talen die je spreekt en je beschikbaarheid.',
+  Finish: 'Afmaken',
+  "You're all set! 🎉": 'Je bent helemaal klaar! 🎉',
+  'Your profile is complete and live. Parents can now find and message you.':
+    'Je profiel is compleet en staat online. Ouders kunnen je nu vinden en een bericht sturen.',
+  'Finish setting up your profile': 'Maak je profiel af',
+  '{done} of {total} done — just a couple more steps to start getting replies.':
+    '{done} van {total} klaar. Nog een paar stappen en je krijgt reacties.',
+  'App added to your home screen': 'App staat op je beginscherm',
+  "You're all set — open RaisingAmsterdam any time straight from your home screen, and you'll be able to receive SOS alerts.":
+    'Alles staat klaar. Open RaisingAmsterdam wanneer je wilt vanaf je beginscherm; je kunt nu SOS-meldingen ontvangen.',
+  "Open this page in <0>Safari</0> (it won't work in Chrome or in-app browsers on iPhone).":
+    'Open deze pagina in <0>Safari</0> (in Chrome of in de browser van een andere app werkt het op de iPhone niet).',
+  'Tap the <0>Share</0> button — the square with an arrow pointing up ⬆️ — in the bar at the bottom of the screen.':
+    'Tik op de knop <0>Deel</0>, het vierkant met de pijl omhoog ⬆️, in de balk onderaan het scherm.',
+  'In the menu that slides up, scroll down and tap <0>Add to Home Screen</0>.':
+    'Scrol in het menu dat omhoog schuift naar beneden en tik op <0>Zet op beginscherm</0>.',
+  'Tap <0>Add</0> in the top-right corner.': 'Tik rechtsboven op <0>Voeg toe</0>.',
+  'Done! The <0>RaisingAmsterdam</0> icon is now on your home screen — open it from there from now on.':
+    'Klaar! Het icoon van <0>RaisingAmsterdam</0> staat nu op je beginscherm. Open de app voortaan vanaf daar.',
+  '📌 On iPhone, adding the app to your home screen is required to receive SOS alerts. Once added, open the app and tap “🔔 Get SOS alerts” on the SOS page to turn on notifications.':
+    '📌 Op de iPhone moet de app op je beginscherm staan om SOS-meldingen te ontvangen. Open daarna de app en tik op de SOS-pagina op “🔔 SOS-meldingen aanzetten”.',
+  'Open this page in <0>Chrome</0>.': 'Open deze pagina in <0>Chrome</0>.',
+  'Tap the menu — the three dots ⋮ in the top-right corner.': 'Tik op het menu, de drie puntjes ⋮ rechtsboven.',
+  'Tap <0>Install app</0> (on some phones it says <1>Add to Home screen</1>).':
+    'Tik op <0>App installeren</0> (op sommige telefoons staat er <1>Toevoegen aan startscherm</1>).',
+  'Confirm by tapping <0>Install</0> / <1>Add</1>.': 'Bevestig met <0>Installeren</0> / <1>Toevoegen</1>.',
+  'Done! The <0>RaisingAmsterdam</0> icon is now on your home screen.':
+    'Klaar! Het icoon van <0>RaisingAmsterdam</0> staat nu op je startscherm.',
+  '🔔 After installing, open the app and tap “Get SOS alerts” on the SOS page to turn on notifications.':
+    '🔔 Open na het installeren de app en tik op de SOS-pagina op “SOS-meldingen aanzetten”.',
+  "You're on a computer right now. To add RaisingAmsterdam to your phone, open <0>raisingamsterdam.com</0> on your phone and follow the steps below.":
+    'Je zit nu achter een computer. Om RaisingAmsterdam op je telefoon te zetten, open je <0>raisingamsterdam.com</0> op je telefoon en volg je de stappen hieronder.',
+  '📱 On iPhone (Safari)': '📱 Op de iPhone (Safari)',
+  'Open the page in <0>Safari</0>.': 'Open de pagina in <0>Safari</0>.',
+  'Tap the <0>Share</0> button ⬆️ at the bottom.': 'Tik onderaan op de knop <0>Deel</0> ⬆️.',
+  'Scroll down and tap <0>Add to Home Screen</0>.': 'Scrol naar beneden en tik op <0>Zet op beginscherm</0>.',
+  '📌 On iPhone this is required to receive SOS alerts.': '📌 Op de iPhone is dit nodig om SOS-meldingen te ontvangen.',
+  '🤖 On Android (Chrome)': '🤖 Op Android (Chrome)',
+  'Open the page in <0>Chrome</0>.': 'Open de pagina in <0>Chrome</0>.',
+  'Tap the menu ⋮ (top-right).': 'Tik op het menu ⋮ (rechtsboven).',
+  'Tap <0>Install app</0> / <1>Add to Home screen</1>.': 'Tik op <0>App installeren</0> / <1>Toevoegen aan startscherm</1>.',
+  'Confirm with <0>Install</0> / <1>Add</1>.': 'Bevestig met <0>Installeren</0> / <1>Toevoegen</1>.',
+  'Add the app to your home screen': 'Zet de app op je beginscherm',
+  'Need someone today? Send an SOS': 'Vandaag iemand nodig? Stuur een SOS',
+  'Open SOS board': 'Open het SOS-bord',
+  'Babysitters and services who turned on alerts get a ping on their phone right away, and message you on WhatsApp. Sending an SOS is for members.':
+    'Oppassen en diensten die meldingen hebben aangezet krijgen meteen een melding op hun telefoon en sturen je een bericht op WhatsApp. Een SOS sturen is voor leden.',
+  'Welcome! 👋': 'Welkom! 👋',
+  "Here's how to find help in Amsterdam.": 'Zo vind je hulp in Amsterdam.',
+  'Tell babysitters what you need': 'Vertel oppassen wat je nodig hebt',
+  "Post your neighbourhood, days and your children's ages. Babysitters who can help reply, and you see them under My requests.":
+    'Plaats je buurt, de dagen en de leeftijd van je kinderen. Oppassen die kunnen helpen reageren, en je ziet ze onder Mijn oproepen.',
+  'Find babysitters & local services': 'Vind oppassen & lokale diensten',
+  'Find a babysitter': 'Vind een oppas',
+  'Local services': 'Lokale diensten',
+  'Browse trusted babysitters and family services in Amsterdam. Use the filters to narrow by area, language and age group.':
+    'Bekijk betrouwbare oppassen en diensten voor gezinnen in Amsterdam. Gebruik de filters om te zoeken op buurt, taal en leeftijdsgroep.',
+  'How to get in touch': 'Zo neem je contact op',
+  'Browse babysitters': 'Bekijk oppassen',
+  'Found someone? Open their listing and tap <0>Contact via WhatsApp</0> to message them directly — no middleman, no waiting.':
+    'Iemand gevonden? Open de advertentie en tik op <0>Contact via WhatsApp</0> om direct een bericht te sturen. Geen tussenpersoon, geen wachttijd.',
+  '💜 Member': '💜 Lid',
+  'Free account': 'Gratis account',
+  '{price} once{offer} — no subscription. Send an SOS when you need someone fast, and message babysitters and local services directly on WhatsApp, as often as you like.':
+    'Eenmalig {price}{offer}, geen abonnement. Stuur een SOS als je snel iemand nodig hebt en stuur oppassen en lokale diensten direct een bericht op WhatsApp, zo vaak als je wilt.',
+  "✍️ Your listing isn't live yet — publish it now (2 min)":
+    '✍️ Je advertentie staat nog niet online. Plaats hem nu (2 min)',
+  '＋ Offer babysitting or a service — post a listing (free)':
+    '＋ Bied oppas of een dienst aan: plaats een advertentie (gratis)',
+
+  // ── /families ────────────────────────────────────────────────────────────
+  '1 person has offered help': '1 persoon heeft hulp aangeboden',
+  '{n} people have offered help': '{n} mensen hebben hulp aangeboden',
+  "Couldn't send your offer — please try again.": 'Je aanbod kon niet worden verstuurd. Probeer het opnieuw.',
+  'Your request · see who replied': 'Jouw oproep · bekijk wie heeft gereageerd',
+  '✓ You offered help': '✓ Je hebt hulp aangeboden',
+  Withdraw: 'Intrekken',
+  'I can help · sign up free': 'Ik kan helpen · meld je gratis aan',
+  'I can help · post your free listing first': 'Ik kan helpen · plaats eerst je gratis advertentie',
+  '🙋 I can help': '🙋 Ik kan helpen',
+  'Families looking for help': 'Gezinnen die hulp zoeken',
+  'Parents in Amsterdam post what they need. Babysitters and services can offer help — free.':
+    'Ouders in Amsterdam plaatsen wat ze nodig hebben. Oppassen en diensten kunnen gratis hulp aanbieden.',
+  'Looking for a babysitter?': 'Zoek je een oppas?',
+  'Post a free request. Babysitters near you reply.':
+    'Plaats een gratis oproep. Oppassen bij jou in de buurt reageren.',
+  'Offer help with:': 'Bied hulp aan met:',
+  'Loading requests…': 'Oproepen worden geladen…',
+  'Could not load requests:': 'Oproepen konden niet worden geladen:',
+  'No requests right now.': 'Op dit moment zijn er geen oproepen.',
+  'When a family posts what they need, it shows up here.':
+    'Zodra een gezin plaatst wat het nodig heeft, zie je het hier.',
+
+  // ── /my-listings ─────────────────────────────────────────────────────────
+  View: 'Bekijken',
+  Edit: 'Bewerken',
+  'Delete?': 'Verwijderen?',
+  'Deleting…': 'Verwijderen…',
+  'Yes, delete': 'Ja, verwijderen',
+  Cancel: 'Annuleren',
+  Delete: 'Verwijderen',
+  'Listing deleted.': 'Advertentie verwijderd.',
+  'Manage the listings you’ve posted.': 'Beheer de advertenties die je hebt geplaatst.',
+  '+ New listing': '+ Nieuwe advertentie',
+  'Loading your listings…': 'Je advertenties worden geladen…',
+  'Something went wrong:': 'Er ging iets mis:',
+  'You haven’t posted any listings yet.': 'Je hebt nog geen advertenties geplaatst.',
+
+  // ── /post-listing (listing form) ─────────────────────────────────────────
+  'Could not process that image.': 'Die afbeelding kon niet worden verwerkt.',
+  'Could not read that image.': 'Die afbeelding kon niet worden gelezen.',
+  'What you offer': 'Wat je aanbiedt',
+  'Contact & area': 'Contact & buurt',
+  'Finishing touches': 'De puntjes op de i',
+  'Part {n} of 3 — {label}': 'Deel {n} van 3: {label}',
+  '(optional)': '(optioneel)',
+  "Couldn't save your choice — please try again.": 'Je keuze kon niet worden opgeslagen. Probeer het opnieuw.',
+  "This listing couldn't be loaded, or it isn't yours to edit.":
+    'Deze advertentie kon niet worden geladen, of hij is niet van jou.',
+  'Please choose an image file (JPG or PNG).': 'Kies een afbeelding (JPG of PNG).',
+  'That image is enormous — please pick one under 25 MB.':
+    'Die afbeelding is erg groot. Kies er een van minder dan 25 MB.',
+  'Please sign in again to upload a photo.': 'Log opnieuw in om een foto te uploaden.',
+  'Upload failed. Please try again.': 'Uploaden is niet gelukt. Probeer het opnieuw.',
+  'Please add a short title, e.g. "Experienced babysitter in De Pijp".':
+    'Voeg een korte titel toe, bijvoorbeeld "Ervaren oppas in De Pijp".',
+  'Please describe what you offer — parents read this first.':
+    'Beschrijf wat je aanbiedt. Dit lezen ouders als eerste.',
+  'Please pick at least one age group you work with.': 'Kies minstens één leeftijdsgroep waarmee je werkt.',
+  'Please enter a WhatsApp number so parents can contact you.':
+    'Vul een WhatsApp-nummer in, zodat ouders contact met je kunnen opnemen.',
+  'Enter a valid WhatsApp number, e.g. +31612345678 or 0612345678.':
+    'Vul een geldig WhatsApp-nummer in, bijvoorbeeld +31612345678 of 0612345678.',
+  'Please fill in a postcode — not sure? Just type 0000.':
+    'Vul een postcode in. Weet je hem niet? Typ dan 0000.',
+  'Your listing is live! 🎉': 'Je advertentie staat online! 🎉',
+  'Please fill in title, category and postcode.': 'Vul de titel, de categorie en de postcode in.',
+  'Please enter a WhatsApp number so members can contact you.':
+    'Vul een WhatsApp-nummer in, zodat leden contact met je kunnen opnemen.',
+  'Listing updated! ✅': 'Advertentie bijgewerkt! ✅',
+  Photo: 'Foto',
+  'Your listing': 'Je advertentie',
+  'Uploading…': 'Uploaden…',
+  'Change photo': 'Andere foto',
+  '📷 Upload photo': '📷 Foto uploaden',
+  Remove: 'Verwijderen',
+  "A friendly face helps parents choose you. Any photo works — we'll resize it for you.":
+    'Een vriendelijk gezicht helpt ouders om voor jou te kiezen. Elke foto is goed, wij passen het formaat aan.',
+  Price: 'Prijs',
+  '(recommended)': '(aanbevolen)',
+  '€12/hour': '€12/uur',
+  'Area(s)': 'Buurt(en)',
+  "Where you work / where you're based": 'Waar je werkt / waar je woont',
+  'Years of experience': 'Jaren ervaring',
+  'Select…': 'Kies…',
+  'Languages spoken': 'Talen die je spreekt',
+  Availability: 'Beschikbaarheid',
+  'Loading your listing…': 'Je advertentie wordt geladen…',
+  'STEP 2 OF 2': 'STAP 2 VAN 2',
+  "You're in! 🎉 One thing left…": 'Je bent binnen! 🎉 Nog één ding…',
+  'Which one are you?': 'Wat past bij jou?',
+  '🍼 I offer babysitting or a service': '🍼 Ik bied oppas of een dienst aan',
+  'Post your free listing so families can find you — takes 2 minutes.':
+    'Plaats je gratis advertentie zodat gezinnen je kunnen vinden. Het kost 2 minuten.',
+  "👨‍👩‍👧 I'm a parent looking for help": '👨‍👩‍👧 Ik ben een ouder en zoek hulp',
+  'One moment…': 'Een moment…',
+  'Tell us what you need — babysitters reply. Free.': 'Vertel wat je nodig hebt, oppassen reageren. Gratis.',
+  'Edit listing': 'Advertentie bewerken',
+  'Update your listing details below.': 'Pas hieronder de gegevens van je advertentie aan.',
+  'Basic info': 'Basisgegevens',
+  Title: 'Titel',
+  'Experienced babysitter in De Pijp': 'Ervaren oppas in De Pijp',
+  Category: 'Categorie',
+  Description: 'Beschrijving',
+  'Tell families about yourself…': 'Vertel gezinnen iets over jezelf…',
+  'Location & rate': 'Locatie & tarief',
+  Postcode: 'Postcode',
+  'Experience & availability': 'Ervaring & beschikbaarheid',
+  'Age groups you work with': 'Leeftijdsgroepen waarmee je werkt',
+  Contact: 'Contact',
+  'WhatsApp number': 'WhatsApp-nummer',
+  '+31612345678 or 0612345678': '+31612345678 of 0612345678',
+  'Members will contact you via WhatsApp': 'Leden nemen contact met je op via WhatsApp',
+  'Saving…': 'Opslaan…',
+  '✅ Save changes': '✅ Wijzigingen opslaan',
+  'Post a listing': 'Plaats een advertentie',
+  '✍️ Step 2 of 2: publish your listing': '✍️ Stap 2 van 2: plaats je advertentie',
+  'Just a few questions — takes 2 minutes.': 'Een paar vragen, het kost 2 minuten.',
+  'Without a listing, your profile stays invisible.': 'Zonder advertentie blijft je profiel onzichtbaar.',
+  '✍️ Picked up where you left off — your answers were saved.':
+    '✍️ Je gaat verder waar je was gebleven. Je antwoorden zijn bewaard.',
+  'What do you offer?': 'Wat bied je aan?',
+  'I offer…': 'Ik bied aan…',
+  'What you offer — tell the families about yourself': 'Wat je aanbiedt: vertel gezinnen iets over jezelf',
+  "I'm a warm, reliable sitter with 5 years of experience…":
+    'Ik ben een warme, betrouwbare oppas met 5 jaar ervaring…',
+  'Next → contact details': 'Verder → contactgegevens',
+  'How can parents reach you?': 'Hoe kunnen ouders je bereiken?',
+  'Parents will contact you via WhatsApp — this is how you get jobs.':
+    'Ouders nemen contact met je op via WhatsApp. Zo krijg je werk.',
+  'Not from Amsterdam or not sure? Just type <0>0000</0>.':
+    'Niet uit Amsterdam of weet je het niet? Typ dan <0>0000</0>.',
+  'Publishing…': 'Plaatsen…',
+  '🎉 Publish my listing': '🎉 Plaats mijn advertentie',
+  '← Back': '← Terug',
+  '🎉 Your listing is live!': '🎉 Je advertentie staat online!',
+  "A photo and a few details get you far more replies — add them now while you're here, or skip and do it later.":
+    'Met een foto en een paar details krijg je veel meer reacties. Voeg ze nu toe, of sla dit over en doe het later.',
+  'One more thing: turn on SOS alerts': 'Nog één ding: zet SOS-meldingen aan',
+  'Stand out (optional)': 'Val op (optioneel)',
+  '💾 Save details': '💾 Details opslaan',
+  "Skip — I'm done": 'Overslaan, ik ben klaar',
+  'Your listing is LIVE!': 'Je advertentie staat ONLINE!',
+  'Families in Amsterdam can now find you.': 'Gezinnen in Amsterdam kunnen je nu vinden.',
 }

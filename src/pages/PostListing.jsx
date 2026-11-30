@@ -8,6 +8,7 @@ import { buzz, playTada } from '../lib/attention.js'
 import ParticleHeader from '../components/ParticleHeader'
 import ConfettiBurst from '../components/ConfettiBurst'
 import SosAlertsCard from '../components/SosAlertsCard'
+import { t, tr } from '../i18n'
 
 const DESC_MAX = 500
 
@@ -19,6 +20,7 @@ let sitterRoleChosen = false
 // Unfinished new-listing answers survive tab closes and the exit modal.
 const DRAFT_KEY = 'ra_listing_draft_v1'
 
+// Saved to the database in English (filters and e-mails rely on it); shown via t().
 const NEGOTIABLE_PRICE = 'To be agreed with the parents'
 
 // Section accent colours
@@ -30,16 +32,16 @@ const ACCENT = {
 }
 
 const CATEGORIES = [
-  { value: 'babysitter', label: 'Babysitter' },
-  { value: 'services', label: 'Services' },
-  { value: 'community', label: 'Community' },
+  { value: 'babysitter', label: t('Babysitter') },
+  { value: 'services', label: t('Services') },
+  { value: 'community', label: t('Community') },
 ]
 
 const EXPERIENCE = [
-  { value: 0, label: 'Less than 1 year' },
-  { value: 1, label: '1-2 years' },
-  { value: 3, label: '3-5 years' },
-  { value: 5, label: '5+ years' },
+  { value: 0, label: t('Less than 1 year') },
+  { value: 1, label: t('1-2 years') },
+  { value: 3, label: t('3-5 years') },
+  { value: 5, label: t('5+ years') },
 ]
 
 const AGE_GROUPS = ['0-1 year', '1-2 years', '2-4 years', '4-6 years', '6-12 years']
@@ -146,14 +148,14 @@ function resizeImage(file, maxSize = 600, quality = 0.85) {
       const ctx = canvas.getContext('2d')
       ctx.drawImage(img, 0, 0, width, height)
       canvas.toBlob(
-        (blob) => (blob ? resolve(blob) : reject(new Error('Could not process that image.'))),
+        (blob) => (blob ? resolve(blob) : reject(new Error(t('Could not process that image.')))),
         'image/jpeg',
         quality,
       )
     }
     img.onerror = () => {
       URL.revokeObjectURL(url)
-      reject(new Error('Could not read that image.'))
+      reject(new Error(t('Could not read that image.')))
     }
     img.src = url
   })
@@ -198,7 +200,7 @@ function PillGroup({ options, selected, onToggle }) {
     <div className="flex flex-wrap gap-2">
       {options.map((opt) => (
         <Pill key={opt} selected={selected.includes(opt)} onClick={() => onToggle(opt)}>
-          {opt}
+          {t(opt)}
         </Pill>
       ))}
     </div>
@@ -207,7 +209,7 @@ function PillGroup({ options, selected, onToggle }) {
 
 // "Part X of 3" progress bar for the create wizard.
 function WizardProgress({ step }) {
-  const LABELS = ['What you offer', 'Contact & area', 'Finishing touches']
+  const LABELS = [t('What you offer'), t('Contact & area'), t('Finishing touches')]
   return (
     <div style={{ marginTop: 24 }}>
       <div style={{ display: 'flex', gap: 6 }}>
@@ -226,8 +228,8 @@ function WizardProgress({ step }) {
         ))}
       </div>
       <p className="text-white/60 text-sm mt-2" style={{ fontWeight: 600 }}>
-        Part {step} of 3 — {LABELS[step - 1]}
-        {step === 3 && <span className="text-white/40"> (optional)</span>}
+        {t('Part {n} of 3 — {label}', { n: step, label: LABELS[step - 1] })}
+        {step === 3 && <span className="text-white/40"> {t('(optional)')}</span>}
       </p>
     </div>
   )
@@ -315,7 +317,7 @@ export default function PostListing() {
   // Autosave the draft (debounced) while the new listing isn't published yet.
   useEffect(() => {
     if (isEdit || published) return
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       try {
         localStorage.setItem(
           DRAFT_KEY,
@@ -339,7 +341,7 @@ export default function PostListing() {
         // Storage blocked — the form still works, the draft just won't survive.
       }
     }, 500)
-    return () => clearTimeout(t)
+    return () => clearTimeout(timer)
   }, [
     isEdit,
     published,
@@ -390,7 +392,7 @@ export default function PostListing() {
     const { error: roleError } = await supabase.rpc('choose_parent')
     if (roleError) {
       setRoleSaving(false)
-      setError("Couldn't save your choice — please try again.")
+      setError(t("Couldn't save your choice — please try again."))
       return
     }
     await refreshProfile()
@@ -413,7 +415,7 @@ export default function PostListing() {
         .single()
       if (cancelled) return
       if (dbError || !data) {
-        setError("This listing couldn't be loaded, or it isn't yours to edit.")
+        setError(t("This listing couldn't be loaded, or it isn't yours to edit."))
         setLoading(false)
         return
       }
@@ -459,15 +461,15 @@ export default function PostListing() {
     setPhotoError('')
 
     if (!file.type.startsWith('image/')) {
-      setPhotoError('Please choose an image file (JPG or PNG).')
+      setPhotoError(t('Please choose an image file (JPG or PNG).'))
       return
     }
     if (file.size > 25 * 1024 * 1024) {
-      setPhotoError('That image is enormous — please pick one under 25 MB.')
+      setPhotoError(t('That image is enormous — please pick one under 25 MB.'))
       return
     }
     if (!user) {
-      setPhotoError('Please sign in again to upload a photo.')
+      setPhotoError(t('Please sign in again to upload a photo.'))
       return
     }
 
@@ -486,7 +488,7 @@ export default function PostListing() {
       const { data } = supabase.storage.from('listing-photos').getPublicUrl(path)
       setPhotoUrl(data.publicUrl)
     } catch (err) {
-      setPhotoError(err.message || 'Upload failed. Please try again.')
+      setPhotoError(err.message || t('Upload failed. Please try again.'))
     } finally {
       setPhotoUploading(false)
     }
@@ -506,19 +508,19 @@ export default function PostListing() {
 
   function validateStep1() {
     if (!title.trim()) {
-      fail('title', titleRef, 'Please add a short title, e.g. "Experienced babysitter in De Pijp".')
+      fail('title', titleRef, t('Please add a short title, e.g. "Experienced babysitter in De Pijp".'))
       return false
     }
     if (!description.trim()) {
       fail(
         'description',
         descriptionRef,
-        'Please describe what you offer — parents read this first.',
+        t('Please describe what you offer — parents read this first.'),
       )
       return false
     }
     if (category === 'babysitter' && ageGroups.length === 0) {
-      fail('ageGroups', ageGroupsRef, 'Please pick at least one age group you work with.')
+      fail('ageGroups', ageGroupsRef, t('Please pick at least one age group you work with.'))
       return false
     }
     return true
@@ -527,14 +529,14 @@ export default function PostListing() {
   function validateStep2() {
     const normalizedPhone = phone.replace(/[\s-]/g, '')
     if (!normalizedPhone) {
-      fail('phone', phoneRef, 'Please enter a WhatsApp number so parents can contact you.')
+      fail('phone', phoneRef, t('Please enter a WhatsApp number so parents can contact you.'))
       return false
     }
     if (!/^(\+\d{8,15}|0\d{8,12})$/.test(normalizedPhone)) {
       fail(
         'phone',
         phoneRef,
-        'Enter a valid WhatsApp number, e.g. +31612345678 or 0612345678.',
+        t('Enter a valid WhatsApp number, e.g. +31612345678 or 0612345678.'),
       )
       return false
     }
@@ -542,7 +544,7 @@ export default function PostListing() {
       fail(
         'postcode',
         postcodeRef,
-        "Please fill in a postcode — not sure? Just type 0000.",
+        t('Please fill in a postcode — not sure? Just type 0000.'),
       )
       return false
     }
@@ -603,7 +605,7 @@ export default function PostListing() {
       buzz([60, 40, 60, 40, 160])
       setCelebrating(true)
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
+      setError(err.message || t('Something went wrong. Please try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -613,7 +615,7 @@ export default function PostListing() {
   async function handleSaveExtras(e) {
     e.preventDefault()
     if (!createdId) {
-      navigate('/listings', { state: { toast: 'Your listing is live! 🎉' } })
+      navigate('/listings', { state: { toast: t('Your listing is live! 🎉') } })
       return
     }
     setSubmitting(true)
@@ -632,9 +634,9 @@ export default function PostListing() {
         setError(dbError.message)
         return
       }
-      navigate('/listings', { state: { toast: 'Your listing is live! 🎉' } })
+      navigate('/listings', { state: { toast: t('Your listing is live! 🎉') } })
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
+      setError(err.message || t('Something went wrong. Please try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -645,16 +647,16 @@ export default function PostListing() {
     setError('')
 
     if (!title.trim() || !category || !postcode.trim()) {
-      setError('Please fill in title, category and postcode.')
+      setError(t('Please fill in title, category and postcode.'))
       return
     }
     const normalizedPhone = phone.replace(/[\s-]/g, '')
     if (!normalizedPhone) {
-      setError('Please enter a WhatsApp number so members can contact you.')
+      setError(t('Please enter a WhatsApp number so members can contact you.'))
       return
     }
     if (!/^(\+\d{8,15}|0\d{8,12})$/.test(normalizedPhone)) {
-      setError('Enter a valid WhatsApp number, e.g. +31612345678 or 0612345678.')
+      setError(t('Enter a valid WhatsApp number, e.g. +31612345678 or 0612345678.'))
       return
     }
 
@@ -679,9 +681,9 @@ export default function PostListing() {
         setError(dbError.message)
         return
       }
-      navigate('/my-listings', { state: { toast: 'Listing updated! ✅' } })
+      navigate('/my-listings', { state: { toast: t('Listing updated! ✅') } })
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
+      setError(err.message || t('Something went wrong. Please try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -695,7 +697,7 @@ export default function PostListing() {
 
   const photoField = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <Label>Photo</Label>
+      <Label>{t('Photo')}</Label>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <div
           style={{
@@ -715,7 +717,7 @@ export default function PostListing() {
           {photoUrl ? (
             <img
               src={photoUrl}
-              alt="Your listing"
+              alt={t('Your listing')}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           ) : (
@@ -737,10 +739,10 @@ export default function PostListing() {
             }}
           >
             {photoUploading
-              ? 'Uploading…'
+              ? t('Uploading…')
               : photoUrl
-                ? 'Change photo'
-                : '📷 Upload photo'}
+                ? t('Change photo')
+                : t('📷 Upload photo')}
             <input
               type="file"
               accept="image/*"
@@ -763,13 +765,13 @@ export default function PostListing() {
                 padding: 0,
               }}
             >
-              Remove
+              {t('Remove')}
             </button>
           )}
         </div>
       </div>
       <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>
-        A friendly face helps parents choose you. Any photo works — we'll resize it for you.
+        {t("A friendly face helps parents choose you. Any photo works — we'll resize it for you.")}
       </span>
       {photoError && (
         <span style={{ color: '#f87171', fontSize: 12 }}>{photoError}</span>
@@ -780,15 +782,15 @@ export default function PostListing() {
   const priceField = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
       <Label>
-        Price{' '}
-        <span style={{ color: 'rgba(52,211,153,0.9)', fontWeight: 600 }}>(recommended)</span>
+        {t('Price')}{' '}
+        <span style={{ color: 'rgba(52,211,153,0.9)', fontWeight: 600 }}>{t('(recommended)')}</span>
       </Label>
       <input
         type="text"
         value={priceNegotiable ? '' : price}
         disabled={priceNegotiable}
         onChange={(e) => setPrice(e.target.value)}
-        placeholder={priceNegotiable ? NEGOTIABLE_PRICE : '€12/hour'}
+        placeholder={priceNegotiable ? t(NEGOTIABLE_PRICE) : t('€12/hour')}
         className="pl-input"
         style={priceNegotiable ? { opacity: 0.55 } : undefined}
       />
@@ -808,14 +810,14 @@ export default function PostListing() {
           onChange={(e) => setPriceNegotiable(e.target.checked)}
           style={{ accentColor: '#34d399', width: 15, height: 15 }}
         />
-        To be agreed with the parents
+        {t(NEGOTIABLE_PRICE)}
       </label>
     </div>
   )
 
   const areasField = (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <Label>Area(s)</Label>
+      <Label>{t('Area(s)')}</Label>
       <input
         type="text"
         value={neighbourhood}
@@ -824,21 +826,21 @@ export default function PostListing() {
         className="pl-input"
       />
       <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>
-        Where you work / where you're based
+        {t("Where you work / where you're based")}
       </span>
     </label>
   )
 
   const experienceField = (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <Label>Years of experience</Label>
+      <Label>{t('Years of experience')}</Label>
       <select
         value={experienceYears}
         onChange={(e) => setExperienceYears(e.target.value)}
         className="pl-input"
       >
         <option value="" style={{ color: 'black' }}>
-          Select…
+          {t('Select…')}
         </option>
         {EXPERIENCE.map((x) => (
           <option key={x.value} value={x.value} style={{ color: 'black' }}>
@@ -851,14 +853,14 @@ export default function PostListing() {
 
   const languagesField = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <Label>Languages spoken</Label>
+      <Label>{t('Languages spoken')}</Label>
       <PillGroup options={LANGUAGES} selected={languages} onToggle={toggle(setLanguages)} />
     </div>
   )
 
   const availabilityField = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <Label>Availability</Label>
+      <Label>{t('Availability')}</Label>
       <PillGroup
         options={AVAILABILITY}
         selected={availability}
@@ -870,7 +872,7 @@ export default function PostListing() {
   if (isEdit && loading) {
     return (
       <section className="mx-auto px-6 py-16 text-center text-white/60" style={{ maxWidth: 680 }}>
-        Loading your listing…
+        {t('Loading your listing…')}
       </section>
     )
   }
@@ -885,12 +887,12 @@ export default function PostListing() {
           className="text-center font-bold"
           style={{ color: '#34d399', fontSize: 14, letterSpacing: '0.06em' }}
         >
-          STEP 2 OF 2
+          {t('STEP 2 OF 2')}
         </p>
         <h1 className="text-white text-3xl font-bold text-center mt-2">
-          You're in! 🎉 One thing left…
+          {t("You're in! 🎉 One thing left…")}
         </h1>
-        <p className="text-white/65 text-center mt-3">Which one are you?</p>
+        <p className="text-white/65 text-center mt-3">{t('Which one are you?')}</p>
 
         <button
           type="button"
@@ -912,10 +914,10 @@ export default function PostListing() {
           }}
         >
           <span className="text-white font-bold" style={{ fontSize: 19 }}>
-            🍼 I offer babysitting or a service
+            {t('🍼 I offer babysitting or a service')}
           </span>
           <span className="block text-white/70 mt-1" style={{ fontSize: 14 }}>
-            Post your free listing so families can find you — takes 2 minutes.
+            {t('Post your free listing so families can find you — takes 2 minutes.')}
           </span>
         </button>
 
@@ -936,10 +938,10 @@ export default function PostListing() {
           }}
         >
           <span className="text-white font-bold" style={{ fontSize: 17 }}>
-            👨‍👩‍👧 I'm a parent looking for help
+            {t("👨‍👩‍👧 I'm a parent looking for help")}
           </span>
           <span className="block text-white/60 mt-1" style={{ fontSize: 14 }}>
-            {roleSaving ? 'One moment…' : 'Tell us what you need — babysitters reply. Free.'}
+            {roleSaving ? t('One moment…') : t('Tell us what you need — babysitters reply. Free.')}
           </span>
         </button>
 
@@ -953,25 +955,25 @@ export default function PostListing() {
     return (
       <section className="mx-auto px-6 py-12" style={{ maxWidth: 680 }}>
         <ParticleHeader>
-          <h1 className="pl-title">Edit listing</h1>
+          <h1 className="pl-title">{t('Edit listing')}</h1>
         </ParticleHeader>
-        <p className="mt-3 text-white/60">Update your listing details below.</p>
+        <p className="mt-3 text-white/60">{t('Update your listing details below.')}</p>
 
         <form onSubmit={handleEditSubmit} style={{ marginTop: 24 }}>
-          <Card accent={ACCENT.basic} icon={<PencilIcon color={ACCENT.basic} />} title="Basic info">
+          <Card accent={ACCENT.basic} icon={<PencilIcon color={ACCENT.basic} />} title={t('Basic info')}>
             {photoField}
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>Title</Label>
+              <Label>{t('Title')}</Label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Experienced babysitter in De Pijp"
+                placeholder={t('Experienced babysitter in De Pijp')}
                 className="pl-input"
               />
             </label>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>Category</Label>
+              <Label>{t('Category')}</Label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
@@ -985,13 +987,13 @@ export default function PostListing() {
               </select>
             </label>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>Description</Label>
+              <Label>{t('Description')}</Label>
               <textarea
                 value={description}
                 maxLength={DESC_MAX}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
-                placeholder="Tell families about yourself…"
+                placeholder={t('Tell families about yourself…')}
                 className="pl-input"
                 style={{ resize: 'vertical' }}
               />
@@ -1004,10 +1006,10 @@ export default function PostListing() {
           <Card
             accent={ACCENT.location}
             icon={<PinIcon color={ACCENT.location} />}
-            title="Location & rate"
+            title={t('Location & rate')}
           >
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>Postcode</Label>
+              <Label>{t('Postcode')}</Label>
               <input
                 type="text"
                 value={postcode}
@@ -1023,29 +1025,29 @@ export default function PostListing() {
           <Card
             accent={ACCENT.experience}
             icon={<StarIcon color={ACCENT.experience} />}
-            title="Experience & availability"
+            title={t('Experience & availability')}
           >
             {experienceField}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <Label>Age groups you work with</Label>
+              <Label>{t('Age groups you work with')}</Label>
               <PillGroup options={AGE_GROUPS} selected={ageGroups} onToggle={toggle(setAgeGroups)} />
             </div>
             {languagesField}
             {availabilityField}
           </Card>
 
-          <Card accent={ACCENT.contact} icon={<ChatIcon color={ACCENT.contact} />} title="Contact">
+          <Card accent={ACCENT.contact} icon={<ChatIcon color={ACCENT.contact} />} title={t('Contact')}>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>WhatsApp number</Label>
+              <Label>{t('WhatsApp number')}</Label>
               <input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+31612345678 or 0612345678"
+                placeholder={t('+31612345678 or 0612345678')}
                 className="pl-input"
               />
               <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>
-                Members will contact you via WhatsApp
+                {t('Members will contact you via WhatsApp')}
               </span>
             </label>
           </Card>
@@ -1053,7 +1055,7 @@ export default function PostListing() {
           {error && <p style={{ color: '#f87171', marginTop: 16, fontSize: 14 }}>{error}</p>}
 
           <button type="submit" disabled={submitting} className="pl-submit">
-            {submitting ? 'Saving…' : '✅ Save changes'}
+            {submitting ? t('Saving…') : t('✅ Save changes')}
           </button>
         </form>
       </section>
@@ -1064,7 +1066,7 @@ export default function PostListing() {
   return (
     <section className="mx-auto px-6 py-12" style={{ maxWidth: 680 }}>
       <ParticleHeader>
-        <h1 className="pl-title">Post a listing</h1>
+        <h1 className="pl-title">{t('Post a listing')}</h1>
       </ParticleHeader>
 
       {isWelcome && step < 3 && (
@@ -1079,12 +1081,12 @@ export default function PostListing() {
           }}
         >
           <p className="text-white font-bold" style={{ fontSize: 16 }}>
-            ✍️ Step 2 of 2: publish your listing
+            {t('✍️ Step 2 of 2: publish your listing')}
           </p>
           <p className="text-white/75 text-sm mt-1">
-            Just a few questions — takes 2 minutes.{' '}
+            {t('Just a few questions — takes 2 minutes.')}{' '}
             <strong className="text-white">
-              Without a listing, your profile stays invisible.
+              {t('Without a listing, your profile stays invisible.')}
             </strong>
           </p>
         </div>
@@ -1101,7 +1103,7 @@ export default function PostListing() {
             padding: '10px 14px',
           }}
         >
-          ✍️ Picked up where you left off — your answers were saved.
+          {t('✍️ Picked up where you left off — your answers were saved.')}
         </p>
       )}
 
@@ -1112,10 +1114,10 @@ export default function PostListing() {
           <Card
             accent={ACCENT.basic}
             icon={<PencilIcon color={ACCENT.basic} />}
-            title="What do you offer?"
+            title={t('What do you offer?')}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <Label>I offer…</Label>
+              <Label>{t('I offer…')}</Label>
               <div className="flex flex-wrap gap-2">
                 {CATEGORIES.map((c) => (
                   <Pill
@@ -1130,26 +1132,26 @@ export default function PostListing() {
             </div>
 
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>Title</Label>
+              <Label>{t('Title')}</Label>
               <input
                 ref={titleRef}
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Experienced babysitter in De Pijp"
+                placeholder={t('Experienced babysitter in De Pijp')}
                 className={inputClass('title')}
               />
             </label>
 
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>What you offer — tell the families about yourself</Label>
+              <Label>{t('What you offer — tell the families about yourself')}</Label>
               <textarea
                 ref={descriptionRef}
                 value={description}
                 maxLength={DESC_MAX}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
-                placeholder="I'm a warm, reliable sitter with 5 years of experience…"
+                placeholder={t("I'm a warm, reliable sitter with 5 years of experience…")}
                 className={inputClass('description')}
                 style={{ resize: 'vertical' }}
               />
@@ -1164,7 +1166,7 @@ export default function PostListing() {
                 tabIndex={-1}
                 style={{ display: 'flex', flexDirection: 'column', gap: 8, outline: 'none' }}
               >
-                <Label>Age groups you work with</Label>
+                <Label>{t('Age groups you work with')}</Label>
                 <PillGroup
                   options={AGE_GROUPS}
                   selected={ageGroups}
@@ -1179,7 +1181,7 @@ export default function PostListing() {
           {error && <p style={{ color: '#f87171', marginTop: 16, fontSize: 14 }}>{error}</p>}
 
           <button type="submit" className={`pl-submit${isWelcome ? ' listing-cta-pulse' : ''}`}>
-            Next → contact details
+            {t('Next → contact details')}
           </button>
         </form>
       )}
@@ -1189,26 +1191,26 @@ export default function PostListing() {
           <Card
             accent={ACCENT.contact}
             icon={<ChatIcon color={ACCENT.contact} />}
-            title="How can parents reach you?"
+            title={t('How can parents reach you?')}
           >
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>WhatsApp number</Label>
+              <Label>{t('WhatsApp number')}</Label>
               <input
                 ref={phoneRef}
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+31612345678 or 0612345678"
+                placeholder={t('+31612345678 or 0612345678')}
                 className={inputClass('phone')}
                 style={{ fontSize: 17, padding: '14px 16px' }}
               />
               <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>
-                Parents will contact you via WhatsApp — this is how you get jobs.
+                {t('Parents will contact you via WhatsApp — this is how you get jobs.')}
               </span>
             </label>
 
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <Label>Postcode</Label>
+              <Label>{t('Postcode')}</Label>
               <input
                 ref={postcodeRef}
                 type="text"
@@ -1218,7 +1220,7 @@ export default function PostListing() {
                 className={inputClass('postcode')}
               />
               <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>
-                Not from Amsterdam or not sure? Just type <strong>0000</strong>.
+                {tr('Not from Amsterdam or not sure? Just type <0>0000</0>.', (c) => <strong>{c}</strong>)}
               </span>
             </label>
           </Card>
@@ -1230,7 +1232,7 @@ export default function PostListing() {
             disabled={submitting || celebrating}
             className={`pl-submit${isWelcome && !celebrating ? ' listing-cta-pulse' : ''}`}
           >
-            {submitting ? 'Publishing…' : '🎉 Publish my listing'}
+            {submitting ? t('Publishing…') : t('🎉 Publish my listing')}
           </button>
 
           <button
@@ -1251,7 +1253,7 @@ export default function PostListing() {
               cursor: 'pointer',
             }}
           >
-            ← Back
+            {t('← Back')}
           </button>
         </form>
       )}
@@ -1268,22 +1270,21 @@ export default function PostListing() {
             }}
           >
             <p className="text-white font-bold" style={{ fontSize: 16 }}>
-              🎉 Your listing is live!
+              {t('🎉 Your listing is live!')}
             </p>
             <p className="text-white/75 text-sm mt-1">
-              A photo and a few details get you far more replies — add them now while
-              you're here, or skip and do it later.
+              {t("A photo and a few details get you far more replies — add them now while you're here, or skip and do it later.")}
             </p>
           </div>
 
           <div style={{ marginBottom: 20 }}>
-            <SosAlertsCard title="One more thing: turn on SOS alerts" />
+            <SosAlertsCard title={t('One more thing: turn on SOS alerts')} />
           </div>
 
           <Card
             accent={ACCENT.experience}
             icon={<StarIcon color={ACCENT.experience} />}
-            title="Stand out (optional)"
+            title={t('Stand out (optional)')}
           >
             {photoField}
             {areasField}
@@ -1295,12 +1296,12 @@ export default function PostListing() {
           {error && <p style={{ color: '#f87171', marginTop: 16, fontSize: 14 }}>{error}</p>}
 
           <button type="submit" disabled={submitting} className="pl-submit">
-            {submitting ? 'Saving…' : '💾 Save details'}
+            {submitting ? t('Saving…') : t('💾 Save details')}
           </button>
           <button
             type="button"
             onClick={() =>
-              navigate('/listings', { state: { toast: 'Your listing is live! 🎉' } })
+              navigate('/listings', { state: { toast: t('Your listing is live! 🎉') } })
             }
             style={{
               display: 'block',
@@ -1313,7 +1314,7 @@ export default function PostListing() {
               cursor: 'pointer',
             }}
           >
-            Skip — I'm done
+            {t("Skip — I'm done")}
           </button>
         </form>
       )}
@@ -1343,10 +1344,10 @@ export default function PostListing() {
             <div>
               <div style={{ fontSize: 64, lineHeight: 1 }}>🎉</div>
               <h2 className="text-white font-bold" style={{ fontSize: 30, marginTop: 16 }}>
-                Your listing is LIVE!
+                {t('Your listing is LIVE!')}
               </h2>
               <p className="text-white/75 mt-2" style={{ fontSize: 16 }}>
-                Families in Amsterdam can now find you.
+                {t('Families in Amsterdam can now find you.')}
               </p>
             </div>
           </div>

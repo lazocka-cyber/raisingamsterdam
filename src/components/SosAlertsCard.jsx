@@ -1,10 +1,11 @@
 import NotifyButton from './NotifyButton'
 import SirenIcon from './SirenIcon'
+import { t } from '../i18n'
 
 // For babysitters and services: an SOS only reaches them if their phone can
 // ping, so turning on alerts is the first thing they see (dashboard, and right
 // after publishing a listing).
-export default function SosAlertsCard({ title = 'Turn on SOS alerts' }) {
+export default function SosAlertsCard({ title = t('Turn on SOS alerts') }) {
   return (
     <div
       style={{
@@ -22,8 +23,7 @@ export default function SosAlertsCard({ title = 'Turn on SOS alerts' }) {
         {title}
       </p>
       <p className="text-white/75 text-sm" style={{ marginTop: 6, lineHeight: 1.55 }}>
-        Families who need a sitter fast send an SOS. With alerts on, your phone pings
-        right away and you can be the one who helps.
+        {t('Families who need a sitter fast send an SOS. With alerts on, your phone pings right away and you can be the one who helps.')}
       </p>
       <NotifyButton />
     </div>

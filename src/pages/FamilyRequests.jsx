@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { daysAgo } from '../lib/listingUtils'
 import LinkifiedText from '../components/LinkifiedText'
 import { setParentIntent } from '../lib/intent'
+import { t } from '../i18n'
 
 // "Families looking for help" — parents post requests for free, sitters and
 // services with a listing tap "I can help". See supabase/family_requests.sql.
@@ -45,12 +46,12 @@ function RequestCard({ request, offerCount, action }) {
         <div className="flex flex-wrap gap-2" style={{ marginTop: 10 }}>
           {request.days?.map((d) => (
             <Tag key={d} color="#60d0ff">
-              {d}
+              {t(d)}
             </Tag>
           ))}
           {request.age_groups?.map((a) => (
             <Tag key={a} color="#a78bfa">
-              👶 {a}
+              👶 {t(a)}
             </Tag>
           ))}
         </div>
@@ -66,7 +67,7 @@ function RequestCard({ request, offerCount, action }) {
 
       {offerCount > 0 && (
         <p className="text-white/50 text-xs" style={{ marginTop: 10 }}>
-          🙋 {offerCount} {offerCount === 1 ? 'person has' : 'people have'} offered help
+          🙋 {offerCount === 1 ? t('1 person has offered help') : t('{n} people have offered help', { n: offerCount })}
         </p>
       )}
 
@@ -110,8 +111,8 @@ export default function FamilyRequests() {
   useEffect(() => {
     if (!location.state?.toast) return
     window.history.replaceState({}, '')
-    const t = setTimeout(() => setToast(''), 8000)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setToast(''), 8000)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -172,7 +173,7 @@ export default function FamilyRequests() {
       .single()
     setBusyId(null)
     if (dbError) {
-      setOfferError("Couldn't send your offer — please try again.")
+      setOfferError(t("Couldn't send your offer — please try again."))
       return
     }
     setMyOffers((prev) => ({ ...prev, [requestId]: data.id }))
@@ -198,21 +199,21 @@ export default function FamilyRequests() {
     if (user && request.user_id === user.id) {
       return (
         <Link to="/my-requests" style={{ ...helpBtn, background: 'rgba(255,255,255,0.08)', color: 'white' }}>
-          Your request · see who replied
+          {t('Your request · see who replied')}
         </Link>
       )
     }
     if (myOffers[request.id]) {
       return (
         <div className="flex items-center justify-between gap-3">
-          <span style={{ color: GREEN, fontWeight: 700, fontSize: 14 }}>✓ You offered help</span>
+          <span style={{ color: GREEN, fontWeight: 700, fontSize: 14 }}>{t('✓ You offered help')}</span>
           <button
             type="button"
             disabled={busyId === request.id}
             onClick={() => withdraw(request.id)}
             style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.45)', fontSize: 13, textDecoration: 'underline', cursor: 'pointer' }}
           >
-            Withdraw
+            {t('Withdraw')}
           </button>
         </div>
       )
@@ -220,29 +221,29 @@ export default function FamilyRequests() {
     if (!user) {
       return (
         <Link to="/register" style={helpBtn}>
-          I can help · sign up free
+          {t('I can help · sign up free')}
         </Link>
       )
     }
     if (myListings.length === 0) {
       return (
         <Link to="/post-listing" style={helpBtn}>
-          I can help · post your free listing first
+          {t('I can help · post your free listing first')}
         </Link>
       )
     }
     return (
       <button type="button" disabled={busyId === request.id} onClick={() => offerHelp(request.id)} style={helpBtn}>
-        {busyId === request.id ? 'Sending…' : '🙋 I can help'}
+        {busyId === request.id ? t('Sending…') : t('🙋 I can help')}
       </button>
     )
   }
 
   return (
     <section className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="text-3xl font-bold text-white">Families looking for help</h1>
+      <h1 className="text-3xl font-bold text-white">{t('Families looking for help')}</h1>
       <p className="mt-2 text-white/60">
-        Parents in Amsterdam post what they need. Babysitters and services can offer help — free.
+        {t('Parents in Amsterdam post what they need. Babysitters and services can offer help — free.')}
       </p>
 
       {/* Parents: the free first step */}
@@ -257,9 +258,9 @@ export default function FamilyRequests() {
         className="flex flex-wrap items-center gap-3"
       >
         <div style={{ flex: '1 1 220px' }}>
-          <p className="text-white font-semibold">Looking for a babysitter?</p>
+          <p className="text-white font-semibold">{t('Looking for a babysitter?')}</p>
           <p className="text-white/60 text-sm" style={{ marginTop: 2 }}>
-            Post a free request. Babysitters near you reply.
+            {t('Post a free request. Babysitters near you reply.')}
           </p>
         </div>
         <button
@@ -270,14 +271,14 @@ export default function FamilyRequests() {
           }}
           style={{ ...helpBtn, width: 'auto', padding: '11px 20px' }}
         >
-          Post a free request
+          {t('Post a free request')}
         </button>
       </div>
 
       {/* Sitters with more than one listing pick which one they offer with */}
       {myListings.length > 1 && (
         <label className="flex flex-wrap items-center gap-2 text-white/60 text-sm" style={{ marginTop: 16 }}>
-          Offer help with:
+          {t('Offer help with:')}
           <select
             value={chosenListing}
             onChange={(e) => setChosenListing(e.target.value)}
@@ -317,13 +318,13 @@ export default function FamilyRequests() {
 
       <div className="mt-8">
         {loading ? (
-          <p className="text-white/50">Loading requests…</p>
+          <p className="text-white/50">{t('Loading requests…')}</p>
         ) : error ? (
-          <p style={{ color: '#fca5a5' }}>Could not load requests: {error}</p>
+          <p style={{ color: '#fca5a5' }}>{t('Could not load requests:')} {error}</p>
         ) : requests.length === 0 ? (
           <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-10 text-center">
-            <p className="text-white/70 text-lg">No requests right now.</p>
-            <p className="text-white/50 mt-2">When a family posts what they need, it shows up here.</p>
+            <p className="text-white/70 text-lg">{t('No requests right now.')}</p>
+            <p className="text-white/50 mt-2">{t('When a family posts what they need, it shows up here.')}</p>
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">

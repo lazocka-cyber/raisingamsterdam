@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { buzz } from '../lib/attention'
+import { t, tr } from '../i18n'
 
 // The one place that makes sure a signed-in sitter without a listing always
 // ends up on /post-listing, no matter where they land (magic link, navbar,
@@ -98,12 +99,13 @@ export default function ListingGate() {
       >
         <div style={{ fontSize: 46, lineHeight: 1 }}>⚠️</div>
         <h2 className="text-white font-bold" style={{ fontSize: 22, marginTop: 14 }}>
-          Your listing isn't live yet!
+          {t("Your listing isn't live yet!")}
         </h2>
         <p className="text-white/70" style={{ fontSize: 15, marginTop: 10, lineHeight: 1.5 }}>
-          Signing up is only step 1. Until you post your listing,{' '}
-          <strong className="text-white">parents cannot see you at all</strong> — your
-          profile is invisible.
+          {tr(
+            'Signing up is only step 1. Until you post your listing, <0>parents cannot see you at all</0> — your profile is invisible.',
+            (c) => <strong className="text-white">{c}</strong>,
+          )}
         </p>
         <button
           type="button"
@@ -124,7 +126,7 @@ export default function ListingGate() {
             cursor: 'pointer',
           }}
         >
-          ✍️ Finish my listing (2 min)
+          {t('✍️ Finish my listing (2 min)')}
         </button>
         <button
           type="button"
@@ -142,7 +144,7 @@ export default function ListingGate() {
             cursor: 'pointer',
           }}
         >
-          Leave anyway — I understand nobody can find me
+          {t('Leave anyway — I understand nobody can find me')}
         </button>
       </div>
     </div>

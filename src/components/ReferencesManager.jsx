@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { Stars } from './Stars'
+import { t } from '../i18n'
 
+// The WhatsApp message and the /reference page it links to stay English for
+// now (the reference page is not translated yet).
 // Owner side of references (see supabase/sitter_references.sql): the share
 // link, WhatsApp/copy buttons, and approving references families have sent.
 
@@ -47,7 +50,7 @@ export default function ReferencesManager({ listingId }) {
       setCopied(true)
       setTimeout(() => setCopied(false), 2500)
     } catch {
-      window.prompt('Copy this link:', link)
+      window.prompt(t('Copy this link:'), link)
     }
   }
 
@@ -60,7 +63,7 @@ export default function ReferencesManager({ listingId }) {
     })
     setBusyId(null)
     if (rpcError) {
-      setError("Couldn't save — please try again.")
+      setError(t("Couldn't save — please try again."))
       return
     }
     setRefs((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)))
@@ -78,10 +81,9 @@ export default function ReferencesManager({ listingId }) {
         padding: '14px 14px',
       }}
     >
-      <p className="text-white font-semibold">⭐ Get references</p>
+      <p className="text-white font-semibold">{t('⭐ Get references')}</p>
       <p className="text-white/60 text-sm" style={{ marginTop: 4, lineHeight: 1.5 }}>
-        Families you've worked for can vouch for you — no account needed. You approve each
-        one before it shows.
+        {t("Families you've worked for can vouch for you — no account needed. You approve each one before it shows.")}
       </p>
       <p
         className="text-white/50 text-xs"
@@ -96,7 +98,7 @@ export default function ReferencesManager({ listingId }) {
           rel="noopener noreferrer"
           style={{ ...smallBtn, background: '#25D366', color: '#073b1c' }}
         >
-          Send on WhatsApp
+          {t('Send on WhatsApp')}
         </a>
         <button
           type="button"
@@ -108,14 +110,14 @@ export default function ReferencesManager({ listingId }) {
             border: '1px solid rgba(255,255,255,0.25)',
           }}
         >
-          {copied ? 'Copied ✓' : 'Copy link'}
+          {copied ? t('Copied ✓') : t('Copy link')}
         </button>
       </div>
 
       {pending.length > 0 && (
         <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <p className="text-white text-sm font-semibold">
-            {pending.length} new {pending.length === 1 ? 'reference' : 'references'} to approve
+            {pending.length === 1 ? t('1 new reference to approve') : t('{n} new references to approve', { n: pending.length })}
           </p>
           {pending.map((r) => (
             <div key={r.id} style={{ background: 'rgba(0,0,0,0.2)', borderRadius: 10, padding: 12 }}>
@@ -134,7 +136,7 @@ export default function ReferencesManager({ listingId }) {
                   onClick={() => setStatus(r.id, 'approved')}
                   style={{ ...smallBtn, background: '#34d399', color: '#042C53', border: 'none' }}
                 >
-                  Show on my profile
+                  {t('Show on my profile')}
                 </button>
                 <button
                   type="button"
@@ -147,7 +149,7 @@ export default function ReferencesManager({ listingId }) {
                     border: '1px solid rgba(255,255,255,0.2)',
                   }}
                 >
-                  Don't show
+                  {t("Don't show")}
                 </button>
               </div>
             </div>
@@ -158,7 +160,7 @@ export default function ReferencesManager({ listingId }) {
       {approved.length > 0 && (
         <details style={{ marginTop: 12 }}>
           <summary className="text-white/60 text-sm" style={{ cursor: 'pointer' }}>
-            {approved.length} on your profile
+            {t('{n} on your profile', { n: approved.length })}
           </summary>
           <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 8 }}>
             {approved.map((r) => (
@@ -172,7 +174,7 @@ export default function ReferencesManager({ listingId }) {
                   onClick={() => setStatus(r.id, 'hidden')}
                   style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.45)', fontSize: 12, textDecoration: 'underline', cursor: 'pointer' }}
                 >
-                  Hide
+                  {t('Hide')}
                 </button>
               </div>
             ))}

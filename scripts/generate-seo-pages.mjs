@@ -71,6 +71,12 @@ const pages = [
     description: 'Parents in Amsterdam post what childcare help they need. Babysitters and local services can offer help for free.',
     heading: 'Families looking for help in Amsterdam',
     copy: 'Parents post a free request with their neighbourhood, days and children\'s ages. Babysitters and services in Amsterdam can offer help.',
+    nl: {
+      title: 'Gezinnen die een oppas zoeken in Amsterdam | RaisingAmsterdam',
+      description: 'Ouders in Amsterdam plaatsen welke hulp ze nodig hebben. Oppassen en lokale diensten kunnen gratis hulp aanbieden.',
+      heading: 'Gezinnen die hulp zoeken in Amsterdam',
+      copy: 'Ouders plaatsen een gratis oproep met hun buurt, de dagen en de leeftijd van hun kinderen. Oppassen en diensten in Amsterdam kunnen hulp aanbieden.',
+    },
   },
   {
     path: 'membership',
@@ -172,6 +178,7 @@ function replaceHead(html, page, robots = 'index, follow, max-snippet:-1, max-im
 
 const sharedLinksNl = [
   ['Oppas vinden in Amsterdam', '/nl/for-parents'],
+  ['Gezinnen die hulp zoeken', '/nl/families'],
   ['Meld je aan bij RaisingAmsterdam', '/nl/register'],
   ['RaisingAmsterdam lidmaatschap', '/nl/membership'],
   ['Oppassen en diensten voor gezinnen (Engels)', '/listings'],

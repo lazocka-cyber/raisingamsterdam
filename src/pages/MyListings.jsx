@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { BADGE, formatPrice, LISTING_COLUMNS } from '../lib/listingUtils'
 import ReferencesManager from '../components/ReferencesManager'
+import { LANG, t } from '../i18n'
 
 function CategoryBadge({ category }) {
   const badge = BADGE[category] ?? { label: category, color: '#9ca3af' }
@@ -27,7 +28,7 @@ function CategoryBadge({ category }) {
 function formatDate(value) {
   if (!value) return ''
   try {
-    return new Date(value).toLocaleDateString('en-GB', {
+    return new Date(value).toLocaleDateString(LANG === 'nl' ? 'nl-NL' : 'en-GB', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -94,7 +95,7 @@ function MyListingCard({ listing, onEdit, onDelete, deleting }) {
           to={`/listings/${listing.id}`}
           style={{ color: 'rgba(255,255,255,0.55)', fontSize: 13, fontWeight: 600 }}
         >
-          View
+          {t('View')}
         </Link>
         <button
           type="button"
@@ -110,12 +111,12 @@ function MyListingCard({ listing, onEdit, onDelete, deleting }) {
             cursor: 'pointer',
           }}
         >
-          ✏️ Edit
+          ✏️ {t('Edit')}
         </button>
 
         {confirming ? (
           <div className="flex items-center gap-2 ml-auto">
-            <span className="text-white/60 text-sm">Delete?</span>
+            <span className="text-white/60 text-sm">{t('Delete?')}</span>
             <button
               type="button"
               disabled={deleting}
@@ -131,7 +132,7 @@ function MyListingCard({ listing, onEdit, onDelete, deleting }) {
                 cursor: 'pointer',
               }}
             >
-              {deleting ? 'Deleting…' : 'Yes, delete'}
+              {deleting ? t('Deleting…') : t('Yes, delete')}
             </button>
             <button
               type="button"
@@ -147,7 +148,7 @@ function MyListingCard({ listing, onEdit, onDelete, deleting }) {
                 cursor: 'pointer',
               }}
             >
-              Cancel
+              {t('Cancel')}
             </button>
           </div>
         ) : (
@@ -166,7 +167,7 @@ function MyListingCard({ listing, onEdit, onDelete, deleting }) {
               cursor: 'pointer',
             }}
           >
-            🗑 Delete
+            🗑 {t('Delete')}
           </button>
         )}
       </div>
@@ -189,8 +190,8 @@ export default function MyListings() {
   useEffect(() => {
     if (!location.state?.toast) return
     window.history.replaceState({}, '')
-    const t = setTimeout(() => setToast(''), 5000)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setToast(''), 5000)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -230,7 +231,7 @@ export default function MyListings() {
       return
     }
     setListings((prev) => prev.filter((l) => l.id !== id))
-    setToast('Listing deleted.')
+    setToast(t('Listing deleted.'))
     setTimeout(() => setToast(''), 4000)
   }
 
@@ -238,8 +239,8 @@ export default function MyListings() {
     <section className="mx-auto max-w-5xl px-6 py-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-white">My listings</h1>
-          <p className="mt-2 text-white/60">Manage the listings you’ve posted.</p>
+          <h1 className="text-3xl font-bold text-white">{t('My listings')}</h1>
+          <p className="mt-2 text-white/60">{t('Manage the listings you’ve posted.')}</p>
         </div>
         <Link
           to="/post-listing"
@@ -251,7 +252,7 @@ export default function MyListings() {
             fontWeight: 600,
           }}
         >
-          + New listing
+          {t('+ New listing')}
         </Link>
       </div>
 
@@ -273,15 +274,15 @@ export default function MyListings() {
 
       <div className="mt-8">
         {loading ? (
-          <p className="text-white/50">Loading your listings…</p>
+          <p className="text-white/50">{t('Loading your listings…')}</p>
         ) : error ? (
-          <p style={{ color: '#f87171' }}>Something went wrong: {error}</p>
+          <p style={{ color: '#f87171' }}>{t('Something went wrong:')} {error}</p>
         ) : listings.length === 0 ? (
           <div
             style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }}
             className="p-10 text-center"
           >
-            <p className="text-white/70 text-lg">You haven’t posted any listings yet.</p>
+            <p className="text-white/70 text-lg">{t('You haven’t posted any listings yet.')}</p>
             <button
               type="button"
               onClick={() => navigate('/post-listing')}
@@ -296,7 +297,7 @@ export default function MyListings() {
                 cursor: 'pointer',
               }}
             >
-              Post your first listing
+              {t('Post your first listing')}
             </button>
           </div>
         ) : (

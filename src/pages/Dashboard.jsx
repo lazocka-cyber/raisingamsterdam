@@ -5,10 +5,12 @@ import { useAuth } from '../context/AuthContext'
 import { LISTING_COLUMNS, MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_SHORT } from '../lib/listingUtils'
 import SosAlertsCard from '../components/SosAlertsCard'
 import SirenIcon from '../components/SirenIcon'
+import { t, tr } from '../i18n'
 
 const GREEN = '#34d399'
 const PURPLE = '#a78bfa'
 const NAVY = '#042C53'
+const ST = (c) => <strong>{c}</strong>
 
 function StepIcon({ done, n }) {
   return (
@@ -88,21 +90,21 @@ function SitterOnboarding({ listings }) {
   const steps = [
     {
       done: hasListing,
-      title: 'Post your first listing',
-      desc: 'Tell families who you are and how you can help.',
-      cta: { to: '/post-listing', label: 'Start' },
+      title: t('Post your first listing'),
+      desc: t('Tell families who you are and how you can help.'),
+      cta: { to: '/post-listing', label: t('Start') },
     },
     {
       done: hasPhoto,
-      title: 'Add a photo',
-      desc: 'A friendly face gets far more replies from parents.',
-      cta: firstId ? { to: `/post-listing/${firstId}`, label: 'Add photo' } : { to: '/post-listing', label: 'Start' },
+      title: t('Add a photo'),
+      desc: t('A friendly face gets far more replies from parents.'),
+      cta: firstId ? { to: `/post-listing/${firstId}`, label: t('Add photo') } : { to: '/post-listing', label: t('Start') },
     },
     {
       done: profileComplete,
-      title: 'Complete your profile',
-      desc: 'Add a description, the languages you speak and your availability.',
-      cta: firstId ? { to: `/post-listing/${firstId}`, label: 'Finish' } : { to: '/post-listing', label: 'Start' },
+      title: t('Complete your profile'),
+      desc: t('Add a description, the languages you speak and your availability.'),
+      cta: firstId ? { to: `/post-listing/${firstId}`, label: t('Finish') } : { to: '/post-listing', label: t('Start') },
     },
   ]
 
@@ -114,16 +116,16 @@ function SitterOnboarding({ listings }) {
     <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-8 text-left">
       {allDone ? (
         <>
-          <h2 className="text-white text-xl font-bold">You're all set! 🎉</h2>
+          <h2 className="text-white text-xl font-bold">{t("You're all set! 🎉")}</h2>
           <p className="text-white/60 mt-2">
-            Your profile is complete and live. Parents can now find and message you.
+            {t('Your profile is complete and live. Parents can now find and message you.')}
           </p>
         </>
       ) : (
         <>
-          <h2 className="text-white text-xl font-bold">Finish setting up your profile</h2>
+          <h2 className="text-white text-xl font-bold">{t('Finish setting up your profile')}</h2>
           <p className="text-white/60 mt-2">
-            {completed} of {steps.length} done — just a couple more steps to start getting replies.
+            {t('{done} of {total} done — just a couple more steps to start getting replies.', { done: completed, total: steps.length })}
           </p>
         </>
       )}
@@ -146,7 +148,7 @@ function SitterOnboarding({ listings }) {
             fontWeight: 600,
           }}
         >
-          My listings{hasListing ? ` (${listings.length})` : ''}
+          {t('My listings')}{hasListing ? ` (${listings.length})` : ''}
         </Link>
         <Link
           to="/listings"
@@ -159,7 +161,7 @@ function SitterOnboarding({ listings }) {
             fontWeight: 600,
           }}
         >
-          Browse listings
+          {t('Browse listings')}
         </Link>
       </div>
     </div>
@@ -276,9 +278,8 @@ function AddToHomeScreen() {
 
   if (installed) {
     return (
-      <GuideCard emoji="✅" title="App added to your home screen">
-        You're all set — open RaisingAmsterdam any time straight from your home
-        screen, and you'll be able to receive SOS alerts.
+      <GuideCard emoji="✅" title={t('App added to your home screen')}>
+        {t("You're all set — open RaisingAmsterdam any time straight from your home screen, and you'll be able to receive SOS alerts.")}
       </GuideCard>
     )
   }
@@ -288,35 +289,33 @@ function AddToHomeScreen() {
     body = (
       <Steps
         steps={[
-          <>Open this page in <strong>Safari</strong> (it won't work in Chrome or in-app browsers on iPhone).</>,
-          <>Tap the <strong>Share</strong> button — the square with an arrow pointing up <span aria-hidden="true">⬆️</span> — in the bar at the bottom of the screen.</>,
-          <>In the menu that slides up, scroll down and tap <strong>Add to Home Screen</strong>.</>,
-          <>Tap <strong>Add</strong> in the top-right corner.</>,
-          <>Done! The <strong>RaisingAmsterdam</strong> icon is now on your home screen — open it from there from now on.</>,
+          tr("Open this page in <0>Safari</0> (it won't work in Chrome or in-app browsers on iPhone).", ST),
+          tr('Tap the <0>Share</0> button — the square with an arrow pointing up ⬆️ — in the bar at the bottom of the screen.', ST),
+          tr('In the menu that slides up, scroll down and tap <0>Add to Home Screen</0>.', ST),
+          tr('Tap <0>Add</0> in the top-right corner.', ST),
+          tr('Done! The <0>RaisingAmsterdam</0> icon is now on your home screen — open it from there from now on.', ST),
         ]}
-        note="📌 On iPhone, adding the app to your home screen is required to receive SOS alerts. Once added, open the app and tap “🔔 Get SOS alerts” on the SOS page to turn on notifications."
+        note={t('📌 On iPhone, adding the app to your home screen is required to receive SOS alerts. Once added, open the app and tap “🔔 Get SOS alerts” on the SOS page to turn on notifications.')}
       />
     )
   } else if (platform === 'android') {
     body = (
       <Steps
         steps={[
-          <>Open this page in <strong>Chrome</strong>.</>,
-          <>Tap the menu — the three dots <span aria-hidden="true">⋮</span> in the top-right corner.</>,
-          <>Tap <strong>Install app</strong> (on some phones it says <strong>Add to Home screen</strong>).</>,
-          <>Confirm by tapping <strong>Install</strong> / <strong>Add</strong>.</>,
-          <>Done! The <strong>RaisingAmsterdam</strong> icon is now on your home screen.</>,
+          tr('Open this page in <0>Chrome</0>.', ST),
+          t('Tap the menu — the three dots ⋮ in the top-right corner.'),
+          tr('Tap <0>Install app</0> (on some phones it says <1>Add to Home screen</1>).', ST, ST),
+          tr('Confirm by tapping <0>Install</0> / <1>Add</1>.', ST, ST),
+          tr('Done! The <0>RaisingAmsterdam</0> icon is now on your home screen.', ST),
         ]}
-        note="🔔 After installing, open the app and tap “Get SOS alerts” on the SOS page to turn on notifications."
+        note={t('🔔 After installing, open the app and tap “Get SOS alerts” on the SOS page to turn on notifications.')}
       />
     )
   } else {
     body = (
       <>
         <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 14, lineHeight: 1.5, marginBottom: 16 }}>
-          You're on a computer right now. To add RaisingAmsterdam to your phone,
-          open <strong>raisingamsterdam.com</strong> on your phone and follow
-          the steps below.
+          {tr("You're on a computer right now. To add RaisingAmsterdam to your phone, open <0>raisingamsterdam.com</0> on your phone and follow the steps below.", ST)}
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
           {/* iPhone column */}
@@ -329,16 +328,16 @@ function AddToHomeScreen() {
             }}
           >
             <p style={{ color: 'white', fontSize: 14, fontWeight: 600, marginBottom: 10 }}>
-              📱 On iPhone (Safari)
+              {t('📱 On iPhone (Safari)')}
             </p>
             <Steps
               steps={[
-                <>Open the page in <strong>Safari</strong>.</>,
-                <>Tap the <strong>Share</strong> button <span aria-hidden="true">⬆️</span> at the bottom.</>,
-                <>Scroll down and tap <strong>Add to Home Screen</strong>.</>,
-                <>Tap <strong>Add</strong> in the top-right corner.</>,
+                tr('Open the page in <0>Safari</0>.', ST),
+                tr('Tap the <0>Share</0> button ⬆️ at the bottom.', ST),
+                tr('Scroll down and tap <0>Add to Home Screen</0>.', ST),
+                tr('Tap <0>Add</0> in the top-right corner.', ST),
               ]}
-              note="📌 On iPhone this is required to receive SOS alerts."
+              note={t('📌 On iPhone this is required to receive SOS alerts.')}
             />
           </div>
 
@@ -352,14 +351,14 @@ function AddToHomeScreen() {
             }}
           >
             <p style={{ color: 'white', fontSize: 14, fontWeight: 600, marginBottom: 10 }}>
-              🤖 On Android (Chrome)
+              {t('🤖 On Android (Chrome)')}
             </p>
             <Steps
               steps={[
-                <>Open the page in <strong>Chrome</strong>.</>,
-                <>Tap the menu <span aria-hidden="true">⋮</span> (top-right).</>,
-                <>Tap <strong>Install app</strong> / <strong>Add to Home screen</strong>.</>,
-                <>Confirm with <strong>Install</strong> / <strong>Add</strong>.</>,
+                tr('Open the page in <0>Chrome</0>.', ST),
+                t('Tap the menu ⋮ (top-right).'),
+                tr('Tap <0>Install app</0> / <1>Add to Home screen</1>.', ST, ST),
+                tr('Confirm with <0>Install</0> / <1>Add</1>.', ST, ST),
               ]}
             />
           </div>
@@ -369,7 +368,7 @@ function AddToHomeScreen() {
   }
 
   return (
-    <GuideCard emoji="📲" title="Add the app to your home screen">
+    <GuideCard emoji="📲" title={t('Add the app to your home screen')}>
       {body}
     </GuideCard>
   )
@@ -385,16 +384,15 @@ function ParentSosCard() {
           <SirenIcon size={26} />
         </span>
       }
-      title="Need someone today? Send an SOS"
+      title={t('Need someone today? Send an SOS')}
       actions={
         <>
-          <GuideButton to="/sos/new" label="Send an SOS" danger />
-          <GuideButton to="/sos" label="Open SOS board" />
+          <GuideButton to="/sos/new" label={t('Send an SOS')} danger />
+          <GuideButton to="/sos" label={t('Open SOS board')} />
         </>
       }
     >
-      Babysitters and services who turned on alerts get a ping on their phone right
-      away, and message you on WhatsApp. Sending an SOS is for members.
+      {t('Babysitters and services who turned on alerts get a ping on their phone right away, and message you on WhatsApp. Sending an SOS is for members.')}
     </GuideCard>
   )
 }
@@ -406,50 +404,46 @@ function ParentOnboarding() {
         style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }}
         className="p-8 text-center"
       >
-        <h2 className="text-white text-xl font-bold">Welcome! 👋</h2>
+        <h2 className="text-white text-xl font-bold">{t('Welcome! 👋')}</h2>
         <p className="text-white/65 mt-2">
-          Here's how to find help in Amsterdam.
+          {t("Here's how to find help in Amsterdam.")}
         </p>
       </div>
 
       <GuideCard
         emoji="🙋"
-        title="Tell babysitters what you need"
+        title={t('Tell babysitters what you need')}
         actions={
           <>
-            <GuideButton to="/families/new" label="Post a free request" primary />
-            <GuideButton to="/my-requests" label="My requests" />
+            <GuideButton to="/families/new" label={t('Post a free request')} primary />
+            <GuideButton to="/my-requests" label={t('My requests')} />
           </>
         }
       >
-        Post your neighbourhood, days and your children's ages. Babysitters who can
-        help reply, and you see them under My requests.
+        {t("Post your neighbourhood, days and your children's ages. Babysitters who can help reply, and you see them under My requests.")}
       </GuideCard>
 
       <GuideCard
         emoji="🔎"
-        title="Find babysitters & local services"
+        title={t('Find babysitters & local services')}
         actions={
           <>
-            <GuideButton to="/listings?cat=babysitter" label="Find a babysitter" />
-            <GuideButton to="/listings?cat=services" label="Local services" />
+            <GuideButton to="/listings?cat=babysitter" label={t('Find a babysitter')} />
+            <GuideButton to="/listings?cat=services" label={t('Local services')} />
           </>
         }
       >
-        Browse trusted babysitters and family services in Amsterdam. Use the
-        filters to narrow by area, language and age group.
+        {t('Browse trusted babysitters and family services in Amsterdam. Use the filters to narrow by area, language and age group.')}
       </GuideCard>
 
       <AddToHomeScreen />
 
       <GuideCard
         emoji="💬"
-        title="How to get in touch"
-        actions={<GuideButton to="/listings?cat=babysitter" label="Browse babysitters" />}
+        title={t('How to get in touch')}
+        actions={<GuideButton to="/listings?cat=babysitter" label={t('Browse babysitters')} />}
       >
-        Found someone? Open their listing and tap{' '}
-        <strong>Contact via WhatsApp</strong> to message them directly — no
-        middleman, no waiting.
+        {tr('Found someone? Open their listing and tap <0>Contact via WhatsApp</0> to message them directly — no middleman, no waiting.', ST)}
       </GuideCard>
     </div>
   )
@@ -472,7 +466,7 @@ function MemberBadge({ isMember }) {
         border: isMember ? 'none' : '1px solid rgba(255,255,255,0.2)',
       }}
     >
-      {isMember ? '💜 Member' : 'Free account'}
+      {isMember ? t('💜 Member') : t('Free account')}
     </span>
   )
 }
@@ -487,10 +481,9 @@ function MembershipBanner() {
       }}
       className="p-6 mb-6"
     >
-      <h2 className="text-white font-bold text-lg">🔓 Unlock contact</h2>
+      <h2 className="text-white font-bold text-lg">🔓 {t('Unlock contact')}</h2>
       <p className="text-white/65 text-sm mt-1">
-        {MEMBERSHIP_NOW_PRICE} once{MEMBERSHIP_OFFER_ON && ` (${MEMBERSHIP_OFFER_SHORT})`} — no subscription. Send an SOS when you need someone fast,
-        and message babysitters and local services directly on WhatsApp, as often as you like.
+        {t('{price} once{offer} — no subscription. Send an SOS when you need someone fast, and message babysitters and local services directly on WhatsApp, as often as you like.', { price: MEMBERSHIP_NOW_PRICE, offer: MEMBERSHIP_OFFER_ON ? ` (${MEMBERSHIP_OFFER_SHORT})` : '' })}
       </p>
       <Link
         to="/membership"
@@ -504,7 +497,7 @@ function MembershipBanner() {
           fontWeight: 700,
         }}
       >
-        Become a member
+        {t('Become a member')}
       </Link>
     </div>
   )
@@ -545,7 +538,7 @@ export default function Dashboard() {
     <section className="mx-auto max-w-2xl px-6 py-16">
       <div className="flex items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-white">Dashboard</h1>
+          <h1 className="text-3xl font-bold text-white">{t('Dashboard')}</h1>
           <div className="mt-1 flex items-center gap-2 flex-wrap">
             {user?.email && <span className="text-white/40 text-sm">{user.email}</span>}
             <MemberBadge isMember={isMember} />
@@ -564,7 +557,7 @@ export default function Dashboard() {
             cursor: 'pointer',
           }}
         >
-          Sign out
+          {t('Sign out')}
         </button>
       </div>
 
@@ -593,7 +586,7 @@ export default function Dashboard() {
               textAlign: 'center',
             }}
           >
-            ✍️ Your listing isn't live yet — publish it now (2 min)
+            {t("✍️ Your listing isn't live yet — publish it now (2 min)")}
           </Link>
         </div>
       ) : (
@@ -622,7 +615,7 @@ export default function Dashboard() {
                 fontWeight: 600,
               }}
             >
-              ＋ Offer babysitting or a service — post a listing (free)
+              {t('＋ Offer babysitting or a service — post a listing (free)')}
             </Link>
           </div>
         </>
@@ -630,7 +623,7 @@ export default function Dashboard() {
 
       {loading ? (
         <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-10 text-center text-white/50">
-          Loading…
+          {t('Loading…')}
         </div>
       ) : role === 'parent' ? (
         <ParentOnboarding />
@@ -660,7 +653,7 @@ export default function Dashboard() {
             <path d="M10 11v6M14 11v6" />
             <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
           </svg>
-          Delete account
+          {t('Delete account')}
         </Link>
       </div>
     </section>

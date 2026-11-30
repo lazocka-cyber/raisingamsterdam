@@ -47,6 +47,8 @@ export const EXPERIENCE_LABELS = {
 export function formatPrice(price) {
   if (price == null) return ''
   const value = String(price).trim()
+  // The "price to be agreed" option is stored in English; show it translated.
+  if (value === 'To be agreed with the parents') return t(value)
   return /^\d+(\.\d+)?$/.test(value) ? `€${value}` : value
 }
 
