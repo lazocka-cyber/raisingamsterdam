@@ -34,7 +34,10 @@ function formatDate(value) {
 
 function isToday(value) {
   if (!value) return false
-  return value === new Date().toISOString().slice(0, 10)
+  // local date, not UTC (see isoDay in PostSos.jsx)
+  const d = new Date()
+  const pad = (n) => String(n).padStart(2, '0')
+  return value === `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
 function SosCard({ sos, isOwner, onClose, onDelete, busy, user, hasListing }) {

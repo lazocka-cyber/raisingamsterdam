@@ -726,4 +726,6 @@ export default {
   'No reviews yet — be the first to leave one.': 'Nog geen beoordelingen. Schrijf de eerste.',
   Reference: 'Referentie',
   '✓ Verified member': '✓ Geverifieerd lid',
+  "Couldn't close the request. Check your connection and try again.":
+    'De oproep kon niet worden gesloten. Controleer je verbinding en probeer het opnieuw.',
 }

@@ -100,6 +100,7 @@ export default function MyRequests() {
   const [busyId, setBusyId] = useState(null)
   // Closing can't be undone, so the first tap only asks; the second one closes.
   const [confirmId, setConfirmId] = useState(null)
+  const [closeError, setCloseError] = useState('')
   const [toast, setToast] = useState(location.state?.toast || '')
 
   useEffect(() => {
@@ -165,7 +166,13 @@ export default function MyRequests() {
     const { error } = await supabase.from('family_requests').update({ status: 'closed' }).eq('id', id)
     setBusyId(null)
     setConfirmId(null)
-    if (!error) setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, status: 'closed' } : r)))
+    if (error) {
+      // Tell the parent instead of silently leaving the request open.
+      setCloseError(t("Couldn't close the request. Check your connection and try again."))
+      return
+    }
+    setCloseError('')
+    setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, status: 'closed' } : r)))
   }
 
   const isOpen = (r) => r.status === 'open' && new Date(r.expires_at) > new Date()
@@ -237,6 +244,12 @@ export default function MyRequests() {
             🔓 {t('Unlock WhatsApp')} · {MEMBERSHIP_NOW_PRICE}
           </Link>
         </div>
+      )}
+
+      {closeError && (
+        <p role="alert" style={{ color: '#fca5a5', marginTop: 16, fontWeight: 600 }}>
+          {closeError}
+        </p>
       )}
 
       <div className="mt-6 flex flex-col gap-4">

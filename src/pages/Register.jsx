@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { hasParentIntent, setParentIntent } from '../lib/intent'
 import { draftFromUser, loadRequestDraft } from '../lib/requestDraft'
@@ -92,7 +92,8 @@ export default function Register() {
   const forSitter = !forParent && !forSignin
   // Came from the request form without an account: the request is saved,
   // this is the last step (5. 10. 2026).
-  const [draft] = useState(() => (forParent ? loadRequestDraft() : null))
+  const routerLocation = useLocation()
+  const [draft] = useState(() => (forParent ? loadRequestDraft() || routerLocation.state?.draft || null : null))
   useEffect(() => {
     if (forParent) setParentIntent()
   }, [forParent])
@@ -177,7 +178,13 @@ export default function Register() {
       }
       // A saved request: PendingRequestPublisher posts it and opens My requests.
       if (localDraft || draftFromUser(data?.user)) return
-      navigate(home, { replace: true })
+      // Storage blocked and an existing account: the draft lives only in this
+      // page — hand it back to the form, pre-filled, instead of losing it.
+      if (draft) return navigate('/families/new', { replace: true, state: { draft } })
+      // Came here from a page that needs sign-in (e.g. the "a babysitter
+      // replied" e-mail → My requests): go back there, not to the dashboard.
+      const next = params.get('next')
+      navigate(next && /^\/(?!\/)/.test(next) ? next : home, { replace: true })
     } catch (err) {
       setError(err.message || t('Something went wrong. Please try again.'))
     } finally {

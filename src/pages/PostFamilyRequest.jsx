@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { AGE_GROUP_OPTIONS, AVAILABILITY_OPTIONS } from '../lib/listingUtils'
@@ -38,7 +38,8 @@ export default function PostFamilyRequest() {
   const navigate = useNavigate()
 
   // A request filled in before signing up comes back pre-filled.
-  const [draft] = useState(() => loadRequestDraft())
+  const location = useLocation()
+  const [draft] = useState(() => loadRequestDraft() || location.state?.draft || null)
   const [area, setArea] = useState(draft?.area || '')
   const [days, setDays] = useState(draft?.days || [])
   const [ages, setAges] = useState(draft?.age_groups || [])
@@ -66,14 +67,16 @@ export default function PostFamilyRequest() {
     }
     // No account yet: keep the request and create the account as the last step.
     if (!user) {
-      saveRequestDraft({
+      const saved = saveRequestDraft({
         area: area.trim().slice(0, 80),
         days,
         age_groups: ages,
         note: note.trim().slice(0, 500) || null,
       })
       setParentIntent()
-      navigate('/register?for=parent&draft=1')
+      // The draft also travels in the navigation state: in a browser with
+      // blocked storage (Facebook / Instagram) it would otherwise be lost.
+      navigate('/register?for=parent&draft=1', { state: { draft: saved } })
       return
     }
     setSubmitting(true)

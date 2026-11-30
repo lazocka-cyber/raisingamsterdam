@@ -1,3 +1,6 @@
+-- ⚠️ NESPOUŠTĚT ZNOVU (poznámka 30. 11. 2026): příkaz UPDATE níže dá členství
+-- všem účtům s rolí parent, a tu si dnes může nastavit každý zdarma.
+-- Soubor zůstává jen jako záznam toho, co se pustilo v červnu 2026.
 -- RaisingAmsterdam — Model B: membership decoupled from role
 -- Run this in the Supabase SQL Editor (new tab → paste → Run). Idempotent.
 --

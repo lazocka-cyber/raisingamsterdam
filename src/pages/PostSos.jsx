@@ -19,10 +19,14 @@ const inputStyle = {
   outline: 'none',
 }
 
-// YYYY-MM-DD for today plus a number of days.
+// YYYY-MM-DD for today plus a number of days — in the parent's own time zone.
+// (toISOString() is UTC: between midnight and 1:00 it still said "yesterday",
+// and an SOS for that day was saved already expired.)
 function isoDay(offsetDays) {
   const d = new Date()
-  return new Date(d.getTime() + offsetDays * 86400000).toISOString().slice(0, 10)
+  d.setDate(d.getDate() + offsetDays)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
 function Label({ children }) {

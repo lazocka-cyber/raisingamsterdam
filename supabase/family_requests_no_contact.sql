@@ -1,3 +1,5 @@
+-- ⚠️ NAHRAZENO 30. 11. 2026 souborem family_requests_no_contact_2026_11_30.sql
+-- (časy psané s tečkou už nejsou "telefon"). Tenhle soubor už nespouštět.
 -- RaisingAmsterdam — a parent's free request must not contain contact details.
 -- Same rule as src/lib/contactGuard.js (6+ digits in a row, "@", links, wa.me,
 -- "whatsapp"). Run in the Supabase SQL Editor. Safe to run more than once.

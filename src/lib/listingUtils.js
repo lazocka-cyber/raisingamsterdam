@@ -12,19 +12,32 @@ export const LISTING_COLUMNS =
 // Fetch a listing's WhatsApp number securely and open the chat.
 // The database function returns the number only to a paying member (or the
 // listing's owner); everyone else gets an error and a friendly nudge.
+//
+// Safari on iPhone blocks a window opened AFTER waiting for the database, so
+// the tab is opened first, right inside the tap, and pointed at WhatsApp once
+// the number arrives (30. 11. 2026). If even that tab is blocked, WhatsApp
+// opens in this tab instead — the member always gets there.
 export async function openListingContact(listingId) {
+  const tab = window.open('', '_blank')
   const { data, error } = await supabase.rpc('get_listing_contact', {
     p_listing_id: listingId,
   })
-  if (error) {
-    alert(t('Unlocking contact is for members. Please activate your membership first.'))
+  if (error || !data) {
+    tab?.close()
+    alert(
+      error
+        ? t('Unlocking contact is for members. Please activate your membership first.')
+        : t('This listing has no contact number yet.'),
+    )
     return
   }
-  if (!data) {
-    alert(t('This listing has no contact number yet.'))
-    return
+  const url = `https://wa.me/${waNumber(data)}`
+  if (tab) {
+    tab.opener = null
+    tab.location.href = url
+  } else {
+    window.location.href = url
   }
-  window.open(`https://wa.me/${waNumber(data)}`, '_blank', 'noopener,noreferrer')
 }
 
 // Category badge colours (match the form's section accent colours).

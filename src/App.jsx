@@ -7,6 +7,7 @@ import {
   Link,
   Navigate,
   useNavigate,
+  useLocation,
 } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import { AuthProvider, useAuth } from './context/AuthContext.jsx'
@@ -85,13 +86,17 @@ const linkClass = ({ isActive }) =>
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
+  const location = useLocation()
   if (loading) {
     return (
       <div className="px-6 py-16 text-center text-white/60">{t('Loading…')}</div>
     )
   }
   if (!user) {
-    return <Navigate to="/register?for=signin" replace />
+    // Remember where they were heading, so signing in with the e-mail code
+    // brings them back (Register.jsx reads ?next=).
+    const next = encodeURIComponent(location.pathname + location.search)
+    return <Navigate to={`/register?for=signin&next=${next}`} replace />
   }
   return children
 }
