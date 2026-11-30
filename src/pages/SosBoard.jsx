@@ -5,8 +5,10 @@ import { useAuth } from '../context/AuthContext'
 import { waNumber } from '../lib/listingUtils'
 import NotifyButton from '../components/NotifyButton'
 import LinkifiedText from '../components/LinkifiedText'
+import { LANG, t, tr } from '../i18n'
 
 const RED = '#ef4444'
+const NEEDS_LISTING_MSG = t('Only babysitters and services with a listing can contact families.')
 
 // Columns the board reads — deliberately WITHOUT `phone`. The parent's WhatsApp
 // number is fetched on demand via the get_sos_contact RPC, which returns it only
@@ -20,7 +22,7 @@ const hintStyle = { color: 'rgba(255,255,255,0.5)', fontSize: 12.5, marginTop: 8
 function formatDate(value) {
   if (!value) return ''
   try {
-    return new Date(value).toLocaleDateString('en-GB', {
+    return new Date(value).toLocaleDateString(LANG === 'nl' ? 'nl-NL' : 'en-GB', {
       weekday: 'short',
       day: 'numeric',
       month: 'short',
@@ -48,19 +50,19 @@ function SosCard({ sos, isOwner, onClose, onDelete, busy, user, hasListing }) {
     if (error) {
       setContactError(
         error.message?.includes('NEEDS_LISTING')
-          ? 'Only babysitters and services with a listing can contact families.'
-          : 'Could not load the contact. Please try again.',
+          ? NEEDS_LISTING_MSG
+          : t('Could not load the contact. Please try again.'),
       )
       return
     }
     if (!data) {
-      setContactError('This SOS is no longer open.')
+      setContactError(t('This SOS is no longer open.'))
       return
     }
     setPhone(data)
   }
 
-  const when = [isToday(sos.needed_date) ? 'Today' : formatDate(sos.needed_date), sos.needed_time]
+  const when = [isToday(sos.needed_date) ? t('Today') : formatDate(sos.needed_date), sos.needed_time]
     .filter(Boolean)
     .join(' · ')
   const where = [sos.area, sos.postcode].filter(Boolean).join(' · ')
@@ -68,15 +70,15 @@ function SosCard({ sos, isOwner, onClose, onDelete, busy, user, hasListing }) {
   return (
     <div className="sos-card">
       <div className="flex items-start justify-between gap-3">
-        <span className="sos-badge">🚨 SOS · needs a sitter</span>
-        {isToday(sos.needed_date) && <span className="sos-today">TODAY</span>}
+        <span className="sos-badge">{t('🚨 SOS · needs a sitter')}</span>
+        {isToday(sos.needed_date) && <span className="sos-today">{t('TODAY')}</span>}
       </div>
 
-      <p className="text-white font-bold text-lg mt-3">{when || 'As soon as possible'}</p>
+      <p className="text-white font-bold text-lg mt-3">{when || t('As soon as possible')}</p>
 
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/70 mt-2">
         {where && <span>📍 {where}</span>}
-        {sos.child_age && <span>👶 {sos.child_age}</span>}
+        {sos.child_age && <span>👶 {t(sos.child_age)}</span>}
       </div>
 
       {sos.note && <LinkifiedText text={sos.note} className="text-white/75 text-sm mt-3 whitespace-pre-line" />}
@@ -84,14 +86,14 @@ function SosCard({ sos, isOwner, onClose, onDelete, busy, user, hasListing }) {
       <div className="mt-4 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.12)' }}>
         {isOwner ? (
           <div className="flex items-center gap-3">
-            <span className="text-white/50 text-sm">This is your request.</span>
+            <span className="text-white/50 text-sm">{t('This is your request.')}</span>
             <button
               type="button"
               disabled={busy}
               onClick={() => onClose(sos.id)}
               className="sos-secondary-btn"
             >
-              Mark filled
+              {t('Mark filled')}
             </button>
             <button
               type="button"
@@ -99,22 +101,22 @@ function SosCard({ sos, isOwner, onClose, onDelete, busy, user, hasListing }) {
               onClick={() => onDelete(sos.id)}
               style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', fontSize: 13, cursor: 'pointer' }}
             >
-              Delete
+              {t('Delete')}
             </button>
           </div>
         ) : !user ? (
           <>
             <Link to="/register?for=signin" className="sos-help-btn">
-              💬 I can help · sign in
+              {t('💬 I can help · sign in')}
             </Link>
-            <p style={hintStyle}>Only signed-in babysitters and services see the family’s WhatsApp.</p>
+            <p style={hintStyle}>{t('Only signed-in babysitters and services see the family’s WhatsApp.')}</p>
           </>
         ) : hasListing === false ? (
           <>
             <Link to="/post-listing" className="sos-help-btn">
-              💬 I can help · post your free listing first
+              {t('💬 I can help · post your free listing first')}
             </Link>
-            <p style={hintStyle}>Only babysitters and services with a listing can contact families.</p>
+            <p style={hintStyle}>{NEEDS_LISTING_MSG}</p>
           </>
         ) : phone ? (
           // A real link tapped by the sitter — never a popup after an await,
@@ -125,19 +127,19 @@ function SosCard({ sos, isOwner, onClose, onDelete, busy, user, hasListing }) {
             rel="noopener noreferrer"
             className="sos-help-btn"
           >
-            💬 Open WhatsApp
+            {t('💬 Open WhatsApp')}
           </a>
         ) : (
           <>
             <button type="button" disabled={revealing} onClick={reveal} className="sos-help-btn" style={{ border: 'none', cursor: 'pointer' }}>
-              {revealing ? 'Loading…' : '💬 Help out — message on WhatsApp'}
+              {revealing ? t('Loading…') : t('💬 Help out — message on WhatsApp')}
             </button>
             {contactError && (
               <p style={{ ...hintStyle, color: '#fca5a5' }}>
                 {contactError}{' '}
-                {contactError.startsWith('Only') && (
+                {contactError === NEEDS_LISTING_MSG && (
                   <Link to="/post-listing" style={{ color: '#fca5a5', textDecoration: 'underline' }}>
-                    Post your free listing
+                    {t('Post your free listing')}
                   </Link>
                 )}
               </p>
@@ -156,7 +158,7 @@ export default function SosBoard() {
 
   // Posting an SOS is a member perk; responding to one stays free for sitters.
   const postTarget = !user ? '/register?for=signin' : !isMember ? '/membership' : '/sos/new'
-  const postLabel = !user ? 'Sign in to post SOS' : !isMember ? '🔒 Unlock to post SOS' : '+ Post SOS'
+  const postLabel = !user ? t('Sign in to post SOS') : !isMember ? t('🔒 Unlock to post SOS') : t('+ Post SOS')
 
   const [requests, setRequests] = useState([])
   const [loading, setLoading] = useState(true)
@@ -167,8 +169,8 @@ export default function SosBoard() {
   useEffect(() => {
     if (!location.state?.toast) return
     window.history.replaceState({}, '')
-    const t = setTimeout(() => setToast(''), 5000)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setToast(''), 5000)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -217,9 +219,9 @@ export default function SosBoard() {
     <section className="mx-auto max-w-3xl px-6 py-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-white flex items-center gap-2">🚨 SOS babysitters</h1>
+          <h1 className="text-3xl font-bold text-white flex items-center gap-2">{t('🚨 SOS babysitters')}</h1>
           <p className="mt-2 text-white/60">
-            Families who need a sitter at short notice. Can you help?
+            {t('Families who need a sitter at short notice. Can you help?')}
           </p>
         </div>
         <button
@@ -252,11 +254,10 @@ export default function SosBoard() {
           lineHeight: 1.55,
         }}
       >
-        <strong className="text-white/80">How SOS works:</strong> stuck without a sitter?
-        Members post a quick request. It shows up here in red, and babysitters who turned on
-        alerts get a ping right away. Only signed-in babysitters and services with a listing
-        see your WhatsApp number. Helping out is free; turn on alerts below so you never
-        miss an SOS.
+        {tr(
+          '<0>How SOS works:</0> stuck without a sitter? Members post a quick request. It shows up here in red, and babysitters who turned on alerts get a ping right away. Only signed-in babysitters and services with a listing see your WhatsApp number. Helping out is free; turn on alerts below so you never miss an SOS.',
+          (c) => <strong className="text-white/80">{c}</strong>,
+        )}
       </div>
 
       <NotifyButton />
@@ -279,13 +280,13 @@ export default function SosBoard() {
 
       <div className="mt-8">
         {loading ? (
-          <p className="text-white/50">Loading SOS requests…</p>
+          <p className="text-white/50">{t('Loading SOS requests…')}</p>
         ) : error ? (
-          <p style={{ color: '#fca5a5' }}>Could not load requests: {error}</p>
+          <p style={{ color: '#fca5a5' }}>{t('Could not load requests:')} {error}</p>
         ) : requests.length === 0 ? (
           <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-10 text-center">
-            <p className="text-white/70 text-lg">No SOS requests right now. 🎉</p>
-            <p className="text-white/50 mt-2">When a family needs urgent help, it'll show up here.</p>
+            <p className="text-white/70 text-lg">{t('No SOS requests right now. 🎉')}</p>
+            <p className="text-white/50 mt-2">{t("When a family needs urgent help, it'll show up here.")}</p>
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">

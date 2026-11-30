@@ -6,6 +6,7 @@ import { BADGE, EXPERIENCE_LABELS, formatPrice, LISTING_COLUMNS, openListingCont
 import { Stars } from '../components/Stars'
 import ReviewsSection from '../components/ReviewsSection'
 import LinkifiedText from '../components/LinkifiedText'
+import { t } from '../i18n'
 
 function CategoryBadge({ category }) {
   const badge = BADGE[category] ?? { label: category, color: '#9ca3af' }
@@ -42,7 +43,7 @@ function Pills({ values, color }) {
             fontWeight: 600,
           }}
         >
-          {v}
+          {t(v)}
         </span>
       ))}
     </div>
@@ -84,7 +85,7 @@ function ContactButton({ listing, user, isMember }) {
           border: '1px solid rgba(255,255,255,0.15)',
         }}
       >
-        Sign in to contact
+        {t('Sign in to contact')}
       </Link>
     )
   }
@@ -100,7 +101,7 @@ function ContactButton({ listing, user, isMember }) {
           color: '#042C53',
         }}
       >
-        🔒 Unlock to contact
+        {t('🔒 Unlock to contact')}
       </Link>
     )
   }
@@ -118,7 +119,7 @@ function ContactButton({ listing, user, isMember }) {
         cursor: 'pointer',
       }}
     >
-      💬 Contact via WhatsApp
+      {t('💬 Contact via WhatsApp')}
     </button>
   )
 }
@@ -163,22 +164,22 @@ export default function ListingDetail() {
     : ''
   const experienceLabel =
     listing && listing.experience_years != null
-      ? EXPERIENCE_LABELS[listing.experience_years] ?? `${listing.experience_years} years`
+      ? EXPERIENCE_LABELS[listing.experience_years] ?? t('{n} years', { n: listing.experience_years })
       : ''
 
   return (
     <section className="mx-auto max-w-3xl px-6 py-12">
       <Link to="/listings" className="text-white/60 hover:text-white text-sm font-medium">
-        ← Back to listings
+        {t('← Back to listings')}
       </Link>
 
       <div style={{ marginTop: 20 }}>
         {loading ? (
-          <p className="text-white/50">Loading listing…</p>
+          <p className="text-white/50">{t('Loading listing…')}</p>
         ) : error ? (
-          <p style={{ color: '#f87171' }}>Could not load listing: {error}</p>
+          <p style={{ color: '#f87171' }}>{t('Could not load listing:')} {error}</p>
         ) : !listing ? (
-          <p className="text-white/50">This listing doesn’t exist anymore.</p>
+          <p className="text-white/50">{t('This listing doesn’t exist anymore.')}</p>
         ) : (
           <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 20, padding: '2rem' }}>
             {/* Header */}
@@ -225,8 +226,8 @@ export default function ListingDetail() {
                   <div className="flex items-center gap-2" style={{ marginTop: 8 }}>
                     <Stars value={reviewSummary.avg} size={16} />
                     <span className="text-white/60 text-sm">
-                      {reviewSummary.avg.toFixed(1)} · {reviewSummary.count}{' '}
-                      {reviewSummary.count === 1 ? 'review' : 'reviews'}
+                      {reviewSummary.avg.toFixed(1)} ·{' '}
+                      {reviewSummary.count === 1 ? t('1 review') : t('{n} reviews', { n: reviewSummary.count })}
                     </span>
                   </div>
                 )}
@@ -247,32 +248,32 @@ export default function ListingDetail() {
               style={{ marginTop: 28 }}
             >
               {area && (
-                <InfoBlock icon="📍" label="Area">
+                <InfoBlock icon="📍" label={t('Area')}>
                   {area}
                 </InfoBlock>
               )}
               {listing.price && (
-                <InfoBlock icon="💶" label="Price">
+                <InfoBlock icon="💶" label={t('Price')}>
                   {formatPrice(listing.price)}
                 </InfoBlock>
               )}
               {experienceLabel && (
-                <InfoBlock icon="⭐" label="Experience">
+                <InfoBlock icon="⭐" label={t('Experience')}>
                   {experienceLabel}
                 </InfoBlock>
               )}
               {listing.age_groups?.length > 0 && (
-                <InfoBlock icon="👶" label="Age groups">
+                <InfoBlock icon="👶" label={t('Age groups')}>
                   <Pills values={listing.age_groups} color="#a78bfa" />
                 </InfoBlock>
               )}
               {listing.languages?.length > 0 && (
-                <InfoBlock icon="🗣" label="Languages">
+                <InfoBlock icon="🗣" label={t('Languages')}>
                   <Pills values={listing.languages} color="#34d399" />
                 </InfoBlock>
               )}
               {listing.availability?.length > 0 && (
-                <InfoBlock icon="📅" label="Availability">
+                <InfoBlock icon="📅" label={t('Availability')}>
                   <Pills values={listing.availability} color="#60d0ff" />
                 </InfoBlock>
               )}

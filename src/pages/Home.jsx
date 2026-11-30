@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Logo3D from '../components/Logo3D'
 import { supabase } from '../lib/supabase'
 import { formatPrice } from '../lib/listingUtils'
+import { t, tr } from '../i18n'
 
 const STROKE = '#a78bfa'
 const ACCENT = '#34d399'
@@ -19,7 +20,7 @@ const svgProps = {
 
 const features = [
   {
-    text: 'Find trusted babysitters',
+    text: t('Find trusted babysitters'),
     to: '/listings?cat=babysitter',
     delay: '0s',
     icon: (
@@ -32,7 +33,7 @@ const features = [
     ),
   },
   {
-    text: 'Meet expat parents nearby',
+    text: t('Meet expat parents nearby'),
     to: '/listings?cat=community',
     delay: '0.5s',
     icon: (
@@ -46,7 +47,7 @@ const features = [
     ),
   },
   {
-    text: 'Discover local services',
+    text: t('Discover local services'),
     to: '/listings?cat=services',
     delay: '1s',
     icon: (
@@ -131,24 +132,24 @@ export default function Home() {
               <Logo3D size={84} textureUrl="/earth-texture-small.jpg" />
             </div>
             <h1 className="text-[31px] leading-[1.12] sm:text-5xl font-extrabold text-white tracking-tight">
-              Babysitters in <span style={{ color: '#60d0ff' }}>Amsterdam</span>
+              {tr('Babysitters in <0>Amsterdam</0>', (c) => <span style={{ color: '#60d0ff' }}>{c}</span>)}
             </h1>
           </div>
           <p className="mt-3 text-[17px] sm:text-xl text-white/75 leading-snug">
-            English-speaking babysitters for international families. You message them on WhatsApp.
+            {t('English-speaking babysitters for international families. You message them on WhatsApp.')}
           </p>
 
           <Door
             to="/listings?cat=babysitter"
-            title="I need a babysitter"
-            sub="See babysitters · free to look"
+            title={t('I need a babysitter')}
+            sub={t('See babysitters · free to look')}
             bg={BLUE}
             color="#06243f"
           />
           <Door
             to="/register?for=sitter"
-            title="I am a babysitter"
-            sub="Get found by families · always free"
+            title={t('I am a babysitter')}
+            sub={t('Get found by families · always free')}
             bg={ACCENT}
             color="#06301f"
           />
@@ -156,11 +157,11 @@ export default function Home() {
           {/* SOS — on the first screen, calm: same background as the page, only the button is orange */}
           <div className="home-sos">
             <span>
-              <span className="home-sos__title">Need a babysitter today?</span>
-              <span className="home-sos__sub">Babysitters get a ping on their phone</span>
+              <span className="home-sos__title">{t('Need a babysitter today?')}</span>
+              <span className="home-sos__sub">{t('Babysitters get a ping on their phone')}</span>
             </span>
             <Link to="/sos/new" className="home-sos__btn">
-              Send SOS
+              {t('Send SOS')}
             </Link>
           </div>
 
@@ -168,12 +169,12 @@ export default function Home() {
           <div className="home-sitters">
           {sitters.length > 0 && (
             <>
-              <h2 className="home-label">Babysitters on RaisingAmsterdam</h2>
+              <h2 className="home-label">{t('Babysitters on RaisingAmsterdam')}</h2>
               {sitters.map((l) => (
                 <SitterCard key={l.id} listing={l} />
               ))}
               <Link to="/listings?cat=babysitter" className="home-all">
-                See all babysitters →
+                {t('See all babysitters →')}
               </Link>
             </>
           )}

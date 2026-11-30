@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import { t } from '../i18n'
 
 const RED = '#ef4444'
 const GREEN = '#34d399'
@@ -53,16 +54,15 @@ export default function PostSos() {
       <section className="mx-auto px-6 py-16" style={{ maxWidth: 520 }}>
         <div style={{ background: 'transparent', border: 'var(--ra-card-border)', borderRadius: 16 }} className="p-10 text-center">
           <div style={{ fontSize: 38 }}>🚨</div>
-          <h1 className="text-white text-2xl font-bold mt-2">Posting SOS is a member feature</h1>
+          <h1 className="text-white text-2xl font-bold mt-2">{t('Posting SOS is a member feature')}</h1>
           <p className="text-white/65 mt-3">
-            Become a member to post urgent requests and reach babysitters in seconds.
-            Browsing and helping out stays free for everyone.
+            {t('Become a member to post urgent requests and reach babysitters in seconds. Browsing and helping out stays free for everyone.')}
           </p>
           <Link
             to="/membership"
             style={{ display: 'inline-block', marginTop: 22, background: GREEN, color: NAVY, borderRadius: 10, padding: '11px 22px', fontWeight: 700 }}
           >
-            Become a member
+            {t('Become a member')}
           </Link>
         </div>
       </section>
@@ -74,16 +74,16 @@ export default function PostSos() {
     setError('')
 
     if (!neededDate) {
-      setError('Please pick the date you need help.')
+      setError(t('Please pick the date you need help.'))
       return
     }
     if (!area.trim() && !postcode.trim()) {
-      setError('Please add an area or a postcode so sitters know where you are.')
+      setError(t('Please add an area or a postcode so sitters know where you are.'))
       return
     }
     const normalizedPhone = phone.replace(/[\s-]/g, '')
     if (!/^(\+\d{8,15}|0\d{8,12})$/.test(normalizedPhone)) {
-      setError('Enter a valid WhatsApp number, e.g. +31612345678 or 0612345678.')
+      setError(t('Enter a valid WhatsApp number, e.g. +31612345678 or 0612345678.'))
       return
     }
 
@@ -106,16 +106,16 @@ export default function PostSos() {
       if (dbError) {
         setError(
           dbError.code === '42501'
-            ? 'You can post up to 3 SOS requests in 24 hours, for the next 3 days.'
+            ? t('You can post up to 3 SOS requests in 24 hours, for the next 3 days.')
             : dbError.code === '23514'
-              ? 'Please check the details: a shorter note or time, and a valid WhatsApp number.'
+              ? t('Please check the details: a shorter note or time, and a valid WhatsApp number.')
               : dbError.message,
         )
         return
       }
-      navigate('/sos', { state: { toast: 'Your SOS is live — sitters can see it now! 🚨' } })
+      navigate('/sos', { state: { toast: t('Your SOS is live — sitters can see it now! 🚨') } })
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
+      setError(err.message || t('Something went wrong. Please try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -124,10 +124,10 @@ export default function PostSos() {
   return (
     <section className="mx-auto px-6 py-12" style={{ maxWidth: 560 }}>
       <h1 className="text-3xl font-bold text-white flex items-center gap-2">
-        🚨 Need a sitter now
+        {t('🚨 Need a sitter now')}
       </h1>
       <p className="mt-2 text-white/60">
-        Post an urgent request and available sitters in Amsterdam can reach you right away.
+        {t('Post an urgent request and available sitters in Amsterdam can reach you right away.')}
       </p>
 
       <form
@@ -144,7 +144,7 @@ export default function PostSos() {
         }}
       >
         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Label>When do you need help? *</Label>
+          <Label>{t('When do you need help? *')}</Label>
           <input
             type="date"
             min={today}
@@ -156,19 +156,19 @@ export default function PostSos() {
         </label>
 
         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Label>Time</Label>
+          <Label>{t('Time')}</Label>
           <input
             type="text"
             value={neededTime}
             onChange={(e) => setNeededTime(e.target.value)}
-            placeholder="e.g. tonight 18:00–22:00"
+            placeholder={t('e.g. tonight 18:00–22:00')}
             style={inputStyle}
           />
         </label>
 
         <div style={{ display: 'flex', gap: 12 }}>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-            <Label>Area</Label>
+            <Label>{t('Area')}</Label>
             <input
               type="text"
               value={area}
@@ -178,7 +178,7 @@ export default function PostSos() {
             />
           </label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-            <Label>Postcode</Label>
+            <Label>{t('Postcode')}</Label>
             <input
               type="text"
               value={postcode}
@@ -190,47 +190,46 @@ export default function PostSos() {
         </div>
 
         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Label>Child's age</Label>
+          <Label>{t("Child's age")}</Label>
           <select
             value={childAge}
             onChange={(e) => setChildAge(e.target.value)}
             style={inputStyle}
           >
             <option value="" style={{ color: 'black' }}>
-              Select…
+              {t('Select…')}
             </option>
             {AGE_GROUPS.map((a) => (
               <option key={a} value={a} style={{ color: 'black' }}>
-                {a}
+                {t(a)}
               </option>
             ))}
           </select>
         </label>
 
         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Label>Note</Label>
+          <Label>{t('Note')}</Label>
           <textarea
             value={note}
             maxLength={300}
             onChange={(e) => setNote(e.target.value)}
             rows={3}
-            placeholder="Anything sitters should know…"
+            placeholder={t('Anything sitters should know…')}
             style={{ ...inputStyle, resize: 'vertical' }}
           />
         </label>
 
         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Label>Your WhatsApp number *</Label>
+          <Label>{t('Your WhatsApp number *')}</Label>
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+31612345678 or 0612345678"
+            placeholder={t('+31612345678 or 0612345678')}
             style={inputStyle}
           />
           <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>
-            Sitters will message you here. Only signed-in babysitters and services with a
-            listing on RaisingAmsterdam can see this number.
+            {t('Sitters will message you here. Only signed-in babysitters and services with a listing on RaisingAmsterdam can see this number.')}
           </span>
         </label>
 
@@ -250,7 +249,7 @@ export default function PostSos() {
             cursor: 'pointer',
           }}
         >
-          {submitting ? 'Posting…' : '🚨 Post SOS request'}
+          {submitting ? t('Posting…') : t('🚨 Post SOS request')}
         </button>
       </form>
     </section>

@@ -20,6 +20,12 @@ const pages = [
     description: 'Find babysitters, nannies, parent communities and trusted local family services for expat families in Amsterdam.',
     heading: 'Babysitters and family services in Amsterdam',
     copy: 'Browse community listings from babysitters, nannies, local family services and parent groups in Amsterdam. Filter by language and the ages of the children you need help with.',
+    nl: {
+      title: 'Oppas in Amsterdam & lokale diensten voor gezinnen | RaisingAmsterdam',
+      description: 'Vind oppassen, nanny\'s, oudergroepen en betrouwbare lokale diensten voor gezinnen in Amsterdam.',
+      heading: 'Oppassen en diensten voor gezinnen in Amsterdam',
+      copy: 'Bekijk advertenties van oppassen, nanny\'s, lokale diensten voor gezinnen en oudergroepen in Amsterdam. Filter op taal en op de leeftijd van de kinderen waarvoor je hulp zoekt.',
+    },
   },
   {
     path: 'meetups',
@@ -51,6 +57,12 @@ const pages = [
     description: 'Ask the RaisingAmsterdam parent community for urgent, last-minute childcare help in Amsterdam.',
     heading: 'Urgent childcare help in Amsterdam',
     copy: 'The SOS board connects local parents who need last-minute childcare with available community members in Amsterdam.',
+    nl: {
+      title: 'Dringend oppas nodig in Amsterdam | RaisingAmsterdam SOS',
+      description: 'Vraag de community van RaisingAmsterdam om dringende oppashulp op het laatste moment in Amsterdam.',
+      heading: 'Dringend oppas nodig in Amsterdam',
+      copy: 'Het SOS-bord brengt ouders die op het laatste moment opvang nodig hebben in contact met beschikbare oppassen en diensten in Amsterdam.',
+    },
   },
   {
     path: 'for-parents',
@@ -181,7 +193,9 @@ const sharedLinksNl = [
   ['Gezinnen die hulp zoeken', '/nl/families'],
   ['Meld je aan bij RaisingAmsterdam', '/nl/register'],
   ['RaisingAmsterdam lidmaatschap', '/nl/membership'],
-  ['Oppassen en diensten voor gezinnen (Engels)', '/listings'],
+  ['RaisingAmsterdam', '/nl'],
+  ['Oppassen en diensten voor gezinnen', '/nl/listings'],
+  ['Dringend oppas nodig: SOS', '/nl/sos'],
   ['Gidsen voor ouders (Engels)', '/guides'],
 ]
 
@@ -208,6 +222,26 @@ const dutchPages = pages.filter((page) => page.nl).map(dutchPage)
 for (const page of [...pages, ...dutchPages]) {
   await writeRoute(page.path, setRoot(replaceHead(template, page), renderFallback(page)))
 }
+
+// Home in Dutch: /nl, paired with the English home (/) through hreflang.
+const homeAlternates = [
+  ['en', `${SITE}/`],
+  ['nl', `${SITE}/nl`],
+  ['x-default', `${SITE}/`],
+]
+  .map(([lang, href]) => `\n    <link rel="alternate" hreflang="${lang}" href="${href}" />`)
+  .join('')
+const dutchHome = {
+  path: 'nl',
+  lang: 'nl',
+  hreflang: homeAlternates,
+  title: 'RaisingAmsterdam | Oppas vinden in Amsterdam',
+  description: 'Oppassen, diensten voor gezinnen en dringende SOS-hulp voor ouders in Amsterdam.',
+  heading: 'Oppassen in Amsterdam',
+  copy: 'Engelssprekende oppassen voor internationale gezinnen in Amsterdam. Je stuurt ze een bericht op WhatsApp.',
+}
+await writeRoute('nl', setRoot(replaceHead(template, dutchHome), renderFallback(dutchHome)))
+await writeFile(new URL('index.html', DIST), template.replace('</head>', `${homeAlternates}\n  </head>`))
 
 const noIndexPage = {
   path: 'app',

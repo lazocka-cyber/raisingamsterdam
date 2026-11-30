@@ -4,21 +4,22 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { BADGE, formatPrice, LISTING_COLUMNS, openListingContact } from '../lib/listingUtils'
 import { Stars } from '../components/Stars'
+import { t } from '../i18n'
 
 const CATEGORIES = [
-  { key: 'all', label: 'All' },
-  { key: 'babysitter', label: 'Babysitters' },
-  { key: 'services', label: 'Services' },
-  { key: 'community', label: 'Community' },
+  { key: 'all', label: t('All') },
+  { key: 'babysitter', label: t('Babysitters') },
+  { key: 'services', label: t('Services') },
+  { key: 'community', label: t('Community') },
 ]
 
 // A one-line explainer per category, shown under the filter pills so parents
 // instantly understand what belongs where.
 const CATEGORY_HINTS = {
-  all: 'Everything in one place — babysitters, local services and community groups.',
-  babysitter: '🍼 Babysitters offering childcare — browse profiles, reviews and rates.',
-  services: '🛠 Paid local services for families — cleaning, tutoring, classes, photography and more.',
-  community: '🤝 Community & groups — playgroups, language groups and (often free) activities to join.',
+  all: t('Everything in one place — babysitters, local services and community groups.'),
+  babysitter: t('🍼 Babysitters offering childcare — browse profiles, reviews and rates.'),
+  services: t('🛠 Paid local services for families — cleaning, tutoring, classes, photography and more.'),
+  community: t('🤝 Community & groups — playgroups, language groups and (often free) activities to join.'),
 }
 
 // Filter options (mirror the Post-a-Listing form)
@@ -112,7 +113,7 @@ function ContactAction({ listing, user, isMember }) {
   if (!user) {
     return (
       <Link to="/register?for=signin" onClick={stop} style={{ ...pillStyle, color: 'rgba(255,255,255,0.55)' }}>
-        Sign in to contact
+        {t('Sign in to contact')}
       </Link>
     )
   }
@@ -121,7 +122,7 @@ function ContactAction({ listing, user, isMember }) {
   if (!isMember) {
     return (
       <Link to="/membership" onClick={stop} style={{ color: '#a78bfa', fontWeight: 700, fontSize: 14 }}>
-        🔒 Unlock to contact
+        {t('🔒 Unlock to contact')}
       </Link>
     )
   }
@@ -144,7 +145,7 @@ function ContactAction({ listing, user, isMember }) {
         fontSize: 14,
       }}
     >
-      💬 Contact via WhatsApp
+      {t('💬 Contact via WhatsApp')}
     </button>
   )
 }
@@ -230,8 +231,8 @@ export default function Listings() {
     if (!location.state?.toast) return
     // Clear router state so the toast doesn't reappear on refresh / back
     window.history.replaceState({}, '')
-    const t = setTimeout(() => setToast(''), 5000)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setToast(''), 5000)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -318,17 +319,16 @@ export default function Listings() {
         </div>
       )}
 
-      <h1 className="text-3xl font-bold text-white">Listings</h1>
+      <h1 className="text-3xl font-bold text-white">{t('Listings')}</h1>
       <p className="mt-2 text-white/60">
-        Trusted babysitters and local family services in Amsterdam — for a little
-        more peace of mind.
+        {t('Trusted babysitters and local family services in Amsterdam — for a little more peace of mind.')}
       </p>
 
       {sosCount > 0 && (
         <Link to="/sos" className="sos-banner">
           <span className="sos-banner__dot" />
-          🚨 {sosCount} {sosCount === 1 ? 'family needs' : 'families need'} a sitter right now
-          <span className="sos-banner__cta">See SOS →</span>
+          🚨 {sosCount === 1 ? t('1 family needs a sitter right now') : t('{n} families need a sitter right now', { n: sosCount })}
+          <span className="sos-banner__cta">{t('See SOS →')}</span>
         </Link>
       )}
 
@@ -369,7 +369,7 @@ export default function Listings() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="🔍 Search by name, area, keyword…"
+          placeholder={t('🔍 Search by name, area, keyword…')}
           style={{
             ...selectStyle,
             cursor: 'text',
@@ -383,11 +383,11 @@ export default function Listings() {
           style={selectStyle}
         >
           <option value="" style={{ color: 'black' }}>
-            🗣 Any language
+            {t('🗣 Any language')}
           </option>
           {LANGUAGES.map((l) => (
             <option key={l} value={l} style={{ color: 'black' }}>
-              {l}
+              {t(l)}
             </option>
           ))}
         </select>
@@ -397,11 +397,11 @@ export default function Listings() {
           style={selectStyle}
         >
           <option value="" style={{ color: 'black' }}>
-            👶 Any age group
+            {t('👶 Any age group')}
           </option>
           {AGE_GROUPS.map((a) => (
             <option key={a} value={a} style={{ color: 'black' }}>
-              {a}
+              {t(a)}
             </option>
           ))}
         </select>
@@ -420,7 +420,7 @@ export default function Listings() {
               cursor: 'pointer',
             }}
           >
-            ✕ Clear
+            {t('✕ Clear')}
           </button>
         )}
       </div>
@@ -428,20 +428,21 @@ export default function Listings() {
       {/* Content */}
       <div className="mt-8">
         {loading ? (
-          <p className="text-white/50">Loading listings…</p>
+          <p className="text-white/50">{t('Loading listings…')}</p>
         ) : error ? (
-          <p style={{ color: '#f87171' }}>Could not load listings: {error}</p>
+          <p style={{ color: '#f87171' }}>{t('Could not load listings:')} {error}</p>
         ) : visible.length === 0 ? (
           <p className="text-white/50">
             {hasFilters
-              ? 'No listings match your search. Try clearing the filters.'
-              : 'No listings yet. Be the first to post!'}
+              ? t('No listings match your search. Try clearing the filters.')
+              : t('No listings yet. Be the first to post!')}
           </p>
         ) : (
           <>
             <p className="text-white/40 text-sm mb-4">
-              {visible.length} {visible.length === 1 ? 'listing' : 'listings'}
-              {hasFilters ? ' found' : ''}
+              {visible.length === 1
+                ? hasFilters ? t('1 listing found') : t('1 listing')
+                : t(hasFilters ? '{n} listings found' : '{n} listings', { n: visible.length })}
             </p>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {visible.map((listing) => (

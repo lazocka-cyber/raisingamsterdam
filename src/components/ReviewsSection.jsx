@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { Stars, StarInput } from './Stars'
 import ReferencesManager from './ReferencesManager'
+import { LANG, t } from '../i18n'
 
 function formatDate(value) {
   if (!value) return ''
   try {
-    return new Date(value).toLocaleDateString('en-GB', {
+    return new Date(value).toLocaleDateString(LANG === 'nl' ? 'nl-NL' : 'en-GB', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -23,13 +24,13 @@ const card = { background: 'rgba(255,255,255,0.04)', borderRadius: 12, padding: 
 function reviewPrompts(category) {
   switch (category) {
     case 'services':
-      return { invite: 'Used this service? Leave a review', join: 'to review this service' }
+      return { invite: t('Used this service? Leave a review'), join: t('to review this service') }
     case 'community':
-      return { invite: 'Been to this group? Leave a review', join: 'to review this group' }
+      return { invite: t('Been to this group? Leave a review'), join: t('to review this group') }
     case 'babysitter':
-      return { invite: 'Worked with this babysitter? Leave a review', join: 'to review this babysitter' }
+      return { invite: t('Worked with this babysitter? Leave a review'), join: t('to review this babysitter') }
     default:
-      return { invite: 'Leave a review', join: 'to leave a review' }
+      return { invite: t('Leave a review'), join: t('to leave a review') }
   }
 }
 
@@ -103,7 +104,7 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
     e.preventDefault()
     setError('')
     if (rating < 1) {
-      setError('Please pick a star rating.')
+      setError(t('Please pick a star rating.'))
       return
     }
     setSubmitting(true)
@@ -123,7 +124,7 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
       }
       await load()
     } catch (err) {
-      setError(err.message || 'Could not save your review.')
+      setError(err.message || t('Could not save your review.'))
     } finally {
       setSubmitting(false)
     }
@@ -147,11 +148,11 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
   return (
     <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
       <div className="flex items-center gap-3" style={{ marginBottom: 18 }}>
-        <h2 className="text-white font-bold text-xl">Reviews</h2>
+        <h2 className="text-white font-bold text-xl">{t('Reviews')}</h2>
         {count > 0 && (
           <span className="flex items-center gap-2 text-white/60 text-sm">
             <Stars value={avg} size={16} />
-            {avg.toFixed(1)} · {count} {count === 1 ? 'review' : 'reviews'}
+            {avg.toFixed(1)} · {count === 1 ? t('1 review') : t('{n} reviews', { n: count })}
           </span>
         )}
       </div>
@@ -167,7 +168,7 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
       {canReview && (
         <form onSubmit={handleSubmit} style={{ ...card, marginBottom: 20 }}>
           <p className="text-white/80 font-semibold" style={{ marginBottom: 10 }}>
-            {myReview ? 'Edit your review' : prompts.invite}
+            {myReview ? t('Edit your review') : prompts.invite}
           </p>
           <StarInput value={rating} onChange={setRating} />
           <textarea
@@ -175,7 +176,7 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
             onChange={(e) => setComment(e.target.value)}
             rows={3}
             maxLength={400}
-            placeholder="Share your experience (optional)…"
+            placeholder={t('Share your experience (optional)…')}
             className="pl-input"
             style={{ resize: 'vertical', marginTop: 12 }}
           />
@@ -194,7 +195,7 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
                 cursor: 'pointer',
               }}
             >
-              {submitting ? 'Saving…' : myReview ? 'Update review' : 'Submit review'}
+              {submitting ? t('Saving…') : myReview ? t('Update review') : t('Submit review')}
             </button>
             {myReview && (
               <button
@@ -209,7 +210,7 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
                   cursor: 'pointer',
                 }}
               >
-                Delete
+                {t('Delete')}
               </button>
             )}
           </div>
@@ -220,7 +221,7 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
       {!canReview && !isOwner && (
         <p className="text-white/50 text-sm" style={{ marginBottom: 16 }}>
           <Link to={user ? '/membership' : '/register?for=signin'} className="underline">
-            {user ? 'Become a member' : 'Sign in'}
+            {user ? t('Become a member') : t('Sign in')}
           </Link>{' '}
           {prompts.join}.
         </p>
@@ -228,12 +229,12 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
 
       {/* Review list */}
       {loading ? (
-        <p className="text-white/50 text-sm">Loading reviews…</p>
+        <p className="text-white/50 text-sm">{t('Loading reviews…')}</p>
       ) : count === 0 ? (
         <p className="text-white/50 text-sm">
           {isOwner && category !== 'community'
-            ? "No reviews yet. Send your link to families you've worked for."
-            : 'No reviews yet — be the first to leave one.'}
+            ? t("No reviews yet. Send your link to families you've worked for.")
+            : t('No reviews yet — be the first to leave one.')}
         </p>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -252,7 +253,7 @@ export default function ReviewsSection({ listingId, listingOwnerId, category, us
                     : { background: 'rgba(167,139,250,0.18)', color: '#a78bfa' }),
                 }}
               >
-                {r.kind === 'reference' ? 'Reference' : '✓ Verified member'}
+                {r.kind === 'reference' ? t('Reference') : t('✓ Verified member')}
               </span>
               <div className="flex items-center justify-between gap-3">
                 <Stars value={r.rating} size={14} />

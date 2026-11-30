@@ -589,4 +589,141 @@ export default {
   "Skip — I'm done": 'Overslaan, ik ben klaar',
   'Your listing is LIVE!': 'Je advertentie staat ONLINE!',
   'Families in Amsterdam can now find you.': 'Gezinnen in Amsterdam kunnen je nu vinden.',
+
+  // ── /sos (board) and /sos/new ────────────────────────────────────────────
+  'Only babysitters and services with a listing can contact families.':
+    'Alleen oppassen en diensten met een advertentie kunnen contact opnemen met gezinnen.',
+  'Could not load the contact. Please try again.': 'Het contact kon niet worden geladen. Probeer het opnieuw.',
+  'This SOS is no longer open.': 'Deze SOS is niet meer open.',
+  Today: 'Vandaag',
+  '🚨 SOS · needs a sitter': '🚨 SOS · zoekt een oppas',
+  TODAY: 'VANDAAG',
+  'As soon as possible': 'Zo snel mogelijk',
+  'This is your request.': 'Dit is jouw oproep.',
+  'Mark filled': 'Opgelost',
+  '💬 I can help · sign in': '💬 Ik kan helpen · log in',
+  'Only signed-in babysitters and services see the family’s WhatsApp.':
+    'Alleen ingelogde oppassen en diensten zien het WhatsApp-nummer van het gezin.',
+  '💬 I can help · post your free listing first': '💬 Ik kan helpen · plaats eerst je gratis advertentie',
+  '💬 Open WhatsApp': '💬 Open WhatsApp',
+  '💬 Help out — message on WhatsApp': '💬 Help mee: stuur een bericht op WhatsApp',
+  'Post your free listing': 'Plaats je gratis advertentie',
+  'Sign in to post SOS': 'Log in om een SOS te plaatsen',
+  '🔒 Unlock to post SOS': '🔒 Ontgrendel om een SOS te plaatsen',
+  '+ Post SOS': '+ Plaats SOS',
+  '🚨 SOS babysitters': '🚨 SOS-oppas',
+  'Families who need a sitter at short notice. Can you help?':
+    'Gezinnen die op korte termijn een oppas nodig hebben. Kun jij helpen?',
+  '<0>How SOS works:</0> stuck without a sitter? Members post a quick request. It shows up here in red, and babysitters who turned on alerts get a ping right away. Only signed-in babysitters and services with a listing see your WhatsApp number. Helping out is free; turn on alerts below so you never miss an SOS.':
+    '<0>Zo werkt SOS:</0> zit je zonder oppas? Leden plaatsen een korte oproep. Die verschijnt hier in het rood, en oppassen die meldingen hebben aangezet krijgen meteen een melding. Alleen ingelogde oppassen en diensten met een advertentie zien je WhatsApp-nummer. Helpen is gratis; zet hieronder meldingen aan, dan mis je geen SOS.',
+  'Loading SOS requests…': 'SOS-oproepen worden geladen…',
+  'No SOS requests right now. 🎉': 'Op dit moment zijn er geen SOS-oproepen. 🎉',
+  "When a family needs urgent help, it'll show up here.":
+    'Zodra een gezin dringend hulp nodig heeft, zie je het hier.',
+  'Posting SOS is a member feature': 'Een SOS plaatsen is voor leden',
+  'Become a member to post urgent requests and reach babysitters in seconds. Browsing and helping out stays free for everyone.':
+    'Word lid om dringende oproepen te plaatsen en oppassen binnen een paar seconden te bereiken. Rondkijken en helpen blijft voor iedereen gratis.',
+  'Please pick the date you need help.': 'Kies de datum waarop je hulp nodig hebt.',
+  'Please add an area or a postcode so sitters know where you are.':
+    'Vul een buurt of postcode in, zodat oppassen weten waar je woont.',
+  'You can post up to 3 SOS requests in 24 hours, for the next 3 days.':
+    'Je kunt maximaal 3 SOS-oproepen per 24 uur plaatsen, voor de komende 3 dagen.',
+  'Please check the details: a shorter note or time, and a valid WhatsApp number.':
+    'Controleer de gegevens: een kortere notitie of tijd, en een geldig WhatsApp-nummer.',
+  'Your SOS is live — sitters can see it now! 🚨': 'Je SOS staat online. Oppassen kunnen hem nu zien! 🚨',
+  '🚨 Need a sitter now': '🚨 Nu een oppas nodig',
+  'Post an urgent request and available sitters in Amsterdam can reach you right away.':
+    'Plaats een dringende oproep en beschikbare oppassen in Amsterdam kunnen je meteen bereiken.',
+  'When do you need help? *': 'Wanneer heb je hulp nodig? *',
+  Time: 'Tijd',
+  'e.g. tonight 18:00–22:00': 'bijv. vanavond 18:00–22:00',
+  Area: 'Buurt',
+  "Child's age": 'Leeftijd van je kind',
+  Note: 'Notitie',
+  'Anything sitters should know…': 'Wat oppassen moeten weten…',
+  'Your WhatsApp number *': 'Je WhatsApp-nummer *',
+  'Sitters will message you here. Only signed-in babysitters and services with a listing on RaisingAmsterdam can see this number.':
+    'Oppassen sturen je hier een bericht. Alleen ingelogde oppassen en diensten met een advertentie op RaisingAmsterdam kunnen dit nummer zien.',
+  '🚨 Post SOS request': '🚨 Plaats SOS-oproep',
+
+  // ── Home ─────────────────────────────────────────────────────────────────
+  'Find trusted babysitters': 'Vind betrouwbare oppassen',
+  'Meet expat parents nearby': 'Ontmoet expat-ouders in de buurt',
+  'Discover local services': 'Ontdek lokale diensten',
+  'Babysitters in <0>Amsterdam</0>': 'Oppassen in <0>Amsterdam</0>',
+  'English-speaking babysitters for international families. You message them on WhatsApp.':
+    'Engelssprekende oppassen voor internationale gezinnen. Je stuurt ze een bericht op WhatsApp.',
+  'I need a babysitter': 'Ik zoek een oppas',
+  'See babysitters · free to look': 'Bekijk oppassen · gratis rondkijken',
+  'I am a babysitter': 'Ik ben oppas',
+  'Get found by families · always free': 'Laat gezinnen je vinden · altijd gratis',
+  'Babysitters get a ping on their phone': 'Oppassen krijgen een melding op hun telefoon',
+  'Send SOS': 'Stuur SOS',
+  'Babysitters on RaisingAmsterdam': 'Oppassen op RaisingAmsterdam',
+  'See all babysitters →': 'Bekijk alle oppassen →',
+
+  // ── /listings and /listings/:id ──────────────────────────────────────────
+  All: 'Alles',
+  'Everything in one place — babysitters, local services and community groups.':
+    'Alles op één plek: oppassen, lokale diensten en communitygroepen.',
+  '🍼 Babysitters offering childcare — browse profiles, reviews and rates.':
+    '🍼 Oppassen die kinderopvang aanbieden: bekijk profielen, beoordelingen en tarieven.',
+  '🛠 Paid local services for families — cleaning, tutoring, classes, photography and more.':
+    '🛠 Betaalde lokale diensten voor gezinnen: schoonmaak, bijles, lessen, fotografie en meer.',
+  '🤝 Community & groups — playgroups, language groups and (often free) activities to join.':
+    '🤝 Community & groepen: speelgroepen, taalgroepen en (vaak gratis) activiteiten om aan mee te doen.',
+  'Sign in to contact': 'Log in om contact op te nemen',
+  '🔒 Unlock to contact': '🔒 Ontgrendel om contact op te nemen',
+  '💬 Contact via WhatsApp': '💬 Contact via WhatsApp',
+  'Trusted babysitters and local family services in Amsterdam — for a little more peace of mind.':
+    'Betrouwbare oppassen en lokale diensten voor gezinnen in Amsterdam, voor wat meer rust.',
+  '1 family needs a sitter right now': '1 gezin heeft nu een oppas nodig',
+  '{n} families need a sitter right now': '{n} gezinnen hebben nu een oppas nodig',
+  'See SOS →': 'Bekijk SOS →',
+  '🔍 Search by name, area, keyword…': '🔍 Zoek op naam, buurt, trefwoord…',
+  '🗣 Any language': '🗣 Elke taal',
+  '👶 Any age group': '👶 Elke leeftijdsgroep',
+  '✕ Clear': '✕ Wissen',
+  'Loading listings…': 'Advertenties worden geladen…',
+  'Could not load listings:': 'Advertenties konden niet worden geladen:',
+  'No listings match your search. Try clearing the filters.':
+    'Geen advertenties gevonden voor je zoekopdracht. Wis de filters en probeer het opnieuw.',
+  'No listings yet. Be the first to post!': 'Nog geen advertenties. Plaats als eerste!',
+  '1 listing': '1 advertentie',
+  '1 listing found': '1 advertentie gevonden',
+  '{n} listings': '{n} advertenties',
+  '{n} listings found': '{n} advertenties gevonden',
+  '← Back to listings': '← Terug naar advertenties',
+  '{n} years': '{n} jaar',
+  'Loading listing…': 'Advertentie wordt geladen…',
+  'Could not load listing:': 'Advertentie kon niet worden geladen:',
+  'This listing doesn’t exist anymore.': 'Deze advertentie bestaat niet meer.',
+  '1 review': '1 beoordeling',
+  '{n} reviews': '{n} beoordelingen',
+  Experience: 'Ervaring',
+  'Age groups': 'Leeftijdsgroepen',
+  Languages: 'Talen',
+
+  // ── Reviews ──────────────────────────────────────────────────────────────
+  'Used this service? Leave a review': 'Deze dienst gebruikt? Schrijf een beoordeling',
+  'to review this service': 'om deze dienst te beoordelen',
+  'Been to this group? Leave a review': 'Bij deze groep geweest? Schrijf een beoordeling',
+  'to review this group': 'om deze groep te beoordelen',
+  'Worked with this babysitter? Leave a review': 'Met deze oppas gewerkt? Schrijf een beoordeling',
+  'to review this babysitter': 'om deze oppas te beoordelen',
+  'Leave a review': 'Schrijf een beoordeling',
+  'to leave a review': 'om een beoordeling te schrijven',
+  'Please pick a star rating.': 'Kies een aantal sterren.',
+  'Could not save your review.': 'Je beoordeling kon niet worden opgeslagen.',
+  Reviews: 'Beoordelingen',
+  'Edit your review': 'Bewerk je beoordeling',
+  'Share your experience (optional)…': 'Deel je ervaring (optioneel)…',
+  'Update review': 'Beoordeling bijwerken',
+  'Submit review': 'Beoordeling plaatsen',
+  'Loading reviews…': 'Beoordelingen worden geladen…',
+  "No reviews yet. Send your link to families you've worked for.":
+    'Nog geen beoordelingen. Stuur je link naar gezinnen waarvoor je hebt gewerkt.',
+  'No reviews yet — be the first to leave one.': 'Nog geen beoordelingen. Schrijf de eerste.',
+  Reference: 'Referentie',
+  '✓ Verified member': '✓ Geverifieerd lid',
 }
