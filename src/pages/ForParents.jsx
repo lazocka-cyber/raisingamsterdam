@@ -3,12 +3,14 @@ import { useAuth } from '../context/AuthContext'
 import { setParentIntent } from '../lib/intent'
 import { MEMBERSHIP_PRICE, MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_LONG } from '../lib/listingUtils'
 import SosSpotlight from '../components/SosSpotlight'
-import SeeBabysittersLink from '../components/SeeBabysittersLink'
+import RealBabysitters from '../components/RealBabysitters'
 import { t, tr } from '../i18n'
 
 // Landing page for PARENTS (ads, group posts, flyers): /for-parents.
 // One job: get a parent to post a free request. Everything here is true today —
 // no counts are shown (28. 11. 2026), the phone screen is labelled "Example".
+// 1. 12. 2026: real babysitters under the button (parents from the ads never saw
+// one), the "We're new" line and the tag pills gone, example image with €15.
 
 const NAVY = '#042C53'
 const GREEN = '#34d399'
@@ -63,7 +65,7 @@ export default function ForParents() {
       {/* Hero */}
       <section className="mx-auto px-6 pt-12 pb-10" style={{ maxWidth: 1000 }}>
         <div className="grid gap-10 items-center md:grid-cols-[1.15fr_0.85fr]">
-          <div>
+          <div style={{ minWidth: 0 }}>
             <p style={{ color: GREEN, fontWeight: 700, letterSpacing: 1.2, fontSize: 13, textTransform: 'uppercase' }}>
               {t('For parents in Amsterdam')}
             </p>
@@ -79,7 +81,7 @@ export default function ForParents() {
             </p>
             <div style={{ marginTop: 26, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
               <CtaButton onClick={start}>{t('Post your free request →')}</CtaButton>
-              <SeeBabysittersLink />
+              <RealBabysitters />
               {MEMBERSHIP_OFFER_ON && (
                 <p
                   style={{
@@ -105,24 +107,6 @@ export default function ForParents() {
                 {t('Free to post · {price} once to message · No subscription', { price: MEMBERSHIP_NOW_PRICE })}
               </p>
             </div>
-            {(
-              <div className="flex flex-wrap gap-3" style={{ marginTop: 22 }}>
-                <span style={{ background: 'rgba(167,139,250,0.16)', border: `1px solid ${PURPLE}66`, color: '#ddd6fe', borderRadius: 999, padding: '8px 16px', fontWeight: 700, fontSize: 14 }}>
-                  {t('Babysitters')}
-                </span>
-                <span style={{ background: 'rgba(96,208,255,0.14)', border: `1px solid ${CYAN}66`, color: '#bae6fd', borderRadius: 999, padding: '8px 16px', fontWeight: 700, fontSize: 14 }}>
-                  {t('Family services')}
-                </span>
-                <span style={{ background: 'rgba(52,211,153,0.14)', border: `1px solid ${GREEN}66`, color: '#a7f3d0', borderRadius: 999, padding: '8px 16px', fontWeight: 700, fontSize: 14 }}>
-                  {t('References from families')}
-                </span>
-              </div>
-            )}
-            {(
-              <p className="text-white/60" style={{ fontSize: 14, marginTop: 14 }}>
-                {t('We’re new in Amsterdam. The more families post, the more babysitters join. Posting costs nothing.')}
-              </p>
-            )}
           </div>
 
           {/* Example screen in a phone frame */}
@@ -138,10 +122,10 @@ export default function ForParents() {
               }}
             >
               <img
-                src="/img/for-parents-example.jpg"
+                src={MEMBERSHIP_OFFER_ON ? '/img/for-parents-example-15.jpg' : '/img/for-parents-example.jpg'}
                 alt={t("Example: a parent's request with three babysitters who want to help")}
                 width={250}
-                height={466}
+                height={MEMBERSHIP_OFFER_ON ? 406 : 466}
                 style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 34 }}
               />
             </div>

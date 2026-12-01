@@ -76,6 +76,7 @@ export default {
   "Example: a parent's request with three babysitters who want to help":
     'Voorbeeld: een oproep van een ouder met drie oppassen die willen helpen',
   Example: 'Voorbeeld',
+  '{n}+ years experience': '{n}+ jaar ervaring',
   'How it works': 'Zo werkt het',
   'Post what you need': 'Plaats wat je nodig hebt',
   'Your neighbourhood, the days you need help and your kids’ ages. Free.':
