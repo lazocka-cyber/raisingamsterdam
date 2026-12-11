@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { getPushState, pushSupported, isiOS, isStandalone } from '../lib/push'
 import NotifyButton from './NotifyButton'
 import { t, tr } from '../i18n'
+import { supabase } from '../lib/supabase'
 
 // Full-screen "turn on alerts" gate for babysitters and services who already
 // have a listing but whose phone can't ping yet. On Android and desktop it is a
@@ -29,6 +30,26 @@ const LINK = {
     cursor: 'pointer',
     padding: 8,
   }
+
+// Counter: one row per thing that happens on the gate, so we can see how many
+// people saw it and what they did. Never blocks or breaks the gate.
+function gateDevice() {
+  if (isiOS()) return isStandalone() ? 'ios-app' : 'ios-browser'
+  return /android/i.test(navigator.userAgent) ? 'android' : 'desktop'
+}
+function track(event) {
+  try {
+    supabase
+      .from('alert_gate_events')
+      .insert({ event, device: gateDevice() })
+      .then(
+        () => {},
+        () => {},
+      )
+  } catch {
+    // counting must never get in the way
+  }
+}
 
 export default function AlertsGate() {
   const { user, profile, loading, hasListing, signOut } = useAuth()
@@ -61,6 +82,17 @@ export default function AlertsGate() {
       active = false
     }
   }, [eligible])
+
+  const exempt0 = EXEMPT_PREFIXES.some((p) => location.pathname.startsWith(p))
+  const visible = eligible && needsAlerts && !skipped && !exempt0
+  // "shown" is counted once per open of the app, not on every page.
+  const countedShown = useRef(false)
+  useEffect(() => {
+    if (visible && !countedShown.current) {
+      countedShown.current = true
+      track('shown')
+    }
+  }, [visible])
 
   const exempt = EXEMPT_PREFIXES.some((p) => location.pathname.startsWith(p))
   if (!eligible || !needsAlerts || skipped || exempt) return null
@@ -130,12 +162,17 @@ export default function AlertsGate() {
         ) : (
           <div style={{ textAlign: 'left' }}>
             <NotifyButton
-              onEnabled={() => setNeedsAlerts(false)}
+              onEnabled={() => {
+                track('enabled')
+                setNeedsAlerts(false)
+              }}
               onFailed={() => {
                 // Blocked in the browser: it will never ask again, so let them in.
                 if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
+                  track('blocked')
                   setNeedsAlerts(false)
                 } else {
+                  track('failed')
                   setFailed(true)
                 }
               }}
@@ -153,17 +190,26 @@ export default function AlertsGate() {
           {onIphoneBrowser ? (
             // iPhone needs five steps (home screen, new sign-in…), so it keeps a
             // way through. The gate is back on every fresh open of the app.
-            <button type="button" onClick={() => setSkipped(true)} style={LINK}>
+            <button type="button" onClick={() => {
+                track('skipped')
+                setSkipped(true)
+              }} style={LINK}>
               {t('Continue without alerts this time')}
             </button>
           ) : (
             failed && (
-              <button type="button" onClick={() => setSkipped(true)} style={LINK}>
+              <button type="button" onClick={() => {
+                track('skipped')
+                setSkipped(true)
+              }} style={LINK}>
                 {t('It does not work on this device. Continue without alerts')}
               </button>
             )
           )}
-          <button type="button" onClick={() => signOut()} style={LINK}>
+          <button type="button" onClick={() => {
+              track('signed_out')
+              signOut()
+            }} style={LINK}>
             {t('Sign out')}
           </button>
         </div>
