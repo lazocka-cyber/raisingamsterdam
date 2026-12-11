@@ -120,7 +120,7 @@ export default function SosSpotlight({ forSitters = true }) {
             fontSize: 15,
           }}
         >
-          {forSitters ? t('Babysitter? Turn on SOS alerts') : t('Open the SOS board')}
+          {forSitters ? t('Babysitter? Turn on alerts') : t('Open the SOS board')}
         </Link>
       </div>
 

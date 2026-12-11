@@ -22,19 +22,20 @@ const box = {
   marginTop: 16,
 }
 
-// Copy per use: SOS alerts for sitters, or "a babysitter replied" for parents.
+// Copy per use: 'sos' = babysitters and services (new family requests AND SOS —
+// the name is historical), 'family' = "a babysitter replied" for parents.
 const TEXTS = {
   sos: {
     ios: tr(
-      '📲 To get SOS alerts on iPhone: tap <0>Share</0> → <1>Add to Home Screen</1>, then open the app from there and allow notifications.',
+      '📲 To get alerts on iPhone: in Safari tap <0>Share</0> → <1>Add to Home Screen</1>, then open the app from the new icon and tap “Turn on alerts”.',
       (c) => <b>{c}</b>,
       (c) => <b>{c}</b>,
     ),
-    signedOut: t('🔔 Sign in to get alerted about new SOS requests.'),
-    blocked: t('🔕 Notifications are blocked. Enable them for this site in your browser settings to get SOS alerts.'),
-    on: t('✅ SOS alerts are on'),
-    offer: t('Get pinged the moment a family posts an SOS.'),
-    button: t('🔔 Get SOS alerts'),
+    signedOut: t('🔔 Sign in to get alerted when a family needs a babysitter.'),
+    blocked: t('🔕 Notifications are blocked. Enable them for this site in your browser settings to get alerts.'),
+    on: t('✅ Alerts are on — new family requests and SOS'),
+    offer: t('Get pinged the moment a family posts a request or an SOS.'),
+    button: t('🔔 Turn on alerts'),
     gradient: 'linear-gradient(90deg, #ef4444, #f97316)',
   },
   family: {
@@ -56,7 +57,9 @@ const TEXTS = {
   },
 }
 
-export default function NotifyButton({ variant = 'sos' }) {
+// hideWhenOn: render nothing once alerts are on (for spots where the "✅ on"
+// line would only be noise). onEnabled: called right after a successful opt-in.
+export default function NotifyButton({ variant = 'sos', hideWhenOn = false, onEnabled }) {
   const txt = TEXTS[variant] ?? TEXTS.sos
   const { user } = useAuth()
   const [state, setState] = useState('loading')
@@ -79,6 +82,7 @@ export default function NotifyButton({ variant = 'sos' }) {
     try {
       await subscribeToPush(user)
       setState('subscribed')
+      onEnabled?.()
     } catch (e) {
       setError(e.message || t('Could not enable notifications.'))
     } finally {
@@ -128,6 +132,7 @@ export default function NotifyButton({ variant = 'sos' }) {
   }
 
   if (state === 'subscribed') {
+    if (hideWhenOn) return null
     return (
       <div style={box}>
         <span className="text-white/80 text-sm font-semibold">{txt.on}</span>

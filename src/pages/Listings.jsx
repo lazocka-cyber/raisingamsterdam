@@ -150,7 +150,7 @@ function ContactAction({ listing, user, isMember }) {
   )
 }
 
-function ListingCard({ listing, user, isMember, rating }) {
+function ListingCard({ listing, user, isMember, rating, alertsOn }) {
   const navigate = useNavigate()
   return (
     <div
@@ -175,6 +175,24 @@ function ListingCard({ listing, user, isMember, rating }) {
           <CategoryBadge category={listing.category} />
         </div>
       </div>
+
+      {alertsOn && (
+        <span
+          title={t('This person gets a phone alert the moment a family posts a request')}
+          style={{
+            alignSelf: 'flex-start',
+            background: 'rgba(52,211,153,0.14)',
+            border: '1px solid rgba(52,211,153,0.5)',
+            color: '#6ee7b7',
+            borderRadius: 999,
+            padding: '3px 10px',
+            fontSize: 12,
+            fontWeight: 600,
+          }}
+        >
+          {t('🔔 Alerts on · hears from families right away')}
+        </span>
+      )}
 
       {rating?.review_count > 0 && (
         <span className="flex items-center gap-2 text-white/55 text-xs">
@@ -209,6 +227,8 @@ export default function Listings() {
 
   const [listings, setListings] = useState([])
   const [ratings, setRatings] = useState({})
+  // Owners whose phone pings on new requests — badge + shown first.
+  const [alertOwners, setAlertOwners] = useState(() => new Set())
   const [sosCount, setSosCount] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -263,6 +283,13 @@ export default function Listings() {
         setRatings(map)
       }
 
+      // Who has alerts on (nice-to-have: without the database function the
+      // list simply shows in the usual order, without badges).
+      const { data: ownerRows } = await supabase.rpc('listing_owners_with_alerts')
+      if (!cancelled && Array.isArray(ownerRows)) {
+        setAlertOwners(new Set(ownerRows.map((r) => (typeof r === 'string' ? r : r?.listing_owners_with_alerts)).filter(Boolean)))
+      }
+
       // Active SOS count for the urgent banner (non-blocking nice-to-have).
       const { count } = await supabase
         .from('sos_requests')
@@ -278,7 +305,7 @@ export default function Listings() {
   }, [])
 
   const q = query.trim().toLowerCase()
-  const visible = listings.filter((l) => {
+  const filtered = listings.filter((l) => {
     if (active !== 'all' && l.category !== active) return false
     if (language && !(l.languages ?? []).includes(language)) return false
     if (ageGroup && !(l.age_groups ?? []).includes(ageGroup)) return false
@@ -291,6 +318,10 @@ export default function Listings() {
     }
     return true
   })
+  // Alerts on first; inside each group the newest stays on top (sort is stable).
+  const visible = [...filtered].sort(
+    (a, b) => Number(alertOwners.has(b.user_id)) - Number(alertOwners.has(a.user_id)),
+  )
 
   const hasFilters = Boolean(q || language || ageGroup || active !== 'all')
 
@@ -452,6 +483,7 @@ export default function Listings() {
                   user={user}
                   isMember={isMember}
                   rating={ratings[listing.id]}
+                  alertsOn={alertOwners.has(listing.user_id)}
                 />
               ))}
             </div>

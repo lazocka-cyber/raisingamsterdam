@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { LISTING_COLUMNS, MEMBERSHIP_NOW_PRICE, MEMBERSHIP_OFFER_ON, MEMBERSHIP_OFFER_SHORT } from '../lib/listingUtils'
 import SosAlertsCard from '../components/SosAlertsCard'
+import NotifyButton from '../components/NotifyButton'
 import SirenIcon from '../components/SirenIcon'
 import { t, tr } from '../i18n'
 
@@ -279,7 +280,7 @@ function AddToHomeScreen() {
   if (installed) {
     return (
       <GuideCard emoji="✅" title={t('App added to your home screen')}>
-        {t("You're all set — open RaisingAmsterdam any time straight from your home screen, and you'll be able to receive SOS alerts.")}
+        {t("You're all set — open RaisingAmsterdam any time straight from your home screen, and you'll be able to receive alerts.")}
       </GuideCard>
     )
   }
@@ -295,7 +296,7 @@ function AddToHomeScreen() {
           tr('Tap <0>Add</0> in the top-right corner.', ST),
           tr('Done! The <0>RaisingAmsterdam</0> icon is now on your home screen — open it from there from now on.', ST),
         ]}
-        note={t('📌 On iPhone, adding the app to your home screen is required to receive SOS alerts. Once added, open the app and tap “🔔 Get SOS alerts” on the SOS page to turn on notifications.')}
+        note={t('📌 On iPhone, adding the app to your home screen is required to receive alerts. Once added, open the app from the new icon and tap “🔔 Turn on alerts”.')}
       />
     )
   } else if (platform === 'android') {
@@ -308,7 +309,7 @@ function AddToHomeScreen() {
           tr('Confirm by tapping <0>Install</0> / <1>Add</1>.', ST, ST),
           tr('Done! The <0>RaisingAmsterdam</0> icon is now on your home screen.', ST),
         ]}
-        note={t('🔔 After installing, open the app and tap “Get SOS alerts” on the SOS page to turn on notifications.')}
+        note={t('🔔 After installing, open the app and tap “🔔 Turn on alerts”.')}
       />
     )
   } else {
@@ -337,7 +338,7 @@ function AddToHomeScreen() {
                 tr('Scroll down and tap <0>Add to Home Screen</0>.', ST),
                 tr('Tap <0>Add</0> in the top-right corner.', ST),
               ]}
-              note={t('📌 On iPhone this is required to receive SOS alerts.')}
+              note={t('📌 On iPhone this is required to receive alerts.')}
             />
           </div>
 
@@ -591,10 +592,31 @@ export default function Dashboard() {
         </div>
       ) : (
         <>
-          {/* Babysitters and services: an SOS only reaches them with alerts on. */}
+          {/* Babysitters and services: requests and SOS only reach them fast with alerts on. */}
           {role !== 'parent' && (
             <div className="mb-6">
               <SosAlertsCard />
+            </div>
+          )}
+
+          {/* Parents: hear it the moment a babysitter replies. */}
+          {role === 'parent' && (
+            <div
+              className="mb-6"
+              style={{
+                background: 'rgba(52,211,153,0.10)',
+                border: '2px solid rgba(52,211,153,0.5)',
+                borderRadius: 16,
+                padding: '18px 20px',
+              }}
+            >
+              <p className="text-white font-bold" style={{ fontSize: 17 }}>
+                {t('🔔 Know the moment a babysitter replies')}
+              </p>
+              <p className="text-white/75 text-sm" style={{ marginTop: 6, lineHeight: 1.55 }}>
+                {t('Turn on alerts and your phone pings when a babysitter offers to help, so you can book before someone else does.')}
+              </p>
+              <NotifyButton variant="family" />
             </div>
           )}
 

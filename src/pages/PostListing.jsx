@@ -1278,7 +1278,7 @@ export default function PostListing() {
           </div>
 
           <div style={{ marginBottom: 20 }}>
-            <SosAlertsCard title={t('One more thing: turn on SOS alerts')} />
+            <SosAlertsCard title={t('One more thing: turn on alerts')} />
           </div>
 
           <Card

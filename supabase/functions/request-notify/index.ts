@@ -153,6 +153,9 @@ Deno.serve(async (req) => {
         `\nIf you can help, open the request and tap "I can help". ` +
         `The family then sees your listing and can message you on WhatsApp.\n` +
         `${SITE}/families\n\n` +
+        `Want to hear about families before everyone else? Add RaisingAmsterdam to your ` +
+        `phone's home screen and turn on alerts. Your phone then pings the moment a family posts, ` +
+        `and your listing gets a badge and shows higher in the list.\n\n` +
         `You get this email because you have a babysitter listing on RaisingAmsterdam. ` +
         `If you would rather not get these, just reply "stop".\n\n` +
         `Warm regards,\nThe RaisingAmsterdam Team`

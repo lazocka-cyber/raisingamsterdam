@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import NotifyButton from '../components/NotifyButton'
 import { daysAgo } from '../lib/listingUtils'
 import LinkifiedText from '../components/LinkifiedText'
 import { setParentIntent } from '../lib/intent'
@@ -93,7 +94,10 @@ const helpBtn = {
 }
 
 export default function FamilyRequests() {
-  const { user } = useAuth()
+  const { user, profile } = useAuth()
+  const isParent = profile?.role === 'parent'
+  // The request this sitter just offered help on — the moment to ask for alerts.
+  const [justOffered, setJustOffered] = useState(null)
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -178,6 +182,7 @@ export default function FamilyRequests() {
     }
     setMyOffers((prev) => ({ ...prev, [requestId]: data.id }))
     setCounts((prev) => ({ ...prev, [requestId]: (prev[requestId] ?? 0) + 1 }))
+    setJustOffered(requestId)
   }
 
   async function withdraw(requestId) {
@@ -205,7 +210,7 @@ export default function FamilyRequests() {
     }
     if (myOffers[request.id]) {
       return (
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <span style={{ color: GREEN, fontWeight: 700, fontSize: 14 }}>{t('✓ You offered help')}</span>
           <button
             type="button"
@@ -215,6 +220,14 @@ export default function FamilyRequests() {
           >
             {t('Withdraw')}
           </button>
+          {justOffered === request.id && (
+            <div style={{ width: '100%' }}>
+              <p className="text-white/80 text-sm" style={{ marginTop: 10, fontWeight: 600 }}>
+                {t('Sent! Want to be first for the next family too?')}
+              </p>
+              <NotifyButton hideWhenOn />
+            </div>
+          )}
         </div>
       )
     }
@@ -274,6 +287,11 @@ export default function FamilyRequests() {
           {t('Post a free request')}
         </button>
       </div>
+
+      {/* Babysitters and services: this is where the e-mail about a new request
+          lands, so the alerts switch has to be right here. Parents get theirs
+          on My requests. */}
+      {!isParent && <NotifyButton />}
 
       {/* Sitters with more than one listing pick which one they offer with */}
       {myListings.length > 1 && (

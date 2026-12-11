@@ -133,6 +133,7 @@ export default function ListingDetail() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [reviewSummary, setReviewSummary] = useState({ avg: 0, count: 0 })
+  const [alertsOn, setAlertsOn] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -152,6 +153,16 @@ export default function ListingDetail() {
         setListing(data)
       }
       setLoading(false)
+
+      // Badge for owners whose phone pings on new requests (nice-to-have).
+      if (data?.user_id) {
+        const { data: ownerRows } = await supabase.rpc('listing_owners_with_alerts')
+        if (!cancelled && Array.isArray(ownerRows)) {
+          setAlertsOn(
+            ownerRows.some((r) => (typeof r === 'string' ? r : r?.listing_owners_with_alerts) === data.user_id),
+          )
+        }
+      }
     }
     load()
     return () => {
@@ -222,6 +233,24 @@ export default function ListingDetail() {
                   </h1>
                   <CategoryBadge category={listing.category} />
                 </div>
+                {alertsOn && (
+                  <span
+                    title={t('This person gets a phone alert the moment a family posts a request')}
+                    style={{
+                      display: 'inline-block',
+                      marginTop: 8,
+                      background: 'rgba(52,211,153,0.14)',
+                      border: '1px solid rgba(52,211,153,0.5)',
+                      color: '#6ee7b7',
+                      borderRadius: 999,
+                      padding: '3px 10px',
+                      fontSize: 12,
+                      fontWeight: 600,
+                    }}
+                  >
+                    {t('🔔 Alerts on · hears from families right away')}
+                  </span>
+                )}
                 {reviewSummary.count > 0 && (
                   <div className="flex items-center gap-2" style={{ marginTop: 8 }}>
                     <Stars value={reviewSummary.avg} size={16} />

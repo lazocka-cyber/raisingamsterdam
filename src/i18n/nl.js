@@ -729,4 +729,37 @@ export default {
   '✓ Verified member': '✓ Geverifieerd lid',
   "Couldn't close the request. Check your connection and try again.":
     'De oproep kon niet worden gesloten. Controleer je verbinding en probeer het opnieuw.',
+
+  // ── Alerts everywhere (11. 12. 2026) ─────────────────────────────────────
+  '📲 To get alerts on iPhone: in Safari tap <0>Share</0> → <1>Add to Home Screen</1>, then open the app from the new icon and tap “Turn on alerts”.':
+    '📲 Meldingen op je iPhone: tik in Safari op <0>Deel</0> → <1>Zet op beginscherm</1>, open de app daarna via het nieuwe icoon en tik op “Meldingen aanzetten”.',
+  '🔔 Sign in to get alerted when a family needs a babysitter.': '🔔 Log in om een melding te krijgen als een gezin een oppas zoekt.',
+  '🔕 Notifications are blocked. Enable them for this site in your browser settings to get alerts.':
+    '🔕 Meldingen zijn geblokkeerd. Zet ze voor deze site aan in de instellingen van je browser om meldingen te krijgen.',
+  '✅ Alerts are on — new family requests and SOS': '✅ Meldingen staan aan: nieuwe oproepen van gezinnen en SOS',
+  'Get pinged the moment a family posts a request or an SOS.': 'Krijg een melding zodra een gezin een oproep of een SOS plaatst.',
+  'Turn on alerts': 'Zet meldingen aan',
+  'When a family posts a request or an urgent SOS, your phone pings right away, so you can be the first to reply. Listings with alerts on get a 🔔 badge and show higher in the list.':
+    'Als een gezin een oproep of een dringende SOS plaatst, krijg je meteen een melding op je telefoon en kun jij als eerste reageren. Advertenties met meldingen aan krijgen een 🔔-label en staan hoger in de lijst.',
+  'One more thing: turn on alerts': 'Nog één ding: zet meldingen aan',
+  'Babysitter? Turn on alerts': 'Oppas? Zet meldingen aan',
+  "You're all set — open RaisingAmsterdam any time straight from your home screen, and you'll be able to receive alerts.":
+    'Je bent er klaar voor. Open RaisingAmsterdam voortaan direct vanaf je beginscherm, dan kun je meldingen ontvangen.',
+  '📌 On iPhone, adding the app to your home screen is required to receive alerts. Once added, open the app from the new icon and tap “🔔 Turn on alerts”.':
+    '📌 Op de iPhone moet de app op je beginscherm staan om meldingen te ontvangen. Open daarna de app via het nieuwe icoon en tik op “🔔 Meldingen aanzetten”.',
+  '🔔 After installing, open the app and tap “🔔 Turn on alerts”.': '🔔 Open na het installeren de app en tik op “🔔 Meldingen aanzetten”.',
+  '📌 On iPhone this is required to receive alerts.': '📌 Op de iPhone is dit nodig om meldingen te ontvangen.',
+  '🔔 Know the moment a babysitter replies': '🔔 Weet het meteen als een oppas reageert',
+  'Turn on alerts and your phone pings when a babysitter offers to help, so you can book before someone else does.':
+    'Zet meldingen aan en je krijgt een melding op je telefoon zodra een oppas hulp aanbiedt. Zo kun jij boeken voordat iemand anders dat doet.',
+  'Sent! Want to be first for the next family too?': 'Verstuurd! Wil je bij het volgende gezin ook de eerste zijn?',
+  'Be the first to know when a family needs you': 'Weet als eerste wanneer een gezin jou nodig heeft',
+  'Turn on alerts and your phone pings the moment a family posts a request. The babysitter who replies first usually gets the job.':
+    'Zet meldingen aan en je krijgt een melding op je telefoon zodra een gezin een oproep plaatst. De oppas die het eerst reageert, krijgt meestal de klus.',
+  '🔔 Listings with alerts on get a badge and show higher in the list':
+    '🔔 Advertenties met meldingen aan krijgen een label en staan hoger in de lijst',
+  Later: 'Later',
+  'This person gets a phone alert the moment a family posts a request':
+    'Deze persoon krijgt een melding op de telefoon zodra een gezin een oproep plaatst',
+  '🔔 Alerts on · hears from families right away': '🔔 Meldingen aan · hoort meteen van gezinnen',
 }

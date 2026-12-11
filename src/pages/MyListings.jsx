@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import SosAlertsCard from '../components/SosAlertsCard'
 import { BADGE, formatPrice, LISTING_COLUMNS } from '../lib/listingUtils'
 import ReferencesManager from '../components/ReferencesManager'
 import { LANG, t } from '../i18n'
@@ -255,6 +256,12 @@ export default function MyListings() {
           {t('+ New listing')}
         </Link>
       </div>
+
+      {listings.length > 0 && (
+        <div style={{ marginTop: 20 }}>
+          <SosAlertsCard />
+        </div>
+      )}
 
       {toast && (
         <div

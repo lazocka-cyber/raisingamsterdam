@@ -34,6 +34,7 @@ import SosBoard from './pages/SosBoard.jsx'
 import PostSos from './pages/PostSos.jsx'
 import DeleteAccount from './pages/DeleteAccount.jsx'
 import ListingGate from './components/ListingGate.jsx'
+import AlertsGate from './components/AlertsGate.jsx'
 import PendingRequestPublisher from './components/PendingRequestPublisher.jsx'
 import { BASE, LANG, switchLang, t } from './i18n/index.js'
 
@@ -406,6 +407,7 @@ export default function App() {
         <PendingRequestPublisher />
         <Analytics />
         <ListingGate />
+        <AlertsGate />
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
