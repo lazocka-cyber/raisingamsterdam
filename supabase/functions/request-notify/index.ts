@@ -155,7 +155,7 @@ Deno.serve(async (req) => {
         `${SITE}/families\n\n` +
         `You get this email because you have a babysitter listing on RaisingAmsterdam. ` +
         `If you would rather not get these, just reply "stop".\n\n` +
-        `Zdenka\nRaisingAmsterdam`
+        `Warm regards,\nThe RaisingAmsterdam Team`
       const subject = `A family in ${request.area} is looking for a babysitter`
       if (preview) {
         return json({ preview: true, wouldPush, wouldEmail: recipients.length, subject, overLimit })

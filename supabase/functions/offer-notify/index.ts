@@ -16,6 +16,7 @@
 // Tajné hodnoty (Supabase → Edge Functions → Secrets):
 //   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT — už existují kvůli SOS
 //   RESEND_API_KEY — NOVÉ, jen pro e-mail; bez něj funkce pošle jen cinknutí
+//   OWNER_ALERT_EMAILS — e-maily účtů majitelů; dostanou cinknutí, když e-mail rodině neodejde
 // SUPABASE_URL a SUPABASE_SERVICE_ROLE_KEY dodá Supabase sám.
 //
 // "Verify JWT" musí být u této funkce VYPNUTÉ (volá ji databáze, ne přihlášený člověk).
@@ -27,6 +28,10 @@ const VAPID_PUBLIC_KEY = Deno.env.get('VAPID_PUBLIC_KEY') ?? ''
 const VAPID_PRIVATE_KEY = Deno.env.get('VAPID_PRIVATE_KEY') ?? ''
 const VAPID_SUBJECT = Deno.env.get('VAPID_SUBJECT') ?? 'mailto:raisingsmall.info@gmail.com'
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? ''
+const OWNER_ALERT_EMAILS = (Deno.env.get('OWNER_ALERT_EMAILS') ?? '')
+  .split(',')
+  .map((e) => e.trim().toLowerCase())
+  .filter((e) => e.includes('@'))
 
 const SITE = 'https://raisingamsterdam.com'
 const FROM = 'RaisingAmsterdam <raisingamsterdam@raisingsmall.com>'
@@ -44,6 +49,37 @@ const supabase = createClient(
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+
+// Cinknutí majitelům appky, když rodině nedošel e-mail o odpovědi chůvy.
+// Majitelé = účty s e-mailem uvedeným v tajné hodnotě OWNER_ALERT_EMAILS
+// (víc adres oddělit čárkou). Bez ní se chyba jen zapíše do logu.
+async function alertOwners(area: string, status: number) {
+  console.log('offer-notify: EMAIL NOT SENT to parent, resend status', status)
+  try {
+    if (!OWNER_ALERT_EMAILS.length || !VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) return
+    const { data: owners } = await supabase.from('profiles').select('id').in('email', OWNER_ALERT_EMAILS)
+    const ids = (owners ?? []).map((o) => o.id)
+    if (!ids.length) return
+    const { data: subs } = await supabase
+      .from('push_subscriptions')
+      .select('endpoint, subscription')
+      .in('user_id', ids)
+    const payload = JSON.stringify({
+      title: '⚠️ Email to a parent was NOT sent',
+      body: `A babysitter replied to the request in ${area}, but the email failed (${status || 'no connection'}). Write to the family yourself.`,
+      url: '/families',
+    })
+    for (const row of subs ?? []) {
+      try {
+        await webpush.sendNotification(row.subscription, payload)
+      } catch (err) {
+        console.log('offer-notify: owner push error', err?.statusCode)
+      }
+    }
+  } catch (err) {
+    console.log('offer-notify: owner alert failed', String(err))
+  }
+}
 
 Deno.serve(async (req) => {
   try {
@@ -119,20 +155,39 @@ Deno.serve(async (req) => {
           `See who it is, read their listing and references:\n${link}\n\n` +
           `More babysitters may reply in the coming days. We email you only for the first reply, ` +
           `so check back in the app for the others.\n\n` +
-          `Zdenka\nRaisingAmsterdam`
-        const r = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            from: FROM,
-            to: [to],
-            reply_to: REPLY_TO,
-            subject: 'A babysitter replied to your request',
-            text,
-          }),
-        })
-        emailed = r.ok
-        if (!r.ok) console.log('offer-notify: resend error', r.status)
+          `Warm regards,\nThe RaisingAmsterdam Team`
+        // Když Resend e-mail odmítne (třeba přečerpaný denní limit), zkusíme to
+        // ještě dvakrát. Když neprojde ani pak, dostanou cinknutí majitelé appky,
+        // aby rodině napsali ručně — e-mail už nesmí zmizet potichu.
+        const waits = [0, 3000, 10000]
+        let lastStatus = 0
+        for (const wait of waits) {
+          if (wait) await new Promise((res) => setTimeout(res, wait))
+          try {
+            const r = await fetch('https://api.resend.com/emails', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                from: FROM,
+                to: [to],
+                reply_to: REPLY_TO,
+                subject: 'A babysitter replied to your request',
+                text,
+              }),
+            })
+            lastStatus = r.status
+            if (r.ok) {
+              emailed = true
+              break
+            }
+            console.log('offer-notify: resend error', r.status)
+            // 4xx kromě 429 se opakováním nespraví.
+            if (r.status < 500 && r.status !== 429) break
+          } catch (err) {
+            console.log('offer-notify: resend fetch failed', String(err))
+          }
+        }
+        if (!emailed) await alertOwners(request.area, lastStatus)
       }
     }
 
