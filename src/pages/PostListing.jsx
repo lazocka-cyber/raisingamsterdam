@@ -31,6 +31,16 @@ const ACCENT = {
   contact: '#f97316',
 }
 
+// Babysitters who file themselves under Services are hidden from the
+// "I need a babysitter" path and get no e-mail about new family requests.
+function CategoryHint() {
+  return (
+    <p style={{ color: '#fcd34d', fontSize: 13, lineHeight: 1.5, margin: 0 }}>
+      {t('Do you look after children? Choose Babysitter. That is where parents look first, and only babysitters get an email when a family posts a request.')}
+    </p>
+  )
+}
+
 const CATEGORIES = [
   { value: 'babysitter', label: t('Babysitter') },
   { value: 'services', label: t('Services') },
@@ -985,6 +995,7 @@ export default function PostListing() {
                   </option>
                 ))}
               </select>
+              {category !== 'babysitter' && <CategoryHint />}
             </label>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <Label>{t('Description')}</Label>
@@ -1129,6 +1140,7 @@ export default function PostListing() {
                   </Pill>
                 ))}
               </div>
+              {category !== 'babysitter' && <CategoryHint />}
             </div>
 
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

@@ -762,4 +762,6 @@ export default {
   'This person gets a phone alert the moment a family posts a request':
     'Deze persoon krijgt een melding op de telefoon zodra een gezin een oproep plaatst',
   '🔔 Alerts on · hears from families right away': '🔔 Meldingen aan · hoort meteen van gezinnen',
+  'Do you look after children? Choose Babysitter. That is where parents look first, and only babysitters get an email when a family posts a request.':
+    'Pas je op kinderen? Kies dan Oppas. Daar kijken ouders het eerst, en alleen oppassen krijgen een e-mail als een gezin een oproep plaatst.',
 }
