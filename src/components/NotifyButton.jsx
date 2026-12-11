@@ -59,7 +59,8 @@ const TEXTS = {
 
 // hideWhenOn: render nothing once alerts are on (for spots where the "✅ on"
 // line would only be noise). onEnabled: called right after a successful opt-in.
-export default function NotifyButton({ variant = 'sos', hideWhenOn = false, onEnabled }) {
+// onFailed: called when the opt-in did not work (blocked, or a technical error).
+export default function NotifyButton({ variant = 'sos', hideWhenOn = false, onEnabled, onFailed }) {
   const txt = TEXTS[variant] ?? TEXTS.sos
   const { user } = useAuth()
   const [state, setState] = useState('loading')
@@ -85,6 +86,7 @@ export default function NotifyButton({ variant = 'sos', hideWhenOn = false, onEn
       onEnabled?.()
     } catch (e) {
       setError(e.message || t('Could not enable notifications.'))
+      onFailed?.()
     } finally {
       setBusy(false)
     }

@@ -760,6 +760,12 @@ export default {
   '🔔 Listings with alerts on get a badge and show higher in the list':
     '🔔 Profielen met meldingen aan krijgen een label en staan hoger in de lijst',
   Later: 'Later',
+  'On iPhone, 3 short steps:': 'Op de iPhone, 3 korte stappen:',
+  'Continue without alerts this time': 'Deze keer doorgaan zonder meldingen',
+  'You need alerts on to keep using RaisingAmsterdam with your listing. It takes a few seconds and it is free.':
+    'Om RaisingAmsterdam met je profiel te blijven gebruiken, moeten meldingen aan staan. Het kost een paar seconden en het is gratis.',
+  'It does not work on this device. Continue without alerts':
+    'Het werkt niet op dit apparaat. Doorgaan zonder meldingen',
   'This person gets a phone alert the moment a family posts a request':
     'Deze persoon krijgt een melding op de telefoon zodra een gezin een oproep plaatst',
   '🔔 Alerts on · hears from families right away': '🔔 Meldingen aan · hoort meteen van gezinnen',

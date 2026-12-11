@@ -3,25 +3,42 @@ import { useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { getPushState, pushSupported, isiOS, isStandalone } from '../lib/push'
 import NotifyButton from './NotifyButton'
-import { t } from '../i18n'
+import { t, tr } from '../i18n'
 
-// Full-screen "turn on alerts" prompt for babysitters and services who already
-// have a listing but whose phone can't ping yet. It is NOT a hard gate: the
-// small "Later" link closes it until the next time the app is opened. Parents
-// never see it, and neither does anyone whose browser can't do alerts at all
-// or who blocked notifications (the browser won't ask them again anyway).
+// Full-screen "turn on alerts" gate for babysitters and services who already
+// have a listing but whose phone can't ping yet. On Android and desktop it is a
+// HARD gate: there is no "Later", the app stays behind it until alerts are on.
+// iPhone in the browser keeps a "continue this time" link, because there it
+// takes five steps; the gate returns on every fresh open of the app.
 //
-// Shown again on every fresh open of the app until alerts are on.
+// Nobody gets locked out for a technical reason though:
+//  - browser can't do alerts at all, or notifications are blocked → no gate
+//  - turning alerts on was tried and failed → "Continue without alerts" appears
+//  - "Sign out" is always there
+// Parents never see it. Deleting the account, membership and editing the
+// listing stay reachable (EXEMPT_PREFIXES).
 
 const EXEMPT_PREFIXES = ['/post-listing', '/register', '/auth', '/delete-account', '/membership', '/reference']
 
+const LINK = {
+    background: 'none',
+    border: 'none',
+    color: 'rgba(255,255,255,0.5)',
+    fontSize: 14,
+    textDecoration: 'underline',
+    cursor: 'pointer',
+    padding: 8,
+  }
+
 export default function AlertsGate() {
-  const { user, profile, loading, hasListing } = useAuth()
+  const { user, profile, loading, hasListing, signOut } = useAuth()
   const location = useLocation()
   const [needsAlerts, setNeedsAlerts] = useState(false)
-  // Plain React state: "Later" lasts until the next full page load, and it
-  // also works in in-app browsers where sessionStorage is blocked.
-  const [snoozed, setSnoozed] = useState(false)
+  // Set once turning alerts on was tried and did not work: only then may the
+  // person continue without them.
+  const [failed, setFailed] = useState(false)
+  const [skipped, setSkipped] = useState(false)
+  const onIphoneBrowser = isiOS() && !isStandalone()
 
   const role = profile?.role ?? 'sitter'
   const eligible =
@@ -32,7 +49,7 @@ export default function AlertsGate() {
     let active = true
     async function check() {
       // iPhone in Safari: alerts only work from the home screen icon, so the
-      // prompt shows the steps instead of a button.
+      // gate shows the steps instead of a button.
       if (isiOS() && !isStandalone()) return true
       if (!pushSupported()) return false
       return (await getPushState()) === 'default'
@@ -46,7 +63,7 @@ export default function AlertsGate() {
   }, [eligible])
 
   const exempt = EXEMPT_PREFIXES.some((p) => location.pathname.startsWith(p))
-  if (!eligible || !needsAlerts || snoozed || exempt) return null
+  if (!eligible || !needsAlerts || skipped || exempt) return null
 
   return (
     <div
@@ -91,26 +108,65 @@ export default function AlertsGate() {
           {t('🔔 Listings with alerts on get a badge and show higher in the list')}
         </p>
 
-        <div style={{ textAlign: 'left' }}>
-          <NotifyButton onEnabled={() => setNeedsAlerts(false)} />
-        </div>
+        {onIphoneBrowser ? (
+          <div
+            className="text-white/85"
+            style={{
+              textAlign: 'left',
+              marginTop: 18,
+              background: 'rgba(255,255,255,0.06)',
+              border: '1px solid rgba(255,255,255,0.14)',
+              borderRadius: 14,
+              padding: '14px 16px',
+              fontSize: 16,
+              lineHeight: 1.7,
+            }}
+          >
+            <b className="text-white">{t('On iPhone, 3 short steps:')}</b>
+            <br />{tr('1. In Safari tap <0>Share</0> (on newer iPhones under <1>···</1>)', (c) => <b>{c}</b>, (c) => <b>{c}</b>)}
+            <br />{tr('2. Choose <0>Add to Home Screen</0>', (c) => <b>{c}</b>)}
+            <br />{tr('3. Open the app from the new icon and tap <0>Turn on alerts</0>', (c) => <b>{c}</b>)}
+          </div>
+        ) : (
+          <div style={{ textAlign: 'left' }}>
+            <NotifyButton
+              onEnabled={() => setNeedsAlerts(false)}
+              onFailed={() => {
+                // Blocked in the browser: it will never ask again, so let them in.
+                if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
+                  setNeedsAlerts(false)
+                } else {
+                  setFailed(true)
+                }
+              }}
+            />
+          </div>
+        )}
 
-        <button
-          type="button"
-          onClick={() => setSnoozed(true)}
-          style={{
-            marginTop: 22,
-            background: 'none',
-            border: 'none',
-            color: 'rgba(255,255,255,0.5)',
-            fontSize: 14,
-            textDecoration: 'underline',
-            cursor: 'pointer',
-            padding: 8,
-          }}
-        >
-          {t('Later')}
-        </button>
+        {!onIphoneBrowser && (
+          <p className="text-white/55" style={{ marginTop: 18, fontSize: 14, lineHeight: 1.5 }}>
+            {t('You need alerts on to keep using RaisingAmsterdam with your listing. It takes a few seconds and it is free.')}
+          </p>
+        )}
+
+        <div style={{ marginTop: 10, display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
+          {onIphoneBrowser ? (
+            // iPhone needs five steps (home screen, new sign-in…), so it keeps a
+            // way through. The gate is back on every fresh open of the app.
+            <button type="button" onClick={() => setSkipped(true)} style={LINK}>
+              {t('Continue without alerts this time')}
+            </button>
+          ) : (
+            failed && (
+              <button type="button" onClick={() => setSkipped(true)} style={LINK}>
+                {t('It does not work on this device. Continue without alerts')}
+              </button>
+            )
+          )}
+          <button type="button" onClick={() => signOut()} style={LINK}>
+            {t('Sign out')}
+          </button>
+        </div>
       </div>
     </div>
   )
