@@ -24,7 +24,7 @@ const pages = [
       title: 'Oppas in Amsterdam & lokale diensten voor gezinnen | RaisingAmsterdam',
       description: 'Vind oppassen, nanny\'s, oudergroepen en betrouwbare lokale diensten voor gezinnen in Amsterdam.',
       heading: 'Oppassen en diensten voor gezinnen in Amsterdam',
-      copy: 'Bekijk advertenties van oppassen, nanny\'s, lokale diensten voor gezinnen en oudergroepen in Amsterdam. Filter op taal en op de leeftijd van de kinderen waarvoor je hulp zoekt.',
+      copy: 'Bekijk profielen van oppassen, nanny\'s, lokale diensten voor gezinnen en oudergroepen in Amsterdam. Filter op taal en op de leeftijd van de kinderen waarvoor je hulp zoekt.',
     },
   },
   {
@@ -100,7 +100,7 @@ const pages = [
       title: 'RaisingAmsterdam lidmaatschap voor ouders in Amsterdam',
       description: 'Lees hoe het lidmaatschap van RaisingAmsterdam direct contact ontgrendelt met oppassen, diensten en andere ouders in Amsterdam.',
       heading: 'RaisingAmsterdam lidmaatschap',
-      copy: 'Meld je gratis aan, bekijk lokale advertenties en bijeenkomsten, en kies zelf wanneer je direct contact wilt ontgrendelen.',
+      copy: 'Meld je gratis aan, bekijk lokale profielen en bijeenkomsten, en kies zelf wanneer je direct contact wilt ontgrendelen.',
     },
   },
   {
@@ -111,10 +111,10 @@ const pages = [
     copy: 'Create a free account to browse, post a listing and meet other expat parents. Babysitters can watch the two-minute tutorial to see the complete listing process.',
     links: [['Watch the babysitter listing tutorial on YouTube', 'https://www.youtube.com/watch?v=GcOP2vPfZio']],
     nl: {
-      title: 'Meld je aan bij RaisingAmsterdam & plaats je oppasadvertentie',
-      description: 'Meld je gratis aan bij de community voor ouders in Amsterdam, of bekijk de uitleg van 2 minuten waarin oppassen zien hoe ze een advertentie plaatsen.',
+      title: 'Meld je aan bij RaisingAmsterdam & maak je oppasprofiel',
+      description: 'Meld je gratis aan bij de community voor ouders in Amsterdam, of bekijk de uitleg van 2 minuten waarin oppassen zien hoe ze een profiel maken.',
       heading: 'Meld je aan bij RaisingAmsterdam',
-      copy: 'Maak een gratis account aan om rond te kijken, een advertentie te plaatsen en andere ouders te ontmoeten. Oppassen zien in de uitleg van twee minuten hoe het plaatsen van een advertentie werkt.',
+      copy: 'Maak een gratis account aan om rond te kijken, een profiel te maken en andere ouders te ontmoeten. Oppassen zien in de uitleg van twee minuten hoe het maken van een profiel werkt.',
     },
     jsonLd: {
       '@context': 'https://schema.org',

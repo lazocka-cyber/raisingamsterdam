@@ -3,18 +3,19 @@
 // - RaisingAmsterdam is never translated.
 // - No prices or counts beyond what the English text already says.
 // - Informal "je/jij". "Babysitter" = oppas, "request" = oproep,
-//   "listing" = advertentie, "membership" = lidmaatschap.
+//   "listing" = profiel (never "advertentie": we are a noticeboard, not a
+//   job board; same choice as KindOppas), "membership" = lidmaatschap.
 // A missing entry is not an error: the text then shows in English.
 export default {
   // ── Top bar and footer (App.jsx) ─────────────────────────────────────────
   'Loading…': 'Laden…',
   Home: 'Home',
-  Listings: 'Advertenties',
+  Listings: 'Oppas & diensten',
   Meet: 'Ontmoeten',
   Guides: 'Gidsen',
   Families: 'Gezinnen',
   Dashboard: 'Dashboard',
-  'My listings': 'Mijn advertenties',
+  'My listings': 'Mijn profiel',
   'My requests': 'Mijn oproepen',
   'Sign out': 'Uitloggen',
   'Sign in / Join free': 'Inloggen / Gratis aanmelden',
@@ -52,7 +53,7 @@ export default {
     'Decemberaanbieding voor de eerste 100 gezinnen. Daarna {price}.',
   'Unlocking contact is for members. Please activate your membership first.':
     'Contact opnemen is voor leden. Activeer eerst je lidmaatschap.',
-  'This listing has no contact number yet.': 'Deze advertentie heeft nog geen telefoonnummer.',
+  'This listing has no contact number yet.': 'Dit profiel heeft nog geen telefoonnummer.',
   "Please don't write a phone number, email or link here. You unlock WhatsApp after a babysitter replies.":
     'Zet hier geen telefoonnummer, e-mailadres of link. WhatsApp ontgrendel je nadat een oppas heeft gereageerd.',
   'Something went wrong. Please try again.': 'Er ging iets mis. Probeer het opnieuw.',
@@ -96,7 +97,7 @@ export default {
   'Birthday parties': 'Kinderfeestjes',
   'Private chef & family meals': 'Privékok & gezinsmaaltijden',
   'Cleaning & home help': 'Schoonmaak & hulp in huis',
-  'Browse all listings →': 'Bekijk alle advertenties →',
+  'Browse all listings →': 'Bekijk alle profielen →',
   'One payment. No subscription.': 'Eén betaling. Geen abonnement.',
   'Post your requests': 'Oproepen plaatsen',
   'See who wants to help': 'Zien wie wil helpen',
@@ -213,7 +214,7 @@ export default {
 
   // ── /register ────────────────────────────────────────────────────────────
   'Type the code here. New babysitter? Next you post your free listing so families can find you.':
-    'Typ de code hier. Nieuwe oppas? Hierna plaats je je gratis advertentie, zodat gezinnen je kunnen vinden.',
+    'Typ de code hier. Nieuwe oppas? Hierna maak je je gratis profiel, zodat gezinnen je kunnen vinden.',
   'Type the code here, then post your free request. Babysitters near you reply.':
     'Typ de code hier en plaats daarna je gratis oproep. Oppassen bij jou in de buurt reageren.',
   'Type the code here and your request goes live. Babysitters near you can then reply.':
@@ -261,13 +262,13 @@ export default {
   'Looking for a babysitter instead?': 'Zoek je juist een oppas?',
   'Offering a family service? Join here too, it is free.':
     'Bied je een dienst voor gezinnen aan? Meld je ook hier aan, het is gratis.',
-  'See how to post your listing': 'Zo plaats je je advertentie',
+  'See how to post your listing': 'Zo maak je je profiel',
   '2 minutes, start to finish': '2 minuten, van begin tot eind',
-  'How to post your listing on RaisingAmsterdam': 'Zo plaats je je advertentie op RaisingAmsterdam',
+  'How to post your listing on RaisingAmsterdam': 'Zo maak je je profiel op RaisingAmsterdam',
   'Play the 2-minute video on how to post your listing':
-    'Speel de video van 2 minuten af over het plaatsen van je advertentie',
+    'Speel de video van 2 minuten af over het maken van je profiel',
   'Preview of the tutorial showing babysitters how to post a listing on RaisingAmsterdam':
-    'Voorbeeld van de uitlegvideo waarin oppassen zien hoe ze een advertentie plaatsen op RaisingAmsterdam',
+    'Voorbeeld van de uitlegvideo waarin oppassen zien hoe ze een profiel maken op RaisingAmsterdam',
 
   // ── /membership ──────────────────────────────────────────────────────────
   'Thank you for your payment!': 'Bedankt voor je betaling!',
@@ -280,8 +281,8 @@ export default {
   'You can now message babysitters and local services directly on WhatsApp — anytime, no subscription.':
     'Je kunt oppassen en lokale diensten nu direct een bericht sturen op WhatsApp. Altijd, zonder abonnement.',
   'See who replied to your requests': 'Bekijk wie op je oproepen heeft gereageerd',
-  'Browse listings': 'Bekijk advertenties',
-  'Browse all listings': 'Bekijk alle advertenties',
+  'Browse listings': 'Bekijk profielen',
+  'Browse all listings': 'Bekijk alle profielen',
   'Payment received': 'Betaling ontvangen',
   'Unlocking your membership… this takes a few seconds.':
     'Je lidmaatschap wordt ontgrendeld… dit duurt een paar seconden.',
@@ -338,10 +339,10 @@ export default {
   'To be agreed with the parents': 'In overleg met de ouders',
 
   // ── "Your listing isn't live" dialog (ListingGate) ───────────────────────
-  "Your listing isn't live yet!": 'Je advertentie staat nog niet online!',
+  "Your listing isn't live yet!": 'Je profiel staat nog niet online!',
   'Signing up is only step 1. Until you post your listing, <0>parents cannot see you at all</0> — your profile is invisible.':
-    'Aanmelden is pas stap 1. Zolang je je advertentie niet plaatst, <0>kunnen ouders je helemaal niet zien</0>. Je profiel is onzichtbaar.',
-  '✍️ Finish my listing (2 min)': '✍️ Maak mijn advertentie af (2 min)',
+    'Aanmelden is pas stap 1. Zolang je je profiel niet afmaakt, <0>kunnen ouders je helemaal niet zien</0>.',
+  '✍️ Finish my listing (2 min)': '✍️ Maak mijn profiel af (2 min)',
   'Leave anyway — I understand nobody can find me': 'Toch weggaan. Ik begrijp dat niemand mij kan vinden',
 
   // ── References (ReferencesManager) ───────────────────────────────────────
@@ -366,7 +367,7 @@ export default {
     'Gezinnen die snel een oppas nodig hebben sturen een SOS. Met meldingen aan krijg je meteen een melding op je telefoon en kun jij degene zijn die helpt.',
 
   // ── /dashboard ───────────────────────────────────────────────────────────
-  'Post your first listing': 'Plaats je eerste advertentie',
+  'Post your first listing': 'Maak je eerste profiel',
   'Tell families who you are and how you can help.': 'Vertel gezinnen wie je bent en hoe je kunt helpen.',
   Start: 'Begin',
   'Add a photo': 'Voeg een foto toe',
@@ -436,15 +437,15 @@ export default {
   'How to get in touch': 'Zo neem je contact op',
   'Browse babysitters': 'Bekijk oppassen',
   'Found someone? Open their listing and tap <0>Contact via WhatsApp</0> to message them directly — no middleman, no waiting.':
-    'Iemand gevonden? Open de advertentie en tik op <0>Contact via WhatsApp</0> om direct een bericht te sturen. Geen tussenpersoon, geen wachttijd.',
+    'Iemand gevonden? Open het profiel en tik op <0>Contact via WhatsApp</0> om direct een bericht te sturen. Geen tussenpersoon, geen wachttijd.',
   '💜 Member': '💜 Lid',
   'Free account': 'Gratis account',
   '{price} once{offer} — no subscription. Send an SOS when you need someone fast, and message babysitters and local services directly on WhatsApp, as often as you like.':
     'Eenmalig {price}{offer}, geen abonnement. Stuur een SOS als je snel iemand nodig hebt en stuur oppassen en lokale diensten direct een bericht op WhatsApp, zo vaak als je wilt.',
   "✍️ Your listing isn't live yet — publish it now (2 min)":
-    '✍️ Je advertentie staat nog niet online. Plaats hem nu (2 min)',
+    '✍️ Je profiel staat nog niet online. Maak het nu af (2 min)',
   '＋ Offer babysitting or a service — post a listing (free)':
-    '＋ Bied oppas of een dienst aan: plaats een advertentie (gratis)',
+    '＋ Bied oppas of een dienst aan: maak een profiel (gratis)',
 
   // ── /families ────────────────────────────────────────────────────────────
   '1 person has offered help': '1 persoon heeft hulp aangeboden',
@@ -454,7 +455,7 @@ export default {
   '✓ You offered help': '✓ Je hebt hulp aangeboden',
   Withdraw: 'Intrekken',
   'I can help · sign up free': 'Ik kan helpen · meld je gratis aan',
-  'I can help · post your free listing first': 'Ik kan helpen · plaats eerst je gratis advertentie',
+  'I can help · post your free listing first': 'Ik kan helpen · maak eerst je gratis profiel',
   '🙋 I can help': '🙋 Ik kan helpen',
   'Families looking for help': 'Gezinnen die hulp zoeken',
   'Parents in Amsterdam post what they need. Babysitters and services can offer help — free.':
@@ -477,12 +478,12 @@ export default {
   'Yes, delete': 'Ja, verwijderen',
   Cancel: 'Annuleren',
   Delete: 'Verwijderen',
-  'Listing deleted.': 'Advertentie verwijderd.',
-  'Manage the listings you’ve posted.': 'Beheer de advertenties die je hebt geplaatst.',
-  '+ New listing': '+ Nieuwe advertentie',
-  'Loading your listings…': 'Je advertenties worden geladen…',
+  'Listing deleted.': 'Profiel verwijderd.',
+  'Manage the listings you’ve posted.': 'Beheer de profielen die je hebt gemaakt.',
+  '+ New listing': '+ Nieuw profiel',
+  'Loading your listings…': 'Je profielen worden geladen…',
   'Something went wrong:': 'Er ging iets mis:',
-  'You haven’t posted any listings yet.': 'Je hebt nog geen advertenties geplaatst.',
+  'You haven’t posted any listings yet.': 'Je hebt nog geen profiel gemaakt.',
 
   // ── /post-listing (listing form) ─────────────────────────────────────────
   'Could not process that image.': 'Die afbeelding kon niet worden verwerkt.',
@@ -494,7 +495,7 @@ export default {
   '(optional)': '(optioneel)',
   "Couldn't save your choice — please try again.": 'Je keuze kon niet worden opgeslagen. Probeer het opnieuw.',
   "This listing couldn't be loaded, or it isn't yours to edit.":
-    'Deze advertentie kon niet worden geladen, of hij is niet van jou.',
+    'Dit profiel kon niet worden geladen, of het is niet van jou.',
   'Please choose an image file (JPG or PNG).': 'Kies een afbeelding (JPG of PNG).',
   'That image is enormous — please pick one under 25 MB.':
     'Die afbeelding is erg groot. Kies er een van minder dan 25 MB.',
@@ -511,13 +512,13 @@ export default {
     'Vul een geldig WhatsApp-nummer in, bijvoorbeeld +31612345678 of 0612345678.',
   'Please fill in a postcode — not sure? Just type 0000.':
     'Vul een postcode in. Weet je hem niet? Typ dan 0000.',
-  'Your listing is live! 🎉': 'Je advertentie staat online! 🎉',
+  'Your listing is live! 🎉': 'Je profiel staat online! 🎉',
   'Please fill in title, category and postcode.': 'Vul de titel, de categorie en de postcode in.',
   'Please enter a WhatsApp number so members can contact you.':
     'Vul een WhatsApp-nummer in, zodat leden contact met je kunnen opnemen.',
-  'Listing updated! ✅': 'Advertentie bijgewerkt! ✅',
+  'Listing updated! ✅': 'Profiel bijgewerkt! ✅',
   Photo: 'Foto',
-  'Your listing': 'Je advertentie',
+  'Your listing': 'Je profiel',
   'Uploading…': 'Uploaden…',
   'Change photo': 'Andere foto',
   '📷 Upload photo': '📷 Foto uploaden',
@@ -533,18 +534,18 @@ export default {
   'Select…': 'Kies…',
   'Languages spoken': 'Talen die je spreekt',
   Availability: 'Beschikbaarheid',
-  'Loading your listing…': 'Je advertentie wordt geladen…',
+  'Loading your listing…': 'Je profiel wordt geladen…',
   'STEP 2 OF 2': 'STAP 2 VAN 2',
   "You're in! 🎉 One thing left…": 'Je bent binnen! 🎉 Nog één ding…',
   'Which one are you?': 'Wat past bij jou?',
   '🍼 I offer babysitting or a service': '🍼 Ik bied oppas of een dienst aan',
   'Post your free listing so families can find you — takes 2 minutes.':
-    'Plaats je gratis advertentie zodat gezinnen je kunnen vinden. Het kost 2 minuten.',
+    'Maak je gratis profiel zodat gezinnen je kunnen vinden. Het kost 2 minuten.',
   "👨‍👩‍👧 I'm a parent looking for help": '👨‍👩‍👧 Ik ben een ouder en zoek hulp',
   'One moment…': 'Een moment…',
   'Tell us what you need — babysitters reply. Free.': 'Vertel wat je nodig hebt, oppassen reageren. Gratis.',
-  'Edit listing': 'Advertentie bewerken',
-  'Update your listing details below.': 'Pas hieronder de gegevens van je advertentie aan.',
+  'Edit listing': 'Profiel bewerken',
+  'Update your listing details below.': 'Pas hieronder de gegevens van je profiel aan.',
   'Basic info': 'Basisgegevens',
   Title: 'Titel',
   'Experienced babysitter in De Pijp': 'Ervaren oppas in De Pijp',
@@ -561,10 +562,10 @@ export default {
   'Members will contact you via WhatsApp': 'Leden nemen contact met je op via WhatsApp',
   'Saving…': 'Opslaan…',
   '✅ Save changes': '✅ Wijzigingen opslaan',
-  'Post a listing': 'Plaats een advertentie',
-  '✍️ Step 2 of 2: publish your listing': '✍️ Stap 2 van 2: plaats je advertentie',
+  'Post a listing': 'Maak een profiel',
+  '✍️ Step 2 of 2: publish your listing': '✍️ Stap 2 van 2: maak je profiel',
   'Just a few questions — takes 2 minutes.': 'Een paar vragen, het kost 2 minuten.',
-  'Without a listing, your profile stays invisible.': 'Zonder advertentie blijft je profiel onzichtbaar.',
+  'Without a listing, your profile stays invisible.': 'Zonder profiel kunnen gezinnen je niet vinden.',
   '✍️ Picked up where you left off — your answers were saved.':
     '✍️ Je gaat verder waar je was gebleven. Je antwoorden zijn bewaard.',
   'What do you offer?': 'Wat bied je aan?',
@@ -574,26 +575,26 @@ export default {
     'Ik ben een warme, betrouwbare oppas met 5 jaar ervaring…',
   'Next → contact details': 'Verder → contactgegevens',
   'How can parents reach you?': 'Hoe kunnen ouders je bereiken?',
-  'Parents will contact you via WhatsApp — this is how you get jobs.':
-    'Ouders nemen contact met je op via WhatsApp. Zo krijg je werk.',
+  'Parents will contact you via WhatsApp — this is how families reach you.':
+    'Ouders nemen contact met je op via WhatsApp. Zo bereiken gezinnen je.',
   'Not from Amsterdam or not sure? Just type <0>0000</0>.':
     'Niet uit Amsterdam of weet je het niet? Typ dan <0>0000</0>.',
   'Publishing…': 'Plaatsen…',
-  '🎉 Publish my listing': '🎉 Plaats mijn advertentie',
+  '🎉 Publish my listing': '🎉 Zet mijn profiel online',
   '← Back': '← Terug',
-  '🎉 Your listing is live!': '🎉 Je advertentie staat online!',
+  '🎉 Your listing is live!': '🎉 Je profiel staat online!',
   "A photo and a few details get you far more replies — add them now while you're here, or skip and do it later.":
     'Met een foto en een paar details krijg je veel meer reacties. Voeg ze nu toe, of sla dit over en doe het later.',
   'One more thing: turn on SOS alerts': 'Nog één ding: zet SOS-meldingen aan',
   'Stand out (optional)': 'Val op (optioneel)',
   '💾 Save details': '💾 Details opslaan',
   "Skip — I'm done": 'Overslaan, ik ben klaar',
-  'Your listing is LIVE!': 'Je advertentie staat ONLINE!',
+  'Your listing is LIVE!': 'Je profiel staat ONLINE!',
   'Families in Amsterdam can now find you.': 'Gezinnen in Amsterdam kunnen je nu vinden.',
 
   // ── /sos (board) and /sos/new ────────────────────────────────────────────
   'Only babysitters and services with a listing can contact families.':
-    'Alleen oppassen en diensten met een advertentie kunnen contact opnemen met gezinnen.',
+    'Alleen oppassen en diensten met een profiel kunnen contact opnemen met gezinnen.',
   'Could not load the contact. Please try again.': 'Het contact kon niet worden geladen. Probeer het opnieuw.',
   'This SOS is no longer open.': 'Deze SOS is niet meer open.',
   Today: 'Vandaag',
@@ -605,10 +606,10 @@ export default {
   '💬 I can help · sign in': '💬 Ik kan helpen · log in',
   'Only signed-in babysitters and services see the family’s WhatsApp.':
     'Alleen ingelogde oppassen en diensten zien het WhatsApp-nummer van het gezin.',
-  '💬 I can help · post your free listing first': '💬 Ik kan helpen · plaats eerst je gratis advertentie',
+  '💬 I can help · post your free listing first': '💬 Ik kan helpen · maak eerst je gratis profiel',
   '💬 Open WhatsApp': '💬 Open WhatsApp',
   '💬 Help out — message on WhatsApp': '💬 Help mee: stuur een bericht op WhatsApp',
-  'Post your free listing': 'Plaats je gratis advertentie',
+  'Post your free listing': 'Maak je gratis profiel',
   'Sign in to post SOS': 'Log in om een SOS te plaatsen',
   '🔒 Unlock to post SOS': '🔒 Ontgrendel om een SOS te plaatsen',
   '+ Post SOS': '+ Plaats SOS',
@@ -616,7 +617,7 @@ export default {
   'Families who need a sitter at short notice. Can you help?':
     'Gezinnen die op korte termijn een oppas nodig hebben. Kun jij helpen?',
   '<0>How SOS works:</0> stuck without a sitter? Members post a quick request. It shows up here in red, and babysitters who turned on alerts get a ping right away. Only signed-in babysitters and services with a listing see your WhatsApp number. Helping out is free; turn on alerts below so you never miss an SOS.':
-    '<0>Zo werkt SOS:</0> zit je zonder oppas? Leden plaatsen een korte oproep. Die verschijnt hier in het rood, en oppassen die meldingen hebben aangezet krijgen meteen een melding. Alleen ingelogde oppassen en diensten met een advertentie zien je WhatsApp-nummer. Helpen is gratis; zet hieronder meldingen aan, dan mis je geen SOS.',
+    '<0>Zo werkt SOS:</0> zit je zonder oppas? Leden plaatsen een korte oproep. Die verschijnt hier in het rood, en oppassen die meldingen hebben aangezet krijgen meteen een melding. Alleen ingelogde oppassen en diensten met een profiel zien je WhatsApp-nummer. Helpen is gratis; zet hieronder meldingen aan, dan mis je geen SOS.',
   'Loading SOS requests…': 'SOS-oproepen worden geladen…',
   'No SOS requests right now. 🎉': 'Op dit moment zijn er geen SOS-oproepen. 🎉',
   "When a family needs urgent help, it'll show up here.":
@@ -644,7 +645,7 @@ export default {
   'Anything sitters should know…': 'Wat oppassen moeten weten…',
   'Your WhatsApp number *': 'Je WhatsApp-nummer *',
   'Sitters will message you here. Only signed-in babysitters and services with a listing on RaisingAmsterdam can see this number.':
-    'Oppassen sturen je hier een bericht. Alleen ingelogde oppassen en diensten met een advertentie op RaisingAmsterdam kunnen dit nummer zien.',
+    'Oppassen sturen je hier een bericht. Alleen ingelogde oppassen en diensten met een profiel op RaisingAmsterdam kunnen dit nummer zien.',
   '🚨 Post SOS request': '🚨 Plaats SOS-oproep',
 
   // ── Home ─────────────────────────────────────────────────────────────────
@@ -685,20 +686,20 @@ export default {
   '🗣 Any language': '🗣 Elke taal',
   '👶 Any age group': '👶 Elke leeftijdsgroep',
   '✕ Clear': '✕ Wissen',
-  'Loading listings…': 'Advertenties worden geladen…',
-  'Could not load listings:': 'Advertenties konden niet worden geladen:',
+  'Loading listings…': 'Profielen worden geladen…',
+  'Could not load listings:': 'Profielen konden niet worden geladen:',
   'No listings match your search. Try clearing the filters.':
-    'Geen advertenties gevonden voor je zoekopdracht. Wis de filters en probeer het opnieuw.',
-  'No listings yet. Be the first to post!': 'Nog geen advertenties. Plaats als eerste!',
-  '1 listing': '1 advertentie',
-  '1 listing found': '1 advertentie gevonden',
-  '{n} listings': '{n} advertenties',
-  '{n} listings found': '{n} advertenties gevonden',
-  '← Back to listings': '← Terug naar advertenties',
+    'Geen profielen gevonden voor je zoekopdracht. Wis de filters en probeer het opnieuw.',
+  'No listings yet. Be the first to post!': 'Nog geen profielen. Maak als eerste een profiel!',
+  '1 listing': '1 resultaat',
+  '1 listing found': '1 resultaat gevonden',
+  '{n} listings': '{n} resultaten',
+  '{n} listings found': '{n} resultaten gevonden',
+  '← Back to listings': '← Terug naar overzicht',
   '{n} years': '{n} jaar',
-  'Loading listing…': 'Advertentie wordt geladen…',
-  'Could not load listing:': 'Advertentie kon niet worden geladen:',
-  'This listing doesn’t exist anymore.': 'Deze advertentie bestaat niet meer.',
+  'Loading listing…': 'Profiel wordt geladen…',
+  'Could not load listing:': 'Profiel kon niet worden geladen:',
+  'This listing doesn’t exist anymore.': 'Dit profiel bestaat niet meer.',
   '1 review': '1 beoordeling',
   '{n} reviews': '{n} beoordelingen',
   Experience: 'Ervaring',
@@ -740,7 +741,7 @@ export default {
   'Get pinged the moment a family posts a request or an SOS.': 'Krijg een melding zodra een gezin een oproep of een SOS plaatst.',
   'Turn on alerts': 'Zet meldingen aan',
   'When a family posts a request or an urgent SOS, your phone pings right away, so you can be the first to reply. Listings with alerts on get a 🔔 badge and show higher in the list.':
-    'Als een gezin een oproep of een dringende SOS plaatst, krijg je meteen een melding op je telefoon en kun jij als eerste reageren. Advertenties met meldingen aan krijgen een 🔔-label en staan hoger in de lijst.',
+    'Als een gezin een oproep of een dringende SOS plaatst, krijg je meteen een melding op je telefoon en kun jij als eerste reageren. Profielen met meldingen aan krijgen een 🔔-label en staan hoger in de lijst.',
   'One more thing: turn on alerts': 'Nog één ding: zet meldingen aan',
   'Babysitter? Turn on alerts': 'Oppas? Zet meldingen aan',
   "You're all set — open RaisingAmsterdam any time straight from your home screen, and you'll be able to receive alerts.":
@@ -754,10 +755,10 @@ export default {
     'Zet meldingen aan en je krijgt een melding op je telefoon zodra een oppas hulp aanbiedt. Zo kun jij boeken voordat iemand anders dat doet.',
   'Sent! Want to be first for the next family too?': 'Verstuurd! Wil je bij het volgende gezin ook de eerste zijn?',
   'Be the first to know when a family needs you': 'Weet als eerste wanneer een gezin jou nodig heeft',
-  'Turn on alerts and your phone pings the moment a family posts a request. The babysitter who replies first usually gets the job.':
-    'Zet meldingen aan en je krijgt een melding op je telefoon zodra een gezin een oproep plaatst. De oppas die het eerst reageert, krijgt meestal de klus.',
+  'Turn on alerts and your phone pings the moment a family posts a request. Families usually go with the babysitter who replies first.':
+    'Zet meldingen aan en je krijgt een melding op je telefoon zodra een gezin een oproep plaatst. Gezinnen kiezen meestal de oppas die het eerst reageert.',
   '🔔 Listings with alerts on get a badge and show higher in the list':
-    '🔔 Advertenties met meldingen aan krijgen een label en staan hoger in de lijst',
+    '🔔 Profielen met meldingen aan krijgen een label en staan hoger in de lijst',
   Later: 'Later',
   'This person gets a phone alert the moment a family posts a request':
     'Deze persoon krijgt een melding op de telefoon zodra een gezin een oproep plaatst',

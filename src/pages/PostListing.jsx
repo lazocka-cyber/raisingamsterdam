@@ -1217,7 +1217,7 @@ export default function PostListing() {
                 style={{ fontSize: 17, padding: '14px 16px' }}
               />
               <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>
-                {t('Parents will contact you via WhatsApp — this is how you get jobs.')}
+                {t('Parents will contact you via WhatsApp — this is how families reach you.')}
               </span>
             </label>
 

@@ -73,7 +73,7 @@ export default function AlertsGate() {
           {t('Be the first to know when a family needs you')}
         </h2>
         <p className="text-white/75" style={{ marginTop: 12, fontSize: 16, lineHeight: 1.55 }}>
-          {t('Turn on alerts and your phone pings the moment a family posts a request. The babysitter who replies first usually gets the job.')}
+          {t('Turn on alerts and your phone pings the moment a family posts a request. Families usually go with the babysitter who replies first.')}
         </p>
         <p
           style={{
