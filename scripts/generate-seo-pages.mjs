@@ -170,6 +170,12 @@ function replaceHead(html, page, robots = 'index, follow, max-snippet:-1, max-im
     html = html
       .replace('<html lang="en">', '<html lang="nl">')
       .replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="nl_NL" />')
+      // Dutch share image (Zdeny 15. 12. 2026): /nl links show the NL picture.
+      .replaceAll(`${SITE}/og-image.jpg`, `${SITE}/og-image-nl.jpg`)
+      .replace(
+        /<meta property="og:image:alt"[^>]*>/,
+        '<meta property="og:image:alt" content="RaisingAmsterdam: oppassen en diensten voor gezinnen in Amsterdam, met SOS-hulp" />',
+      )
   }
   const alternates = page.hreflang ?? hreflangLinks(page)
   const jsonLd = page.jsonLd
