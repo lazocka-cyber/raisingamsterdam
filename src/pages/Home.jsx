@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Logo3D from '../components/Logo3D'
+import LogoBall from '../components/LogoBall'
 import { supabase } from '../lib/supabase'
 import { formatPrice } from '../lib/listingUtils'
 import { t, tr } from '../i18n'
@@ -75,7 +75,7 @@ export default function Home() {
         <div className="mx-auto w-full max-w-xl">
           <div className="flex items-center gap-4">
             <div className="home-logo">
-              <Logo3D size={84} textureUrl="/earth-texture-small.jpg" />
+              <LogoBall size={84} />
             </div>
             <h1 className="text-[31px] leading-[1.12] sm:text-5xl font-extrabold text-white tracking-tight">
               {tr('Babysitters in <0>Amsterdam</0>', (c) => <span style={{ color: '#60d0ff' }}>{c}</span>)}
