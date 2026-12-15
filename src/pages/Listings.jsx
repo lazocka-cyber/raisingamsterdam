@@ -169,10 +169,15 @@ function ListingCard({ listing, user, isMember, rating, alertsOn }) {
       <div className="flex items-start gap-3">
         <ListingAvatar listing={listing} />
         <div className="flex items-start justify-between gap-3 flex-1 min-w-0">
-          <h3 className="text-white font-semibold text-lg leading-snug">
-            {listing.title}
+          {/* min-w-0 + overflowWrap: a long word in the title (e.g. "Amsterdam/amstelveen")
+              wraps instead of pushing the badge out of the card in the 3-column desktop grid.
+              A zero-width space after "/" lets it wrap at the slash, not mid-word. */}
+          <h3 className="text-white font-semibold text-lg leading-snug min-w-0" style={{ overflowWrap: 'break-word' }}>
+            {(listing.title || '').replace(/\//g, '/​')}
           </h3>
-          <CategoryBadge category={listing.category} />
+          <span className="shrink-0">
+            <CategoryBadge category={listing.category} />
+          </span>
         </div>
       </div>
 
