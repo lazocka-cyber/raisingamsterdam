@@ -2,7 +2,7 @@
 
 > A community platform for expat parents raising children in Amsterdam and the wider Netherlands. It connects families with babysitters, nannies and local child-related services, hosts parent meetups, runs an urgent "SOS" board for last-minute childcare help, and publishes practical plain-English guides to the Dutch system for parents who did not grow up in it.
 
-RaisingAmsterdam is written for internationals — people who moved to the Netherlands and have to work out Dutch healthcare, childcare, allowances and schooling from scratch, usually without speaking Dutch. The guides explain the Dutch terms (huisarts, kraamzorg, consultatiebureau, kinderopvangtoeslag, basisschool, zwemdiploma) in everyday English and link to the official Dutch sources.
+RaisingAmsterdam is written for internationals: people who moved to the Netherlands and have to work out Dutch healthcare, childcare, allowances and schooling from scratch, usually without speaking Dutch. The guides explain the Dutch terms (huisarts, kraamzorg, consultatiebureau, kinderopvangtoeslag, basisschool, zwemdiploma) in everyday English and link to the official Dutch sources.
 
 The content is written by a childcare professional based in Amsterdam. It is practical orientation, not official or medical advice; rules change, so each guide links out to the authoritative source.
 
@@ -13,7 +13,7 @@ The content is written by a childcare professional based in Amsterdam. It is pra
 - [Midwife & kraamzorg](https://raisingamsterdam.com/guides/birth-and-kraamzorg.html): What a verloskundige does, what kraamzorg postnatal home care includes, how many hours you get, the 2026 own contribution of €5.70 per hour, and when to book.
 - [Primary school in Amsterdam](https://raisingamsterdam.com/guides/primary-school-amsterdam.html): Basisschool starting age and leerplicht, Amsterdam's joint registration system, openbaar versus bijzonder schools, and the Montessori, Dalton, Jenaplan, vrijeschool, Reggio Emilia and Freinet teaching styles.
 - [Paperwork & waiting lists](https://raisingamsterdam.com/guides/registration-and-waiting-lists.html): Registering a birth within 3 days, getting a BSN and DigiD as a newcomer, and when to join every Dutch waiting list.
-- [Child & baby first aid](https://raisingamsterdam.com/guides/child-first-aid.html): Kinder-EHBO — what the course involves, English-language providers in Amsterdam, Oranje Kruis certification, and insurance reimbursement.
+- [Child & baby first aid](https://raisingamsterdam.com/guides/child-first-aid.html): Kinder-EHBO. What the course involves, English-language providers in Amsterdam, Oranje Kruis certification, and insurance reimbursement.
 - [Peuterspeelzaal & voorschool in Amsterdam](https://raisingamsterdam.com/guides/peuterspeelzaal-voorschool-amsterdam.html): The Amsterdam preschool for 2 to 4 year olds (peuterspeelzaal, peuteropvang, voorschool): registration from age 1, the 16 hours a week, the 2026 parent contribution table, kinderopvangtoeslag, and an honest comparison with full-day daycare (KDV).
 - [Swimming & the zwemdiploma](https://raisingamsterdam.com/guides/swimming-and-zwemdiploma.html): The Zwem-ABC diplomas A, B and C, when to start (baby swimming, diploma A from 4.5), why children take the exam in their clothes, which diploma is needed at which pool, and how long it takes.
 - [International schools in Amsterdam & Amstelveen](https://raisingamsterdam.com/guides/international-schools-amsterdam.html): Subsidised Dutch International Schools (DIS) versus private international schools, the three admission conditions for subsidised schools, 2026/27 fees for AICS, Amstelland International School, ISA and the British School of Amsterdam, waiting lists and when to apply, bilingual Dutch primary schools (up to 50% English since 1 August 2026) and newcomer classes for children who do not speak Dutch.
@@ -54,12 +54,12 @@ this is practical orientation, not official or medical advice.
 Source: https://raisingamsterdam.com/guides/childcare-and-daycare.html
 
 # Childcare & daycare in the Netherlands
-The Dutch childcare world decoded — KDV, peuteropvang and VVE — what it costs, how the allowance works, and how to pick a place that feels right.
+The Dutch childcare world decoded (KDV, peuteropvang and VVE): what it costs, how the allowance works, and how to pick a place that feels right.
 
-## 🍼 KDV — full-day daycare (0–4)
+## 🍼 KDV: full-day daycare (0–4)
 - A kinderdagverblijf (KDV) is full-day care for children from about 6 weeks up to 4 years, made for working or studying parents.
 - Open on weekdays, usually around 7:30–18:30; you can book whole or half days.
-- Children are in age-based groups (separate baby and toddler groups) with trained pedagogical staff who follow each child's own rhythm of sleeping, eating and playing — focusing on feeling safe, developing and learning to be with other children.
+- Children are in age-based groups (separate baby and toddler groups) with trained pedagogical staff who follow each child's own rhythm of sleeping, eating and playing, with the focus on feeling safe, developing and learning to be with other children.
 
 ## 🎨 Peuteropvang / peuterspeelzaal (2–4)
 - Peuteropvang (the former peuterspeelzaal) is for toddlers 2–4, in half-day parts (a morning or an afternoon) rather than full days.
@@ -67,18 +67,18 @@ The Dutch childcare world decoded — KDV, peuteropvang and VVE — what it cost
 - A lovely lighter option if you don't need full-day care but want your toddler to play, socialise and get school-ready.
 - In Amsterdam it is called the voorschool and every 2 to 4 year old may go 16 hours a week. Registration from age 1, the 2026 costs and the honest comparison with KDV are in our peuterspeelzaal & voorschool guide.
 
-## 📚 VVE — a little extra early education
-- VVE (voor- en vroegschoolse educatie) is extra early-learning support — mainly around language — for children who could use a boost, continuing into the first years of primary school.
+## 📚 VVE: a little extra early education
+- VVE (voor- en vroegschoolse educatie) is extra early-learning support (mainly around language) for children who could use a boost, continuing into the first years of primary school.
 - The consultatiebureau decides whether your child gets a VVE indication (indicatie): a first look around 11 months, confirmed around 14 months, looking at things like the language spoken at home.
-- In Amsterdam a child with a VVE indication gets 16 hours a week of voorschool, and around 300 centres run a VVE programme. The voorschool is open to all Amsterdam toddlers but especially helps those at risk of a language gap — a real plus for many expat families.
+- In Amsterdam a child with a VVE indication gets 16 hours a week of voorschool, and around 300 centres run a VVE programme. The voorschool is open to all Amsterdam toddlers but especially helps those at risk of a language gap. That is a real plus for many expat families.
 Official sources
-- Voorschool & VVE — Gemeente Amsterdam
+- Voorschool & VVE (Gemeente Amsterdam)
 
 ## 💶 Costs & the kinderopvangtoeslag allowance
-- Working or studying? You get kinderopvangtoeslag from the tax office for KDV, BSO and registered childminders — in 2026 up to ~96% for lower incomes, on up to 230 hours per child per month. The provider must be in the national register (LRK).
-- Not working? No toeslag, but the gemeente helps — in Amsterdam up to 16 hours a week of subsidised peuteropvang.
+- Working or studying? You get kinderopvangtoeslag from the tax office for KDV, BSO and registered childminders. In 2026 it covers up to ~96% for lower incomes, on up to 230 hours per child per month. The provider must be in the national register (LRK).
+- Not working? No toeslag, but the gemeente helps: in Amsterdam you get up to 16 hours a week of subsidised peuteropvang.
 Official sources
-- Apply for toeslagen — Belastingdienst
+- Apply for toeslagen (Belastingdienst)
 
 ## 🧮 How much the toeslag counts per hour (2026)
 The toeslag only counts your childcare price up to a maximum per hour. Anything above it, you pay yourself.
@@ -93,15 +93,15 @@ The toeslag only counts your childcare price up to a maximum per hour. Anything 
 - Compare hourly prices before you sign. If your daycare charges more than the maximum, the difference comes fully out of your own pocket, every hour.
 - The amounts change every January. We update this card when the 2027 amounts are final.
 Official sources
-- Childcare allowance amounts 2026 — Rijksoverheid
+- Childcare allowance amounts 2026 (Rijksoverheid)
 
 ## 💛 How to choose a good one
-- Read the free GGD inspection report — every registered location has one in the national register (LRK). In plain language it tells you whether the place meets the rules.
+- Read the free GGD inspection report. Every registered location has one in the national register (LRK). In plain language it tells you whether the place meets the rules.
 - Then trust your eyes on a visit: are the children relaxed and happy? Are the carers warm, down on the floor and really with the kids?
 - Ask what matters for little ones: do the same faces come back each day (a stable stamgroep)? how often do staff change? how does settling-in (wennen) work? how many children per carer? how much time outdoors?
-- ⏳ Register early — many daycares have waiting lists, especially in Amsterdam, and many parents sign up during pregnancy.
+- ⏳ Register early, because many daycares have waiting lists, especially in Amsterdam, and many parents sign up during pregnancy.
 Official sources
-- Check a daycare — Landelijk Register Kinderopvang
+- Check a daycare (Landelijk Register Kinderopvang)
 Good to know: this is friendly orientation, not official or medical advice. Dutch rules and amounts change, so always check the official source linked in each section before you act on it.
 
 
@@ -111,33 +111,33 @@ Good to know: this is friendly orientation, not official or medical advice. Dutc
 Source: https://raisingamsterdam.com/guides/childrens-healthcare.html
 
 # Your child's health in the Netherlands
-Healthcare for kids here is well organised — and for children it's largely free. Here's how it works, and the Dutch perk most expat parents don't know about.
+Healthcare for kids here is well organised, and for children it's largely free. Here's how it works, and the Dutch perk most expat parents don't know about.
 
 ## 🩺 The basics
 - Children under 18 are insured for free: they're covered under a parent's health insurance (zorgverzekering) with no premium and no own-risk. Register a newborn with an insurer within 4 months.
-- The huisarts (GP) is your first stop for anything medical and the gateway to specialists — you need one before you can see most other doctors.
-- To register, pick a practice near home (most only take you if you live within ~15 minutes) and sign up with your BSN, Dutch insurance and ID. Some have waiting lists, so do it as soon as you have an address — several Amsterdam practices are English- and expat-friendly.
+- The huisarts (GP) is your first stop for anything medical and the gateway to specialists. You need one before you can see most other doctors.
+- To register, pick a practice near home (most only take you if you live within ~15 minutes) and sign up with your BSN, Dutch insurance and ID. Some have waiting lists, so do it as soon as you have an address. Several Amsterdam practices are English- and expat-friendly.
 - The consultatiebureau (JGZ) gives free check-ups, growth and development monitoring and vaccinations for children 0–4. Once you're registered in the city, they invite you automatically.
-- Dentist (tandarts): free basic dental care for under-18s — check-ups, fillings, fluoride. Braces are not covered, so arrange supplementary insurance well in advance (ideally ~2 years ahead).
+- Dentist (tandarts): free basic dental care for under-18s (check-ups, fillings, fluoride). Braces are not covered, so arrange supplementary insurance well in advance (ideally ~2 years ahead).
 - Worried about your child's wellbeing? Youth mental-health support (Jeugd-GGZ) is free.
 Official sources
-- Health insurance — I amsterdam
-- Children's healthcare — Expatica
+- Health insurance (I amsterdam)
+- Children's healthcare (Expatica)
 
 ## 🌿 Complementary care & extra insurance (a Dutch perk)
 One thing expat parents love here: with an aanvullende (supplementary) policy, many therapies that are rarely reimbursed elsewhere in Europe are partly covered for your child.
-- These extras aren't in the basic package — you add a separate aanvullende policy on top of your child's free basic cover. The upside: supplementary reimbursements have no own-risk (eigen risico). When choosing a policy, check it also covers children under 18.
-- Osteopath (osteopaat): popular for babies and young children, and reimbursed by almost every supplementary policy — often around €200–€1,000 per year (varies by policy). The osteopath must be registered with the NRO or NOF.
+- These extras aren't in the basic package. You add a separate aanvullende policy on top of your child's free basic cover. The upside: supplementary reimbursements have no own-risk (eigen risico). When choosing a policy, check it also covers children under 18.
+- Osteopath (osteopaat): popular for babies and young children, and reimbursed by almost every supplementary policy, often around €200–€1,000 per year (varies by policy). The osteopath must be registered with the NRO or NOF.
 - Acupuncture & Chinese medicine: covered by many supplementary policies. The practitioner must belong to a recognised association such as the NVA or Zhong.
-- Anthroposophic medicine: fully-qualified doctors who add a holistic layer (body, soul and spirit, and strengthening the body's own healing) on top of regular medicine. There are around 135 anthroposophic GPs and specialists in the Netherlands — you can find one for your child via the NVAA. Consults and anthroposophic medicines are reimbursed when the doctor or therapist is affiliated with the NVAA and the medicine is officially registered.
+- Anthroposophic medicine: fully-qualified doctors who add a holistic layer (body, soul and spirit, and strengthening the body's own healing) on top of regular medicine. There are around 135 anthroposophic GPs and specialists in the Netherlands, and you can find one for your child via the NVAA. Consults and anthroposophic medicines are reimbursed when the doctor or therapist is affiliated with the NVAA and the medicine is officially registered.
 - Homeopathy: also reimbursable through supplementary insurance, as long as the practitioner is a member of a recognised professional association.
-- Golden rule: reimbursement only works if the practitioner has the right "stamp" — membership of a recognised professional association (usually with an AGB-code / RBCZ registration). Always check this and your policy's yearly maximum before you book.
+- Golden rule: reimbursement only works if the practitioner has the right "stamp", meaning membership of a recognised professional association (usually with an AGB-code / RBCZ registration). Always check this and your policy's yearly maximum before you book.
 Official sources
-- Alternative therapies — Zorgwijzer
-- Osteopathy reimbursement — Zorgwijzer
-- Chinese medicine — Zorgwijzer
-- Anthroposophic medicine — Zorgwijzer
-- Find an anthroposophic doctor — NVAA
+- Alternative therapies (Zorgwijzer)
+- Osteopathy reimbursement (Zorgwijzer)
+- Chinese medicine (Zorgwijzer)
+- Anthroposophic medicine (Zorgwijzer)
+- Find an anthroposophic doctor (NVAA)
 Good to know: this is friendly orientation, not official or medical advice. Dutch rules and amounts change, so always check the official source linked in each section before you act on it.
 
 
@@ -147,23 +147,23 @@ Good to know: this is friendly orientation, not official or medical advice. Dutc
 Source: https://raisingamsterdam.com/guides/birth-and-kraamzorg.html
 
 # New baby? Midwife & kraamzorg
-One of the most-loved parts of the Dutch system — and it comes to your home.
+One of the most-loved parts of the Dutch system, and it comes to your home.
 
 ## 🤱 Midwife, kraamzorg and what it costs
 - A verloskundige (midwife) guides you through a healthy pregnancy and the birth. Midwife care and maternity hours carry no own-risk (eigen risico), so there's nothing to pay from your excess.
 - Kraamzorg is postnatal home care: in the first days after the birth a maternity nurse comes to your house to help with the baby, feeding and your recovery, run basic checks, and lend a hand around the home.
-- It's covered by basic insurance — roughly 24–80 hours spread over the first 8–10 days (about 49 hours is typical for a straightforward birth).
-- In 2026 you pay a small own contribution of €5.70 per hour at home (nothing if it's in hospital) — so an average ~49 hours works out around €275.
+- It's covered by basic insurance: roughly 24–80 hours spread over the first 8–10 days (about 49 hours is typical for a straightforward birth).
+- In 2026 you pay a small own contribution of €5.70 per hour at home (nothing if it's in hospital), so an average ~49 hours works out around €275.
 Official sources
-- Kraamzorg costs — ACCESS NL
-- Kraamzorg — Zorginstituut Nederland
+- Kraamzorg costs (ACCESS NL)
+- Kraamzorg at Zorginstituut Nederland
 
 ## ⏳ When to book
-- Midwife (verloskundige): book your first appointment as soon as your test is positive — usually around weeks 8–10.
-- Kraamzorg: sign up early because of waiting lists — ideally within the first 12 weeks, and in big cities like Amsterdam before week 8.
+- Midwife (verloskundige): book your first appointment as soon as your test is positive, usually around weeks 8–10.
+- Kraamzorg: sign up early because of waiting lists. Ideally do it within the first 12 weeks, and in big cities like Amsterdam before week 8.
 - After the birth, register it at the municipality where your baby was born within 3 days, and register your baby with a health insurer within 4 months.
 Read next
-- Paperwork & waiting lists — registering your baby
+- Paperwork & waiting lists: registering your baby
 - Your child's health & insurance
 Good to know: this is friendly orientation, not official or medical advice. Dutch rules and amounts change, so always check the official source linked in each section before you act on it.
 
@@ -174,40 +174,40 @@ Good to know: this is friendly orientation, not official or medical advice. Dutc
 Source: https://raisingamsterdam.com/guides/primary-school-amsterdam.html
 
 # Primary school (basisschool) in Amsterdam
-Choosing a school in Amsterdam, made simpler — how it works, the different styles, and an honest tip on what really matters.
+Choosing a school in Amsterdam, made simpler: how it works, the different styles, and an honest tip on what really matters.
 
 ## 🗓️ How it works (Amsterdam)
 - Children start basisschool at age 4; school becomes compulsory (leerplicht) at 5.
-- Amsterdam uses one joint registration system. Around your child's 3rd birthday the city sends you a registration form and a brochure — that's your cue to pick a school and apply.
+- Amsterdam uses one joint registration system. Around your child's 3rd birthday the city sends you a registration form and a brochure. That's your cue to pick a school and apply.
 - A handful of schools (~10) register separately from the central system, so always check the individual school too.
 Official sources
-- Amsterdam School Finder — schoolwijzer
-- Primary school — I amsterdam
+- Amsterdam School Finder (schoolwijzer)
+- Primary school (I amsterdam)
 
 ## 🧭 Public or faith-based? (openbaar vs bijzonder)
 - Openbaar (public) schools welcome every child and aren't based on a religion or worldview.
-- Bijzonder schools teach from a particular conviction or vision — religious (Catholic, Protestant, Islamic, Jewish…) or a special idea about education. "Oecumenical" boards like AMOS (26 schools on 29 locations across Amsterdam) are Christian in roots but open to all beliefs.
-- A lovely Dutch quirk: both public and bijzonder schools are fully funded by the government — there's no tuition, just a small voluntary contribution (vrijwillige ouderbijdrage). "Special" here doesn't mean paying.
+- Bijzonder schools teach from a particular conviction or vision, either religious (Catholic, Protestant, Islamic, Jewish…) or a special idea about education. "Oecumenical" boards like AMOS (26 schools on 29 locations across Amsterdam) are Christian in roots but open to all beliefs.
+- A lovely Dutch quirk: both public and bijzonder schools are fully funded by the government, so there's no tuition, just a small voluntary contribution (vrijwillige ouderbijdrage). "Special" here doesn't mean paying.
 Official sources
-- Openbaar vs bijzonder — OCO
-- AMOS schools — amosonderwijs.nl
+- Openbaar vs bijzonder (OCO)
+- AMOS schools (amosonderwijs.nl)
 
 ## 🎨 Teaching styles (onderwijsconcepten)
 Many schools follow a "regular" (klassikaal) programme; others follow a renewing concept built around the individual child, independence and working together. The best-known ones:
-- Montessori — "help me to do it myself": children follow their natural curiosity and learn by choosing their own work with special materials, at their own pace.
-- Dalton — independence and cooperation: children work through day- or week-tasks and learn to plan their own time.
-- Jenaplan — learning to live together: a strong focus on social skills, often in mixed-age groups.
-- Vrijeschool (Steiner/Waldorf) — head, heart and hands: the rhythm of the year, lots of art, music, movement and storytelling (an anthroposophic approach). All seven Amsterdam vrije schools, with deadlines, in our vrije school guide.
-- Reggio Emilia — the "competent child" who discovers through long, curious projects; the space and materials are part of the learning.
-- Freinet — children bring their own topics in a democratic classroom, with lots of expression, stories and crafts.
+- Montessori: "help me to do it myself". Children follow their natural curiosity and learn by choosing their own work with special materials, at their own pace.
+- Dalton is about independence and cooperation. Children work through day- or week-tasks and learn to plan their own time.
+- Jenaplan is about learning to live together, with a strong focus on social skills, often in mixed-age groups.
+- Vrijeschool (Steiner/Waldorf) works with head, heart and hands: the rhythm of the year, lots of art, music, movement and storytelling (an anthroposophic approach). All seven Amsterdam vrije schools, with deadlines, in our vrije school guide.
+- Reggio Emilia centres on the "competent child", who discovers through long, curious projects; the space and materials are part of the learning.
+- In Freinet schools, children bring their own topics in a democratic classroom, with lots of expression, stories and crafts.
 Official sources
-- School styles explained — Ouders.nl
+- School styles explained (Ouders.nl)
 
 ## 💛 How to choose (the honest tip)
-- Closeness to home matters more than you'd expect. With the Dutch weather you'll bike and walk in the rain a lot — a school around the corner makes every single day easier. ☔🚲
+- Closeness to home matters more than you'd expect. With the Dutch weather you'll bike and walk in the rain a lot, so a school around the corner makes every single day easier. ☔🚲
 - Friendships live in the neighbourhood, too: after school, kids pop over to each other's houses to play, so a local school usually means local friends and easy playdates.
-- Go to an open day (open dag), trust the feeling in the building, and don't overthink the "perfect method" — a warm, nearby school your child loves usually beats a famous one across town.
-- Apply early, around your child's 3rd birthday — popular schools fill up.
+- Go to an open day (open dag), trust the feeling in the building, and don't overthink the "perfect method". A warm, nearby school your child loves usually beats a famous one across town.
+- Apply early, around your child's 3rd birthday, because popular schools fill up.
 - Thinking of an international or bilingual school instead? See our international schools guide.
 Good to know: this is friendly orientation, not official advice. Dutch rules change, so always check the official source linked in each section before you act on it.
 
@@ -218,28 +218,28 @@ Good to know: this is friendly orientation, not official advice. Dutch rules cha
 Source: https://raisingamsterdam.com/guides/registration-and-waiting-lists.html
 
 # Getting set up: paperwork & waiting lists
-The little admin jobs around a child — and the very Dutch art of signing up early.
+The little admin jobs around a child, and the very Dutch art of signing up early.
 
 ## 🍼 Registering your baby
 - Register the birth at the municipality where your baby was born within 3 days (the birth day itself doesn't count, and a weekend or holiday gives you an extra working day). Your baby is then added to the records and gets a BSN by post.
-- Register your baby with a health insurer within 4 months — children are insured for free, but they still need their own sign-up.
+- Register your baby with a health insurer within 4 months. Children are insured for free, but they still need their own sign-up.
 Official sources
-- Birth registration — Rijksoverheid
+- Birth registration (Rijksoverheid)
 
 ## 🪪 Your own basics (newcomers)
-- Just arrived? Register at your gemeente within 5 days to get your BSN. In Amsterdam, book the appointment early — appointments can take several weeks.
-- Bring your passport/ID, proof of your Dutch address, and an employment contract if you have one. Then set up a DigiD online — your login for insurance, school, toeslag and more.
+- Just arrived? Register at your gemeente within 5 days to get your BSN. In Amsterdam, book the appointment early, as appointments can take several weeks.
+- Bring your passport/ID, proof of your Dutch address, and an employment contract if you have one. Then set up a DigiD online (your login for insurance, school, toeslag and more).
 Official sources
-- Registration & BSN for newcomers — IN Amsterdam
+- Registration & BSN for newcomers (IN Amsterdam)
 
-## ⏳ Register early — the waiting-list game
-- Midwife (verloskundige): book your first appointment as soon as your test is positive — usually around weeks 8–10.
-- Kraamzorg: sign up early because of waiting lists — ideally within the first 12 weeks, and in big cities like Amsterdam before week 8.
+## ⏳ Register early: the waiting-list game
+- Midwife (verloskundige): book your first appointment as soon as your test is positive, usually around weeks 8–10.
+- Kraamzorg: sign up early because of waiting lists. Ideally do it within the first 12 weeks, and in big cities like Amsterdam before week 8.
 - Daycare (KDV): many have waiting lists, especially in Amsterdam, so many parents register during pregnancy.
-- Primary school: in Amsterdam you apply around your child's 3rd birthday — popular schools fill up.
+- Primary school: in Amsterdam you apply around your child's 3rd birthday. Popular schools fill up.
 - Swimming lessons: spots fill up too, so put your child on the list in good time.
 Read next
-- Childcare & daycare — KDV, peuteropvang and costs
+- Childcare & daycare: KDV, peuteropvang and costs
 - Primary school in Amsterdam
 - Swimming & the zwemdiploma
 Good to know: this is friendly orientation, not official advice. Dutch rules and deadlines change, so always check the official source linked in each section before you act on it.
@@ -251,20 +251,20 @@ Good to know: this is friendly orientation, not official advice. Dutch rules and
 Source: https://raisingamsterdam.com/guides/child-first-aid.html
 
 # Child & baby first aid (kinder-EHBO)
-A short, friendly course that teaches you what to do in the first minutes of a choke, fall or burn — and a smart thing to ask any babysitter about.
+A short, friendly course that teaches you what to do in the first minutes of a choke, fall or burn. It is also a smart thing to ask any babysitter about.
 
 ## 🚑 What it is and why it matters
-- On average more than 100 children a day in the Netherlands end up in A&E after an accident — most of them in and around the home. Knowing how to react in those first minutes (choking, a hard fall, a burn, a febrile seizure) really does change everything.
-- What it's like: usually a few hours of online theory at home, plus one practical afternoon where you actually practise — CPR on a baby dummy, the choking grip, the recovery position. You leave with a recognised certificate (the Oranje Kruis "Eerste Hulp aan Kinderen" certificate is valid for 2 years, then topped up with a short refresher). Honestly one of the most useful — and surprisingly fun — afternoons you'll spend as a parent.
-- 💰 Good to know: because it's a certified course, it's often reimbursed through your aanvullende (supplementary) health insurance. It varies per insurer and package, so check your own policy first — but for many families the course effectively pays for itself.
-- 🧑‍🍼 Choosing a babysitter? Ask whether she has a child first-aid certificate — it's a real green flag. And if she doesn't, suggest she takes the course: it's affordable, often reimbursed, and makes her more bookable. A lovely win-win for both sides.
-- In and around Amsterdam several providers run the course in English (great for expat families) — see the links below. Het Oranje Kruis and the Rode Kruis are the two national standards, so look for a course that certifies through one of them.
+- On average more than 100 children a day in the Netherlands end up in A&E after an accident, most of them in and around the home. Knowing how to react in those first minutes (choking, a hard fall, a burn, a febrile seizure) really does change everything.
+- What it's like: usually a few hours of online theory at home, plus one practical afternoon where you actually practise: CPR on a baby dummy, the choking grip, the recovery position. You leave with a recognised certificate (the Oranje Kruis "Eerste Hulp aan Kinderen" certificate is valid for 2 years, then topped up with a short refresher). Honestly one of the most useful (and surprisingly fun) afternoons you'll spend as a parent.
+- 💰 Good to know: because it's a certified course, it's often reimbursed through your aanvullende (supplementary) health insurance. It varies per insurer and package, so check your own policy first. For many families, though, the course effectively pays for itself.
+- 🧑‍🍼 Choosing a babysitter? Ask whether she has a child first-aid certificate. It's a real green flag. And if she doesn't, suggest she takes the course: it's affordable, often reimbursed, and makes her more bookable. A lovely win-win for both sides.
+- In and around Amsterdam several providers run the course in English (great for expat families), and you'll find them in the links below. Het Oranje Kruis and the Rode Kruis are the two national standards, so look for a course that certifies through one of them.
 Where to take it
-- Kinder-EHBO in English — Geboortecentrum Amsterdam
-- Baby & child first aid — Midwives 101
-- First aid workshop — Femme Amsterdam
-- Find a certified child first-aid course (Eerste Hulp aan Kinderen) — Het Oranje Kruis
-- EHBO voor kinderen — Rode Kruis
+- Kinder-EHBO in English (Geboortecentrum Amsterdam)
+- Baby & child first aid (Midwives 101)
+- First aid workshop (Femme Amsterdam)
+- Het Oranje Kruis: find a certified child first-aid course (Eerste Hulp aan Kinderen)
+- EHBO voor kinderen (Rode Kruis)
 Good to know: this is friendly orientation, not official or medical advice. Always check the course provider and your own insurance policy before you book.
 
 
@@ -283,8 +283,8 @@ The Amsterdam preschool for 2 to 4 year olds, explained by a preschool teacher w
 - What happens there: a small, stable group, a lot of language (songs, books, talking), playing together, and a gentle routine that makes the step into basisschool at 4 much easier. Programmes have names like Piramide or Uk & Puk.
 - Some children get a voorschooladvies (also called a VVE indication) from the consultatiebureau, usually around 14 months, when there is a risk of a language gap. It changes the price, not the group: the child sits in the same room as everyone else.
 Official sources
-- Uw kind aanmelden voor de voorschool — Gemeente Amsterdam
-- Is de voorschool toegankelijk voor alle peuters? — OCO Amsterdam
+- Uw kind aanmelden voor de voorschool (Gemeente Amsterdam)
+- OCO Amsterdam: Is de voorschool toegankelijk voor alle peuters?
 
 ## 📋 How to register (and when)
 - You can register from your child's first birthday. Children attend from 2 until they start primary school at 4.
@@ -293,15 +293,15 @@ Official sources
 - Ask two practical questions on the phone: how are the 16 hours spread over the week here? (some do mornings, some whole days inside a daycare) and is there a waiting list for a 2-year-old starting in month X?
 - If your child has a voorschooladvies from the consultatiebureau, mention it when you register. The location arranges the municipal contribution for you.
 Official sources
-- Nurseries and preschools — Amsterdam School Finder (English)
-- Aanmelden voorschool — Gemeente Amsterdam
+- Nurseries and preschools in the Amsterdam School Finder (English)
+- Aanmelden voorschool (Gemeente Amsterdam)
 
 ## 🕘 The 16 hours
 - The Amsterdam standard is 16 hours a week, over at least 3 days, 40 weeks a year. Think school weeks: most locations follow the primary-school holidays.
 - Fewer hours? Possible, talk to the location. More hours? Possible, you pay for the extra hours; if you are entitled to kinderopvangtoeslag you can claim it for those hours too.
 - A 2-year-old usually starts with a settling-in period (wennen): a couple of shorter visits with you nearby, then the first mornings alone.
 Official sources
-- Proefberekening ouderbijdrage voorschool 2026 — Gemeente Amsterdam
+- Proefberekening ouderbijdrage voorschool 2026 (Gemeente Amsterdam)
 
 ## 💶 What it costs in 2026
 Two routes, depending on your situation. Both start from the same maximum hourly rate of €11.23 (2026) and the same basis of 16 hours a week, 40 weeks a year, which is about €599 a month before any allowance.
@@ -329,10 +329,10 @@ Two routes, depending on your situation. Both start from the same maximum hourly
 - Low income? Amsterdam also has Kindtegoed voorschool, an extra credit you apply for each year.
 - Rule of thumb from the table: for most expat households the voorschool costs somewhere between a cheap lunch and a nice dinner per month. It is one of the best-value things the city does for families.
 Official sources
-- Ouderbijdrage voorschool 2026 (full table) — Gemeente Amsterdam
-- Calculate your own contribution — Gemeente Amsterdam
-- Kindtegoed voorschool — Gemeente Amsterdam
-- Kinderopvangtoeslag — Belastingdienst
+- Gemeente Amsterdam: Ouderbijdrage voorschool 2026 (full table)
+- Calculate your own contribution (Gemeente Amsterdam)
+- Kindtegoed voorschool (Gemeente Amsterdam)
+- Kinderopvangtoeslag (Belastingdienst)
 
 ## ⚖️ Voorschool or daycare (KDV)? Honest comparison
 - Voorschool
@@ -368,7 +368,7 @@ I am not the municipality and not your accountant; for the numbers, use the calc
 - Read the GGD inspection report. Every registered location has one, free, in the national register. It tells you whether the rules are met; your own eyes tell you whether it feels warm.
 - Wennen is not optional. A location that wants your 2-year-old to stay a full morning on day one is telling you something.
 Official sources
-- Inspection reports — Landelijk Register Kinderopvang
+- Inspection reports in the Landelijk Register Kinderopvang
 Good to know: this is friendly orientation, not official advice. Amounts are the 2026 figures published by the Gemeente Amsterdam and change every January, so check the official source linked in each section before you decide.
 
 
@@ -378,7 +378,7 @@ Good to know: this is friendly orientation, not official advice. Amounts are the
 Source: https://raisingamsterdam.com/guides/swimming-and-zwemdiploma.html
 
 # Zwem-ABC & the zwemdiploma in Amsterdam (very Dutch!)
-In a country full of canals, learning to swim is a rite of passage — and it works differently here.
+In a country full of canals, learning to swim is a rite of passage. And it works differently here.
 
 ## 👶 When to start: baby swimming and the right age for diploma A
 - Babies and toddlers (0 to 4): real strokes are too hard yet, but almost every Amsterdam pool runs ouder-en-kindzwemmen (also called babyzwemmen, peuterzwemmen or survival swimming). You are in the warm water together; your child learns to turn, float and climb out. The Nationale Raad Zwemveiligheid actively encourages it, because most drownings in the Netherlands happen between 0 and 4.
@@ -386,15 +386,15 @@ In a country full of canals, learning to swim is a rite of passage — and it wo
 - Anyone may teach swimming in the Netherlands; it is not regulated by law. Choose a provider with the Licentie Nationale Zwemdiploma's, so the diploma is the real national one.
 - Can't afford lessons? Ask the gemeente; there are schemes, and Stadspas holders in Amsterdam get help with sports costs.
 Official sources
-- Beginnen met zwemmen — Alles over zwemles (Nationale Raad Zwemveiligheid)
+- Beginnen met zwemmen, from Alles over zwemles (Nationale Raad Zwemveiligheid)
 
 ## 🏊 How the Zwem-ABC works
-- Most Dutch children earn the Zwem-ABC: three national diplomas from the Nationale Raad Zwemveiligheid — A (aanleren / learning), B (beter maken / improving) and C (compleet maken / complete). After C, your child meets the national swimming-safety norm.
-- The famous twist: at the exam (afzwemmen) children swim in their clothes and shoes! Diploma A is in summer clothing; higher diplomas add long sleeves and trousers. It sounds funny, but it prepares children for a real, unexpected fall into cold water — very relevant in a city of canals. 🤿
+- Most Dutch children earn the Zwem-ABC: three national diplomas from the Nationale Raad Zwemveiligheid: A (aanleren / learning), B (beter maken / improving) and C (compleet maken / complete). After C, your child meets the national swimming-safety norm.
+- The famous twist: at the exam (afzwemmen) children swim in their clothes and shoes! Diploma A is in summer clothing; higher diplomas add long sleeves and trousers. It sounds funny, but it prepares children for a real, unexpected fall into cold water. That's very relevant in a city of canals. 🤿
 - Diplomas open doors at the pool: without one, a child needs armbands and an adult (often just one no-diploma child per grown-up). You usually need at least diploma A to swim on your own, B for pools with slides and waves (attractiebad), and C is the recommended minimum for the sea, a lake or holidays.
-- It's a journey — on average 18–28 months for all three — and lessons can have waiting lists, so sign up in good time. School swimming is no longer standard, so most families arrange lessons themselves.
+- It's a journey (on average 18–28 months for all three) and lessons can have waiting lists, so sign up in good time. School swimming is no longer standard, so most families arrange lessons themselves.
 Official sources
-- Zwem-ABC — Nationale Raad Zwemveiligheid
+- Zwem-ABC (Nationale Raad Zwemveiligheid)
 Good to know: this is friendly orientation, not official advice. Rules at individual pools vary, so check with your local zwembad before you go.
 
 
@@ -420,8 +420,8 @@ Your child needs to meet at least one of these three conditions:
 - Your child is Dutch and a parent will be posted abroad within two years, for at least two years (with a written statement from the employer).
 Each school applies the rules itself. AICS, for example, describes itself as a school for children who live in the Netherlands temporarily and checks the conditions again when a child moves up to secondary. Amstelland International School mentions families who typically stay three to five years. Planning to stay for good, or have a Dutch partner? Ask the school directly how they read your situation before you count on a place.
 Official sources
-- Admission rules — Dutch International Schools
-- Admission — Amstelland International School
+- Admission rules (Dutch International Schools)
+- Admission at Amstelland International School
 
 ## 🏫 The schools in Amsterdam & Amstelveen
 Fees are for the 2026/27 school year as published by each school. They change every year, so always check the school's own page.
@@ -459,11 +459,11 @@ Fees are for the 2026/27 school year as published by each school. They change ev
 - More subsidised international schools are within commuting distance in Haarlem, Almere, Hilversum, Hoofddorp and Laren. The DIS website has a map of all of them.
 - There are other private and community schools too (for example in your home language). Check fees and admission directly with them.
 Official sources
-- Tuition and financial matters — AICS
-- School fee policy 2026/27 — Amstelland International School (PDF)
-- Fees — International School of Amsterdam
-- School fees — British School of Amsterdam
-- All DIS schools on a map — Dutch International Schools
+- Tuition and financial matters (AICS)
+- School fee policy 2026/27, Amstelland International School (PDF)
+- Fees at the International School of Amsterdam
+- School fees at the British School of Amsterdam
+- All DIS schools on a map (Dutch International Schools)
 
 ## 💶 What it costs, and who pays
 - Subsidised schools may only charge fees within an agreed range, which is why they are so much cheaper. AICS notes that, as a subsidised school, it cannot offer scholarships.
@@ -476,8 +476,8 @@ Official sources
 - Amstelland International School accepts applications all year round, including the summer holidays.
 - Hand in the Amsterdam form as well. International schools admit through their own system, separately from the city. If your child is around 3, also fill in the Amsterdam school registration form (it arrives by post around the 3rd birthday) as a back-up, so you keep a place in the Dutch system.
 Official sources
-- Admissions FAQ — AICS
-- Amsterdam School Finder — schoolwijzer
+- AICS admissions FAQ
+- Amsterdam School Finder (schoolwijzer)
 
 ## 🗣️ Bilingual Dutch schools: the free option
 - New since 1 August 2026: a Dutch primary school may teach up to half of its time in English, German or French (before, the limit was 15%). This followed a ten-year pilot in which every school chose English.
@@ -485,7 +485,7 @@ Official sources
 - They are regular Dutch schools: no tuition, admission through the normal Amsterdam system, and no temporary-stay condition.
 - No school has to do it, and more may start. If English matters to you, ask about it at every open day (open dag).
 Official sources
-- Bilingual primary schools (TPO) — Nuffic
+- Nuffic: bilingual primary schools (TPO)
 - Decree on bilingual education, Stb. 2025, 275
 
 ## 🌱 No Dutch yet? Newcomer classes
@@ -494,8 +494,8 @@ Official sources
 - Ages 12–17: an international transition class (ISK) for one to two years, mostly Dutch plus maths and English. Amsterdam offers it at four schools, including DENISE.
 - No reply from a school? The Amsterdam leerplicht (compulsory education) office can help: 020 252 8010.
 Official sources
-- Primary education for newcomers — schoolwijzer
-- Secondary education for newcomers — schoolwijzer
+- Primary education for newcomers (schoolwijzer)
+- Secondary education for newcomers (schoolwijzer)
 
 ## 💛 A teacher's honest tip
 - The younger the child, the easier Dutch school is. Four-year-olds learn Dutch at an amazing speed, often within a year, and they get neighbourhood friends for free.
@@ -519,7 +519,7 @@ All seven Waldorf primary schools, how admission really works (with a city-wide 
 - They are growing: the Netherlands had 133 vrije schools in 2024/25 (102 primary, 31 secondary), up from 114 five years earlier.
 - Lessons are in Dutch. There is no English stream.
 Official sources
-- Growth of vrije schools — NOS, 26 August 2025
+- Growth of vrije schools (NOS, 26 August 2025)
 
 ## 🏫 The vrije schools in Amsterdam
 - School
@@ -556,8 +556,8 @@ Official sources
 - A Waldorf stream inside a larger school, run by a different board.
 - Watch out: the Cornelis Vrijschool in Zuid is not a Waldorf school. It is named after its founder, Cornelis Vrij.
 Official sources
-- Concept schools with city-wide priority 2026/27 — BBO Amsterdam (PDF)
-- Amsterdam School Finder — schoolwijzer
+- BBO Amsterdam: concept schools with city-wide priority 2026/27 (PDF)
+- Amsterdam School Finder (schoolwijzer)
 - Geert Groote School I · Geert Groote School II · Vrijeschool Amsterdam West · Thula · Kairos · Waldorf aan de Werf
 
 ## 📝 How to apply (and the city-wide priority)
@@ -578,16 +578,16 @@ Deadlines for starting in 2026/27:
 - For 2027/28, Geert Groote School II lists 11 March 2027 (born Sep–Dec 2023) and 3 June 2027 (born Jan–Apr 2024). Check the official brochure when it comes out.
 - Moving schools: since 1 August 2026 switching between Amsterdam primary schools is in principle only possible at the start of a school year, with both schools agreeing. This doesn't apply when you move house.
 Official sources
-- Primary school registration 2026/27 in English — BBO Amsterdam (PDF)
-- Registration — Geert Groote School II
-- Rules for changing schools from 1 August 2026 — BBO Amsterdam (PDF)
+- Primary school registration 2026/27 in English, BBO Amsterdam (PDF)
+- Registration at Geert Groote School II
+- BBO Amsterdam: rules for changing schools from 1 August 2026 (PDF)
 
 ## 💶 What it costs
 - No tuition. Parents are asked for a voluntary contribution (vrijwillige ouderbijdrage) for festivals, eurythmy and materials. Geert Groote School I asks at most €225 per child, and says less is fine too.
 - By law (since 2021), a school may not exclude your child from any activity, school trips included, when you don't pay.
 Official sources
-- Parent contribution — Geert Groote School I
-- The voluntary parent contribution explained — VO-raad
+- Parent contribution at Geert Groote School I
+- The voluntary parent contribution explained (VO-raad)
 
 ## 🎨 What is really different
 - Kleuterklas (ages 4–6, mixed ages): free play, a steady daily rhythm, movement games told as stories, and lots of nature. At Kairos the 4-year-olds stay home on Wednesdays as a rest day.
@@ -598,7 +598,7 @@ Official sources
 - Few screens: schools keep screens to a minimum, and Kairos asks parents not to use their phones at school or in the playground. Rules differ per school, so ask.
 - English: at Kairos, reading and writing in English starts in klas 4.
 Official sources
-- School guide 2026/27 — Vrijeschool Kairos (PDF)
+- Vrijeschool Kairos school guide 2026/27 (PDF)
 
 ## 🧸 Before school: Waldorf toddler groups & care
 - Stichting Vrije Peuterklassen Amsterdam (SVPA): two Waldorf toddler groups, next to Geert Groote School I and II in Zuid.
@@ -673,7 +673,7 @@ Where the numbers come from
 - about €5.58
 - These are minimums, not advice. An experienced adult sitter in Amsterdam usually asks more than the minimum, and a student of 17 usually asks more than €5.92.
 Official sources
-- Minimum wage amounts 2026 — Rijksoverheid (Dutch)
+- Minimum wage amounts 2026 (Rijksoverheid, in Dutch)
 
 ## 🏠 The rules when someone babysits at your home
 - The Netherlands has a simplified scheme for private households: the Regeling dienstverlening aan huis. Babysitting (oppassen op de kinderen) is named in it.
@@ -684,15 +684,15 @@ Official sources
 - From 4 days a week with the same family the scheme stops, and it becomes regular employment with more obligations for you.
 - You can put your agreements in a short written contract. It avoids misunderstandings about pay, holidays and cancelling.
 Official sources
-- Hiring someone for work at home: what you can agree — Rijksoverheid (Dutch)
-- Doing work at someone's home: your rights — Rijksoverheid (Dutch)
+- Rijksoverheid on hiring someone for work at home: what you can agree (in Dutch)
+- Rijksoverheid on doing work at someone's home: your rights (in Dutch)
 
 ## 🧮 No childcare allowance for a babysitter
 - The childcare allowance (kinderopvangtoeslag) is only for registered childcare: a daycare centre (KDV), after-school care (BSO) or a registered childminder (gastouder).
 - A private babysitter is not registered childcare, so you pay the full hourly rate yourself.
 - If you need many fixed hours every week, compare the cost with daycare or a gastouder, where the allowance can pay a large part.
 Read more
-- Childcare, daycare and the kinderopvangtoeslag — our guide
+- Our guide to childcare, daycare and the kinderopvangtoeslag
 
 ## 💛 How to choose: the first meeting
 - Meet first, at home, with your child there. Half an hour is enough. Watch how the sitter greets your child: do they get down to the child's height, do they wait, or do they take over?
@@ -706,7 +706,7 @@ Questions that tell you a lot:
 - Write things down for the evening: your phone numbers, the address, bedtime routine, allergies, what your child may eat and watch, and the GP's number.
 - Trust what you see. A child who is relaxed with the sitter after ten minutes tells you more than a perfect CV.
 Read more
-- Child and baby first aid courses in English — our guide
+- Our guide to child and baby first aid courses in English
 
 ## 🔎 VOG and references: what you can check
 - A VOG (Verklaring Omtrent het Gedrag) is the Dutch certificate of conduct. It shows that a person's record is no objection for a certain kind of work.
@@ -715,8 +715,8 @@ Read more
 - A VOG says nothing about experience or how someone is with children. Ask for one or two families you can call, and call them.
 - On RaisingAmsterdam, listings can show reviews from members and references from families the sitter has worked for. We do not check or employ the babysitters ourselves, so meeting and checking is always your step.
 Official sources
-- What a VOG costs — Justis (Dutch)
-- Certificate of conduct in English — Justis
+- What a VOG costs (Justis, in Dutch)
+- Certificate of conduct in English (Justis)
 
 ## 🚨 A babysitter today or tomorrow
 - Daycare sent your child home, your sitter cancelled, or work ran over: it happens to every family.
