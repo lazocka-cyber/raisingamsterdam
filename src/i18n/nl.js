@@ -24,8 +24,8 @@ export default {
   Privacy: 'Privacy',
   Terms: 'Voorwaarden',
   'More from us:': 'Meer van ons:',
-  'Membership payments are handled by {seller} · KvK {kvk}':
-    'Betalingen voor het lidmaatschap via {seller} · KvK {kvk}',
+  'Membership payments are handled by <0>{seller}</0> · KvK {kvk}':
+    'Betalingen voor het lidmaatschap via <0>{seller}</0> · KvK {kvk}',
 
   // ── Values stored in the database (shown translated, stored in English) ──
   'Monday-Friday mornings': 'Maandag-vrijdag ochtend',
