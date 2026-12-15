@@ -60,7 +60,8 @@ const TEXTS = {
 // hideWhenOn: render nothing once alerts are on (for spots where the "✅ on"
 // line would only be noise). onEnabled: called right after a successful opt-in.
 // onFailed: called when the opt-in did not work (blocked, or a technical error).
-export default function NotifyButton({ variant = 'sos', hideWhenOn = false, onEnabled, onFailed }) {
+// onStart: called the moment the button is tapped (for counting).
+export default function NotifyButton({ variant = 'sos', hideWhenOn = false, onEnabled, onFailed, onStart }) {
   const txt = TEXTS[variant] ?? TEXTS.sos
   const { user } = useAuth()
   const [state, setState] = useState('loading')
@@ -80,6 +81,7 @@ export default function NotifyButton({ variant = 'sos', hideWhenOn = false, onEn
   async function enable() {
     setError('')
     setBusy(true)
+    onStart?.()
     try {
       await subscribeToPush(user)
       setState('subscribed')

@@ -51,6 +51,145 @@ function track(event) {
   }
 }
 
+// "The app was opened from the home screen icon", counted once per open, also
+// before signing in (the icon has its own login, and that is where people may
+// drop off). Signed out, the row is saved without a user.
+let countedAppOpen = false
+function trackAppOpen() {
+  if (countedAppOpen || !isStandalone()) return
+  countedAppOpen = true
+  track('app_opened')
+}
+
+const STEP_CARD = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 14,
+  background: 'rgba(255,255,255,0.06)',
+  border: '1px solid rgba(255,255,255,0.14)',
+  borderRadius: 14,
+  padding: '12px 14px',
+  marginTop: 10,
+  textAlign: 'left',
+}
+const STEP_NUM = {
+  flex: '0 0 auto',
+  width: 26,
+  height: 26,
+  borderRadius: 999,
+  background: '#5b3fd6',
+  color: 'white',
+  fontWeight: 700,
+  fontSize: 14,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+}
+const PICTURE = {
+  flex: '0 0 auto',
+  width: 40,
+  display: 'flex',
+  justifyContent: 'center',
+}
+
+// The iOS share glyph: a box with an arrow pointing up.
+function ShareGlyph({ size = 34 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16" />
+      <path d="M12 3v11" />
+      <path d="M8.5 6.5 12 3l3.5 3.5" />
+    </svg>
+  )
+}
+
+// iPhone in Safari: the steps as pictures (what the button looks like), plus a
+// bouncing arrow down to the Safari bar, where Share is.
+function IphoneSteps() {
+  return (
+    <div style={{ marginTop: 18 }}>
+      <style>{`
+        @keyframes ag-bounce { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(10px) } }
+        .ag-arrow { animation: ag-bounce 1.2s ease-in-out infinite }
+        @media (prefers-reduced-motion: reduce) { .ag-arrow { animation: none } }
+      `}</style>
+      <p className="text-white font-bold" style={{ fontSize: 17, textAlign: 'left' }}>
+        {t('On iPhone, alerts only work from the app icon on your home screen. It takes 1 minute:')}
+      </p>
+
+      <div style={STEP_CARD}>
+        <span style={STEP_NUM}>1</span>
+        <span style={PICTURE}><ShareGlyph /></span>
+        <span className="text-white/85" style={{ fontSize: 15, lineHeight: 1.5 }}>
+          {tr('Tap <0>Share</0> in the Safari bar at the bottom', (c) => <b className="text-white">{c}</b>)}
+          <br />
+          <span className="text-white/60" style={{ fontSize: 13 }}>
+            {tr('Newer iPhones: tap <0>···</0> first, then <1>Share</1>', (c) => <b>{c}</b>, (c) => <b>{c}</b>)}
+          </span>
+        </span>
+      </div>
+
+      <div style={STEP_CARD}>
+        <span style={STEP_NUM}>2</span>
+        <span style={PICTURE}>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="4" />
+            <path d="M12 8.5v7M8.5 12h7" />
+          </svg>
+        </span>
+        <span className="text-white/85" style={{ fontSize: 15, lineHeight: 1.5 }}>
+          {tr('Scroll down, choose <0>Add to Home Screen</0>, then <1>Add</1>', (c) => <b className="text-white">{c}</b>, (c) => <b className="text-white">{c}</b>)}
+        </span>
+      </div>
+
+      <div style={STEP_CARD}>
+        <span style={STEP_NUM}>3</span>
+        <span style={PICTURE}>
+          <img src="/icons/apple-touch-icon.png" alt="" width="46" height="46" style={{ borderRadius: 11 }} />
+        </span>
+        <span className="text-white/85" style={{ fontSize: 15, lineHeight: 1.5 }}>
+          {tr('Open RaisingAmsterdam from the <0>new icon</0>', (c) => <b className="text-white">{c}</b>)}
+          <br />
+          <span className="text-white/60" style={{ fontSize: 13 }}>
+            {tr('It asks you to sign in once more with a code from your email. That is normal: the icon has its own login. Then tap <0>Turn on alerts</0>.', (c) => <b>{c}</b>)}
+          </span>
+        </span>
+      </div>
+
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          left: 0,
+          right: 0,
+          bottom: 8,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          pointerEvents: 'none',
+        }}
+      >
+        <span
+          style={{
+            background: '#5b3fd6',
+            color: 'white',
+            fontWeight: 700,
+            fontSize: 14,
+            borderRadius: 999,
+            padding: '6px 14px',
+            boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
+          }}
+        >
+          {t('Share is in the Safari bar below')}
+        </span>
+        <span className="ag-arrow" style={{ fontSize: 34, lineHeight: 1, color: '#a78bfa', marginTop: 2 }}>
+          ↓
+        </span>
+      </div>
+    </div>
+  )
+}
+
 export default function AlertsGate() {
   const { user, profile, loading, hasListing, signOut } = useAuth()
   const location = useLocation()
@@ -60,6 +199,11 @@ export default function AlertsGate() {
   const [failed, setFailed] = useState(false)
   const [skipped, setSkipped] = useState(false)
   const onIphoneBrowser = isiOS() && !isStandalone()
+
+  // Count every open from the home screen icon, signed in or not.
+  useEffect(() => {
+    if (!loading) trackAppOpen()
+  }, [loading])
 
   const role = profile?.role ?? 'sitter'
   const eligible =
@@ -108,13 +252,13 @@ export default function AlertsGate() {
         zIndex: 60,
         background: '#061428',
         display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
         padding: 20,
+        // room for the arrow to the Safari bar, so it never covers the links
+        paddingBottom: onIphoneBrowser ? 110 : 20,
         overflowY: 'auto',
       }}
     >
-      <div style={{ maxWidth: 440, width: '100%', textAlign: 'center' }}>
+      <div style={{ maxWidth: 440, width: '100%', textAlign: 'center', margin: 'auto' }}>
         <div style={{ fontSize: 56, lineHeight: 1 }} aria-hidden="true">
           🔔
         </div>
@@ -141,27 +285,11 @@ export default function AlertsGate() {
         </p>
 
         {onIphoneBrowser ? (
-          <div
-            className="text-white/85"
-            style={{
-              textAlign: 'left',
-              marginTop: 18,
-              background: 'rgba(255,255,255,0.06)',
-              border: '1px solid rgba(255,255,255,0.14)',
-              borderRadius: 14,
-              padding: '14px 16px',
-              fontSize: 16,
-              lineHeight: 1.7,
-            }}
-          >
-            <b className="text-white">{t('On iPhone, 3 short steps:')}</b>
-            <br />{tr('1. In Safari tap <0>Share</0> (on newer iPhones under <1>···</1>)', (c) => <b>{c}</b>, (c) => <b>{c}</b>)}
-            <br />{tr('2. Choose <0>Add to Home Screen</0>', (c) => <b>{c}</b>)}
-            <br />{tr('3. Open the app from the new icon and tap <0>Turn on alerts</0>', (c) => <b>{c}</b>)}
-          </div>
+          <IphoneSteps />
         ) : (
           <div style={{ textAlign: 'left' }}>
             <NotifyButton
+              onStart={() => track('tapped')}
               onEnabled={() => {
                 track('enabled')
                 setNeedsAlerts(false)

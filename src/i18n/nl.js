@@ -764,6 +764,16 @@ export default {
   Later: 'Later',
   'On iPhone, 3 short steps:': 'Op de iPhone, 3 korte stappen:',
   'Continue without alerts this time': 'Deze keer doorgaan zonder meldingen',
+  'On iPhone, alerts only work from the app icon on your home screen. It takes 1 minute:':
+    'Op de iPhone werken meldingen alleen via het app-icoon op je beginscherm. Het duurt 1 minuut:',
+  'Tap <0>Share</0> in the Safari bar at the bottom': 'Tik onderin de Safari-balk op <0>Deel</0>',
+  'Newer iPhones: tap <0>···</0> first, then <1>Share</1>': 'Nieuwere iPhones: tik eerst op <0>···</0>, dan op <1>Deel</1>',
+  'Scroll down, choose <0>Add to Home Screen</0>, then <1>Add</1>':
+    'Scroll omlaag, kies <0>Zet op beginscherm</0> en dan <1>Voeg toe</1>',
+  'Open RaisingAmsterdam from the <0>new icon</0>': 'Open RaisingAmsterdam via het <0>nieuwe icoon</0>',
+  'It asks you to sign in once more with a code from your email. That is normal: the icon has its own login. Then tap <0>Turn on alerts</0>.':
+    'Je logt daar nog één keer in met een code uit je e-mail. Dat is normaal: het icoon heeft een eigen login. Tik daarna op <0>Meldingen aanzetten</0>.',
+  'Share is in the Safari bar below': 'Deel zit in de Safari-balk hieronder',
   'You need alerts on to keep using RaisingAmsterdam with your listing. It takes a few seconds and it is free.':
     'Om RaisingAmsterdam met je profiel te blijven gebruiken, moeten meldingen aan staan. Het kost een paar seconden en het is gratis.',
   'It does not work on this device. Continue without alerts':
