@@ -37,6 +37,7 @@ import ListingGate from './components/ListingGate.jsx'
 import AlertsGate from './components/AlertsGate.jsx'
 import PendingRequestPublisher from './components/PendingRequestPublisher.jsx'
 import { BASE, LANG, switchLang, t } from './i18n/index.js'
+import { MEMBERSHIP_STRIPE_SELLER, MEMBERSHIP_STRIPE_SELLER_KVK } from './lib/listingUtils.js'
 
 // Page background — soft indigo since 29. 10. 2026 (was navy #042C53)
 const PAGE_BG = '#2E2A5C'
@@ -382,6 +383,13 @@ function Layout({ children }) {
           <a href="/privacy.html" className="underline hover:text-white/70 align-middle">{t('Privacy')}</a>
           <span className="mx-2">·</span>
           <a href="/terms.html" className="underline hover:text-white/70 align-middle">{t('Terms')}</a>
+
+          <div className="mt-2">
+            {t('Membership payments are handled by {seller} · KvK {kvk}', {
+              seller: MEMBERSHIP_STRIPE_SELLER,
+              kvk: MEMBERSHIP_STRIPE_SELLER_KVK,
+            })}
+          </div>
 
           <div className="mt-2">
             {t('More from us:')}{' '}

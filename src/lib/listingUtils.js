@@ -114,6 +114,8 @@ export const MEMBERSHIP_STRIPE_URL = 'https://buy.stripe.com/00w7sL4pl31d6MC6a24
 export const MEMBERSHIP_STRIPE_PRICE = '€15'
 // Název, který rodič uvidí na platební stránce a na výpisu z banky.
 export const MEMBERSHIP_STRIPE_SELLER = 'Yoga Therapy Moment'
+// KvK prodejce (Lucka), ukazuje se v patičce. Povinný údaj u placeného webu v NL.
+export const MEMBERSHIP_STRIPE_SELLER_KVK = '66686024'
 
 // Prosincová sleva (prvních 100 platících rodin, pak zpět na MEMBERSHIP_PRICE).
 // Všude, kde appka ukazuje cenu, bere ji odsud. Až sleva skončí: MEMBERSHIP_STRIPE_URL
