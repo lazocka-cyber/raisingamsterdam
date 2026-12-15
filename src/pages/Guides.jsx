@@ -320,6 +320,24 @@ const SECTIONS = [
     ],
   },
   {
+    emoji: '🤒',
+    title: 'When your child is sick',
+    intro:
+      'Can your child go to daycare today, which leave you get from work, and who can step in when you have to be at the office.',
+    points: [
+      'The RIVM advises daycares not to keep children away for colds, flu, chickenpox, hand-foot-mouth or impetigo. Measles is the clear exception.',
+      'Fever has no national rule: every daycare writes its own sickness policy (ziektebeleid). Read it and ask about it at the intake. In a daycare, fever means 38 °C or higher.',
+      'Daycare staff do not give paracetamol. Antibiotics from a doctor are given with a signed medicine form (medicijnverklaring).',
+      'Day 1: calamiteitenverlof, your salary continues. After that, kortdurend zorgverlof: up to 2× your weekly hours per 12 months, at least 70% pay, if nobody else can care.',
+      'Evenings and weekends: Huisartsenposten Amsterdam, 088 00 30 600. Always call first. Life-threatening: 112.',
+      'No grandparents nearby? Get to know a babysitter in a healthy week, or post an SOS on RaisingAmsterdam on the day itself.',
+    ],
+    links: [
+      { label: 'When your child is sick: full guide with the daycare table', url: '/guides/sick-child-daycare-amsterdam.html' },
+      { label: 'Infectious diseases A to Z for childcare (RIVM KIDDI, Dutch)', url: 'https://kiddi.rivm.nl/infectieziekten-abc' },
+    ],
+  },
+  {
     emoji: '📋',
     title: 'Getting set up: paperwork & waiting lists',
     intro:

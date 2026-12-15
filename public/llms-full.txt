@@ -19,6 +19,7 @@ The content is written by a childcare professional based in Amsterdam. It is pra
 - [International schools in Amsterdam & Amstelveen](https://raisingamsterdam.com/guides/international-schools-amsterdam.html): Subsidised Dutch International Schools (DIS) versus private international schools, the three admission conditions for subsidised schools, 2026/27 fees for AICS, Amstelland International School, ISA and the British School of Amsterdam, waiting lists and when to apply, bilingual Dutch primary schools (up to 50% English since 1 August 2026) and newcomer classes for children who do not speak Dutch.
 - [Vrije school (Waldorf) in Amsterdam](https://raisingamsterdam.com/guides/vrije-school-waldorf-amsterdam.html): All seven Waldorf (vrije) primary schools in Amsterdam, how the central registration and lottery work including the city-wide priority at five of them, 2026/27 deadlines, the voluntary parent contribution, what is different in the classroom, Waldorf toddler groups and Waldorf secondary school.
 - [Babysitter rates in Amsterdam: pay, rules and how to choose](https://raisingamsterdam.com/guides/babysitting-amsterdam-rates-rules.html): What babysitters in Amsterdam ask per hour (around €20 for an experienced adult sitter; most listings on RaisingAmsterdam state €15 to €23, November 2026), the Dutch minimum wage per age from 1 July 2026 (€14.99 for 21+) plus 8% holiday pay, the Regeling dienstverlening aan huis for babysitting at home under 4 days a week, why there is no kinderopvangtoeslag for a babysitter, VOG and references, last-minute SOS help and tips for babysitters.
+- [When your child is sick in Amsterdam](https://raisingamsterdam.com/guides/sick-child-daycare-amsterdam.html): Whether a sick child may go to Dutch daycare (RIVM advice for colds, chickenpox, hand-foot-mouth, impetigo, stomach flu, measles; fever is up to each daycare's ziektebeleid), calamiteitenverlof and kortdurend zorgverlof (2x weekly hours per 12 months, at least 70% pay), who can watch a sick child the same day (babysitter, SOS request), and the Amsterdam huisartsenpost 088 00 30 600.
 - [Childcare in the Netherlands (full guide)](https://raisingamsterdam.com/childcare-guide.html): Long-form printable guide to Dutch childcare from start to finish.
 - [Guides hub in the app](https://raisingamsterdam.com/guides): The same guides inside the RaisingAmsterdam web app.
 
@@ -744,3 +745,98 @@ On RaisingAmsterdam
 - Can I ask for a VOG? Yes. The sitter applies personally, €41.35 at the municipality.
 - How do I find an English-speaking sitter? Filter the listings by language. In November 2026, 25 of the 29 babysitters list English.
 Good to know: this is friendly orientation, not legal or tax advice. Wage amounts and rules change, so always check the official source linked in each section before you act on it.
+
+
+---
+
+<!-- When your child is sick in Amsterdam: daycare, leave and same-day care -->
+Source: https://raisingamsterdam.com/guides/sick-child-daycare-amsterdam.html
+
+# When your child is sick: daycare, work and same-day care
+It is 7:30, your toddler has a hot forehead and you have a meeting at 9. Here is what Dutch daycares actually allow, what your employer has to give you, and who can step in today.
+
+## 🧸 Can my child go to daycare today?
+This surprises many parents who grew up elsewhere: the Dutch health institute RIVM advises daycares not to send children home for most common infections. By the time you see the spots, the rest of the group has usually been exposed already.
+- What your child has
+- RIVM advice to daycares
+- Good to know
+- Cold, cough, flu (luchtweginfectie)
+- No need to keep the child away
+- A runny nose alone is normal in a daycare winter.
+- Chickenpox (waterpokken)
+- No need to keep the child away
+- Contagious from about 2 days before the spots until most blisters have crusted.
+- Hand, foot and mouth (hand-voet-mondziekte)
+- No need to keep the child away
+- Painful mouth sores can make eating and drinking hard. That is the real reason to stay home.
+- Impetigo (krentenbaard)
+- No need to keep the child away
+- Not contagious once the blisters are dry, or one day after starting antibiotics.
+- Diarrhoea and vomiting
+- Back when the child feels well again
+- Most children with stomach flu feel too ill for a day in a group anyway.
+- Scarlet fever (roodvonk), fifth disease, head lice
+- No need to keep the child away
+- With scarlet fever the GGD can advise waiting until antibiotics have started.
+- Measles (mazelen)
+- Stays home until 4 days after the rash starts
+- The one clear exception. Call your GP first and tell the daycare.
+- Fever has no national rule. Each daycare writes its own sickness policy (ziektebeleid), and that policy is what counts on the doorstep. Read it and ask about it at the intake meeting, not on the first sick morning.
+- In a daycare, fever means 38 °C or higher. Fever is the main reason staff ask you to come: a child with a fever may not be put to sleep in the sleeping room (slaapkamer) without someone watching, and in a busy group nobody can sit next to one sleeping child for two hours.
+- The question a daycare really asks is simple: can this child take part in a normal day? Eating, drinking, playing, napping with the group. A child who only wants to lie on someone's lap needs more one-on-one care than a group of twelve allows, even with a "harmless" virus.
+- Paracetamol: daycare staff do not give it. Antibiotics prescribed by a doctor are different: you sign a medicine form (medicijnverklaring) and the staff give the doses during the day.
+Official sources
+- Infectious diseases A to Z for childcare (RIVM KIDDI, in Dutch)
+- Chickenpox and childcare (RIVM KIDDI, in Dutch)
+- Measles and childcare (RIVM KIDDI, in Dutch)
+- Hygiene guideline for childcare (RIVM, in Dutch)
+From the daycare side: about that morning paracetamol. If your child had a fever yesterday, it will often be back today. Giving paracetamol before drop-off and saying nothing rarely works. An experienced leidster notices within a few hours: once the paracetamol wears off the child cries, does not want to eat, the fever climbs again, and the child cannot nap in the sleeping room. A suppository shows at the first nappy change. So just say it at the door: "She had a fever yesterday and got paracetamol at 7." Staff can then keep an eye on her, and you are not surprised by the phone call at 11.
+
+## 📞 Daycare calls: "please come and pick her up"
+- The call often comes late in the morning, after staff have watched your child get quieter and quieter. Staff do not call lightly. The usual reasons are fever, or a child who is clearly ill without one, for example vomiting again and again and not keeping down drinks or food.
+- Go as soon as you reasonably can, and say honestly when you will be there. If you really cannot leave, tell them who will come instead. Most daycares only hand a child to people on your list, so add a backup person to that list now, while everyone is healthy.
+- On the way, think about tomorrow. Most viruses take more than one day, and the second morning is where the planning usually breaks down.
+
+## 💼 Your leave from work
+Dutch law gives every employee two kinds of leave for a sick child. Your collective agreement (cao) can be more generous, so check that too.
+- Leave
+- When
+- How long
+- Pay
+- Calamiteitenverlof (emergency leave)
+- Sudden situations, like picking up a child who became sick, or arranging care for tomorrow
+- As long as needed: a few hours to a few days, no yearly maximum
+- Your salary continues
+- Kortdurend zorgverlof (short-term care leave)
+- Your child needs care and you are the only one who can give it
+- Up to 2× your weekly hours per 12 months (32 hours a week = 64 hours)
+- At least 70% of your salary, never below the minimum wage
+- Langdurend zorgverlof (long-term care leave)
+- Serious or long illness, ask in writing 2 weeks ahead
+- Up to 6× your weekly hours per 12 months
+- Unpaid by law
+- Tell your employer as soon as possible. Your employer may not refuse a reasonable request for calamiteitenverlof, and can refuse zorgverlof only when it would cause serious problems for the business.
+- The usual pattern: day 1 is calamiteitenverlof, from day 2 it becomes kortdurend zorgverlof if your child still needs you at home.
+- "The only one who can give care" matters. If your partner is home or someone else can step in, you have no legal right to zorgverlof. Many couples split the days: one parent takes the morning, the other the afternoon.
+Official sources
+- Taking calamiteitenverlof (Rijksoverheid, in Dutch)
+- My child is sick: do I get care leave? (Rijksoverheid, in Dutch)
+- How long care leave lasts (Rijksoverheid, in Dutch)
+
+## 🧑‍🍼 Who watches a sick child when you have to work?
+- Most Dutch families call a grandparent. Many international families in Amsterdam have no grandparent within a two-hour flight, which is exactly why a sick week feels so much harder here.
+- A babysitter at home is often the calmest option for a child who is not too ill: own bed, own toys, no group. Be honest about the symptoms when you ask. Some sitters are happy to care for a child with a cold or chickenpox, others prefer not to, for example when they are pregnant.
+- Leave a short note: what your child has, when the last paracetamol was given and how much, what they ate and drank, your phone number and the GP's number. A thermometer on the kitchen table saves a lot of searching.
+- Find your sitter before you need one. One trial evening in a healthy week means the sitter already knows your home and your child when the sick morning comes.
+- Need someone today? Post an SOS request on RaisingAmsterdam. Babysitters nearby get a notification on their phone and can contact you directly.
+
+## 🩺 When to call the doctor
+- During the day, call your own huisarts (GP), preferably early in the morning.
+- Evenings, nights, weekends and public holidays: Huisartsenposten Amsterdam, 088 00 30 600. Weekdays from 17:00 to 08:00, weekends and holidays all day. Always call first: you cannot walk in. Keep your child's ID or BSN ready.
+- In a life-threatening situation: 112.
+- Call straight away for a baby under 3 months with a fever, a child who is very hard to wake, breathes fast or with effort, has blue or grey lips, spots that do not fade when you press a glass on them, drinks less than half of normal, or has had no wet nappy for 12 hours. Also call if the fever lasts more than 5 days, or if your gut tells you something is wrong.
+Sources
+- Huisartsenposten Amsterdam
+- My child has a fever: what to do, when to call (Thuisarts, in Dutch)
+- My child is sick: what to watch for (Thuisarts, in Dutch)
+Good to know: this is practical orientation, not medical advice. When you are worried about your child, call your GP or the huisartsenpost. Your daycare's own sickness policy and your cao can differ from the general rules above.

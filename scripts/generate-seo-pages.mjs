@@ -49,6 +49,7 @@ const pages = [
       ['Child and baby first aid', '/guides/child-first-aid.html'],
       ['Peuterspeelzaal and voorschool', '/guides/peuterspeelzaal-voorschool-amsterdam.html'],
       ['Swimming and the zwemdiploma', '/guides/swimming-and-zwemdiploma.html'],
+      ['When your child is sick: daycare, leave and same-day care', '/guides/sick-child-daycare-amsterdam.html'],
     ],
   },
   {
