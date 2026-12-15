@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-import { waNumber } from '../lib/listingUtils'
+import { postcodeArea, waNumber } from '../lib/listingUtils'
 import NotifyButton from '../components/NotifyButton'
 import LinkifiedText from '../components/LinkifiedText'
 import { LANG, t, tr } from '../i18n'
@@ -68,7 +68,7 @@ function SosCard({ sos, isOwner, onClose, onDelete, busy, user, hasListing }) {
   const when = [isToday(sos.needed_date) ? t('Today') : formatDate(sos.needed_date), sos.needed_time]
     .filter(Boolean)
     .join(' · ')
-  const where = [sos.area, sos.postcode].filter(Boolean).join(' · ')
+  const where = [sos.area, postcodeArea(sos.postcode)].filter(Boolean).join(' · ')
 
   return (
     <div className="sos-card">

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-import { LISTING_COLUMNS } from '../lib/listingUtils'
+import { LISTING_COLUMNS, postcodeArea } from '../lib/listingUtils'
 import { getAttribution } from '../lib/tracking.js'
 import { buzz, playTada } from '../lib/attention.js'
 import ParticleHeader from '../components/ParticleHeader'
@@ -583,7 +583,7 @@ export default function PostListing() {
         title: title.trim(),
         category,
         description: description.trim() || null,
-        postcode: postcode.trim(),
+        postcode: postcodeArea(postcode),
         location: neighbourhood.trim() || null,
         price: finalPrice,
         experience_years: experienceYears === '' ? null : Number(experienceYears),
@@ -676,7 +676,7 @@ export default function PostListing() {
         title: title.trim(),
         category,
         description: description.trim() || null,
-        postcode: postcode.trim(),
+        postcode: postcodeArea(postcode),
         location: neighbourhood.trim() || null,
         price: priceNegotiable ? NEGOTIABLE_PRICE : price.trim() || null,
         experience_years: experienceYears === '' ? null : Number(experienceYears),
@@ -1025,7 +1025,7 @@ export default function PostListing() {
                 type="text"
                 value={postcode}
                 onChange={(e) => setPostcode(e.target.value)}
-                placeholder="1234 AB"
+                placeholder="1012"
                 className="pl-input"
               />
             </label>
@@ -1228,7 +1228,7 @@ export default function PostListing() {
                 type="text"
                 value={postcode}
                 onChange={(e) => setPostcode(e.target.value)}
-                placeholder="1234 AB"
+                placeholder="1012"
                 className={inputClass('postcode')}
               />
               <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>

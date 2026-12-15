@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
-import { BADGE, EXPERIENCE_LABELS, formatPrice, LISTING_COLUMNS, openListingContact } from '../lib/listingUtils'
+import { BADGE, EXPERIENCE_LABELS, formatPrice, LISTING_COLUMNS, openListingContact, postcodeArea } from '../lib/listingUtils'
 import { Stars } from '../components/Stars'
 import ReviewsSection from '../components/ReviewsSection'
 import LinkifiedText from '../components/LinkifiedText'
@@ -171,7 +171,7 @@ export default function ListingDetail() {
   }, [id])
 
   const area = listing
-    ? [listing.location, listing.postcode].filter(Boolean).join(' | ')
+    ? [listing.location, postcodeArea(listing.postcode)].filter(Boolean).join(' | ')
     : ''
   const experienceLabel =
     listing && listing.experience_years != null

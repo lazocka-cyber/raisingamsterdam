@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { t } from '../i18n'
+import { postcodeArea } from '../lib/listingUtils'
 
 const RED = '#ef4444'
 const GREEN = '#34d399'
@@ -99,7 +100,7 @@ export default function PostSos() {
       const { error: dbError } = await supabase.from('sos_requests').insert({
         user_id: user?.id ?? null,
         area: area.trim() || null,
-        postcode: postcode.trim() || null,
+        postcode: postcodeArea(postcode) || null,
         child_age: childAge || null,
         needed_date: neededDate,
         needed_time: neededTime.trim() || null,
@@ -187,7 +188,7 @@ export default function PostSos() {
               type="text"
               value={postcode}
               onChange={(e) => setPostcode(e.target.value)}
-              placeholder="1234 AB"
+              placeholder="1012"
               style={inputStyle}
             />
           </label>

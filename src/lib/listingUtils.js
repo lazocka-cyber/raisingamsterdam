@@ -6,6 +6,15 @@ import { t } from '../i18n'
 // Explicit list of listing columns the app reads — deliberately EXCLUDES `phone`.
 // The phone number is private and is fetched on demand via the get_listing_contact
 // RPC (members / the owner only), never sent in the public listing rows.
+// Privacy (security review 15. 12. 2026): a full Dutch postcode ("1012 AB")
+// points to one street, so only the 4 digits are stored and shown. The
+// database trims it too (supabase/postcode_4_digits_2026_12_15.sql).
+export function postcodeArea(value) {
+  const s = (value ?? '').trim()
+  const m = s.match(/^(\d{4})\s*[A-Za-z]{0,2}$/)
+  return m ? m[1] : s
+}
+
 export const LISTING_COLUMNS =
   'id, user_id, title, description, category, price, location, contact_email, created_at, postcode, languages, experience_years, availability, age_groups, photo_url'
 
