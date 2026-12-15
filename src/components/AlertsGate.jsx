@@ -124,7 +124,7 @@ function IphoneSteps() {
           {tr('Tap <0>Share</0> in the Safari bar at the bottom', (c) => <b className="text-white">{c}</b>)}
           <br />
           <span className="text-white/60" style={{ fontSize: 13 }}>
-            {tr('Newer iPhones: tap <0>···</0> first, then <1>Share</1>', (c) => <b>{c}</b>, (c) => <b>{c}</b>)}
+            {tr('Newer iPhones: tap the address at the bottom, then <0>···</0>, then <1>Share</1>', (c) => <b>{c}</b>, (c) => <b>{c}</b>)}
           </span>
         </span>
       </div>
@@ -272,16 +272,19 @@ export default function AlertsGate() {
           style={{
             marginTop: 14,
             display: 'inline-block',
-            background: 'rgba(52,211,153,0.14)',
-            border: '1px solid rgba(52,211,153,0.5)',
-            color: '#6ee7b7',
-            borderRadius: 999,
-            padding: '7px 14px',
+            background: 'rgba(251,191,36,0.14)',
+            border: '1px solid rgba(251,191,36,0.55)',
+            color: '#fcd34d',
+            borderRadius: 14,
+            padding: '8px 14px',
             fontSize: 14,
             fontWeight: 600,
+            lineHeight: 1.45,
           }}
         >
-          {t('🔔 Listings with alerts on get a badge and show higher in the list')}
+          {onIphoneBrowser
+            ? t('⚠️ Without RaisingAmsterdam on your home screen as a web app, you miss its most important feature: alerts.')
+            : t('⚠️ Without alerts you miss the most important feature of RaisingAmsterdam.')}
         </p>
 
         {onIphoneBrowser ? (
