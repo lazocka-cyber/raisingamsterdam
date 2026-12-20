@@ -31,7 +31,7 @@ The content is written by a childcare professional based in Amsterdam. It is pra
 
 ## About
 
-- [Membership](https://raisingamsterdam.com/membership): What membership includes and how it works.
+- [Membership](https://raisingamsterdam.com/membership): One-time payment, no subscription, kept forever: €15 for the first 100 families, then €24.95 (incl. VAT). Paid securely with Stripe on raisingamsterdam.com (iDEAL, card or Apple Pay); payments are handled by Yoga Therapy Moment (KvK 66686024), Amsterdam. Membership unlocks direct WhatsApp contact with babysitters and local family services, and SOS requests. Browsing and posting your own listing or request is free.
 - [Register and babysitter tutorial](https://raisingamsterdam.com/register): Create an account and join the community. This page also includes a 2-minute video showing babysitters how to publish a listing from start to finish.
 
 ## Topics covered

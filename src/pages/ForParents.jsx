@@ -96,7 +96,7 @@ export default function ForParents() {
                   }}
                 >
                   {tr(
-                    '<0>December offer:</0> {now} once instead of <1>{full}</1>, for the first 100 families.',
+                    '<0>First 100 families:</0> {now} once instead of <1>{full}</1>.',
                     (c) => <b style={{ color: GREEN }}>{c}</b>,
                     (c) => <s className="text-white/60">{c}</s>,
                     { now: MEMBERSHIP_NOW_PRICE, full: MEMBERSHIP_PRICE },

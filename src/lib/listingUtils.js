@@ -127,13 +127,13 @@ export const MEMBERSHIP_STRIPE_SELLER = 'Yoga Therapy Moment'
 export const MEMBERSHIP_STRIPE_SELLER_KVK = '66686024'
 export const MEMBERSHIP_STRIPE_SELLER_URL = 'https://yogatherapymoment.com/'
 
-// Prosincová sleva (prvních 100 platících rodin, pak zpět na MEMBERSHIP_PRICE).
+// Sleva pro prvních 100 rodin, bez názvu měsíce (Zdeny 21. 12. 2026) (prvních 100 platících rodin, pak zpět na MEMBERSHIP_PRICE).
 // Všude, kde appka ukazuje cenu, bere ji odsud. Až sleva skončí: MEMBERSHIP_STRIPE_URL
 // přepnout na odkaz s plnou cenou a MEMBERSHIP_OFFER_ON nastavit na false.
 export const MEMBERSHIP_OFFER_ON = Boolean(MEMBERSHIP_STRIPE_URL)
 export const MEMBERSHIP_NOW_PRICE = MEMBERSHIP_OFFER_ON ? MEMBERSHIP_STRIPE_PRICE : MEMBERSHIP_PRICE
-export const MEMBERSHIP_OFFER_SHORT = t('December offer, then {price}', { price: MEMBERSHIP_PRICE })
-export const MEMBERSHIP_OFFER_LONG = t('December offer for the first 100 families. After that {price}.', { price: MEMBERSHIP_PRICE })
+export const MEMBERSHIP_OFFER_SHORT = t('First 100 families, then {price}', { price: MEMBERSHIP_PRICE })
+export const MEMBERSHIP_OFFER_LONG = t('Offer for the first 100 families. After that {price}.', { price: MEMBERSHIP_PRICE })
 
 export function stripeCheckoutUrl(userId) {
   if (!MEMBERSHIP_STRIPE_URL || !userId) return null

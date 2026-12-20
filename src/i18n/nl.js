@@ -50,9 +50,9 @@ export default {
   today: 'vandaag',
   yesterday: 'gisteren',
   '{n} days ago': '{n} dagen geleden',
-  'December offer, then {price}': 'decemberaanbieding, daarna {price}',
-  'December offer for the first 100 families. After that {price}.':
-    'Decemberaanbieding voor de eerste 100 gezinnen. Daarna {price}.',
+  'First 100 families, then {price}': 'eerste 100 gezinnen, daarna {price}',
+  'Offer for the first 100 families. After that {price}.':
+    'Aanbieding voor de eerste 100 gezinnen. Daarna {price}.',
   'Unlocking contact is for members. Please activate your membership first.':
     'Contact opnemen is voor leden. Activeer eerst je lidmaatschap.',
   'This listing has no contact number yet.': 'Dit profiel heeft nog geen telefoonnummer.',
@@ -67,8 +67,8 @@ export default {
   'Tell us your neighbourhood, days and your kids’ ages. Babysitters who can help reply, and you choose who to message.':
     'Vertel ons je buurt, de dagen en de leeftijd van je kinderen. Oppassen die kunnen helpen reageren, en jij kiest wie je een bericht stuurt.',
   'Post your free request →': 'Plaats je gratis oproep →',
-  '<0>December offer:</0> {now} once instead of <1>{full}</1>, for the first 100 families.':
-    '<0>Decemberaanbieding:</0> eenmalig {now} in plaats van <1>{full}</1>, voor de eerste 100 gezinnen.',
+  '<0>First 100 families:</0> {now} once instead of <1>{full}</1>.':
+    '<0>Eerste 100 gezinnen:</0> eenmalig {now} in plaats van <1>{full}</1>.',
   'Free to post · {price} once to message · No subscription':
     'Gratis plaatsen · eenmalig {price} om te berichten · Geen abonnement',
   Babysitters: 'Oppassen',
@@ -300,8 +300,8 @@ export default {
   'Could not verify your key right now. Please try again.':
     'Je sleutel kon nu niet worden gecontroleerd. Probeer het opnieuw.',
   'Unlock contact': 'Ontgrendel contact',
-  '<0>{now} once</0> for the first 100 families this December (then {full}), incl. VAT — no subscription, no recurring fees.':
-    '<0>Eenmalig {now}</0> voor de eerste 100 gezinnen in december (daarna {full}), incl. btw. Geen abonnement, geen terugkerende kosten.',
+  '<0>{now} once</0> for the first 100 families (then {full}), incl. VAT — no subscription, no recurring fees.':
+    '<0>Eenmalig {now}</0> voor de eerste 100 gezinnen (daarna {full}), incl. btw. Geen abonnement, geen terugkerende kosten.',
   '<0>{full} once</0>, incl. VAT — no subscription, no recurring fees.':
     '<0>Eenmalig {full}</0>, incl. btw. Geen abonnement, geen terugkerende kosten.',
   'Membership unlocks:': 'Met het lidmaatschap kun je:',

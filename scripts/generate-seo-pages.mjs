@@ -13,6 +13,32 @@ const sharedLinks = [
   ['Join RaisingAmsterdam', '/register'],
 ]
 
+// Structured data for the membership page: the price a parent pays today
+// (first 100 families). Seller = the business that takes the Stripe payments.
+function membershipJsonLd({ url, name, description, image }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description,
+    image,
+    brand: { '@type': 'Brand', name: 'RaisingAmsterdam' },
+    offers: {
+      '@type': 'Offer',
+      url,
+      price: '15.00',
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: 'Yoga Therapy Moment',
+        url: 'https://yogatherapymoment.com/',
+        address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
+      },
+    },
+  }
+}
+
 const pages = [
   {
     path: 'listings',
@@ -70,12 +96,12 @@ const pages = [
     title: 'Find a babysitter in Amsterdam | Post a free request | RaisingAmsterdam',
     description: 'Post your neighbourhood, days and your kids\' ages for free. Babysitters in Amsterdam reply and you choose who to message. One payment, no subscription.',
     heading: 'Post once. Babysitters in Amsterdam come to you.',
-    copy: 'Parents in Amsterdam post a free request. Babysitters who can help reply. One payment of 24.95 euro unlocks WhatsApp for every babysitter and family service, with no subscription.',
+    copy: 'Parents in Amsterdam post a free request. Babysitters who can help reply. One payment of €15 for the first 100 families (then €24.95) unlocks WhatsApp for every babysitter and family service, with no subscription.',
     nl: {
       title: 'Oppas vinden in Amsterdam | Plaats een gratis oproep | RaisingAmsterdam',
       description: 'Plaats gratis je buurt, de dagen en de leeftijd van je kinderen. Oppassen in Amsterdam reageren en jij kiest wie je een bericht stuurt. Eén betaling, geen abonnement.',
       heading: 'Plaats één oproep. Oppassen in Amsterdam komen naar jou.',
-      copy: 'Ouders in Amsterdam plaatsen een gratis oproep. Oppassen die kunnen helpen reageren. Met één betaling van 24,95 euro ontgrendel je WhatsApp voor elke oppas en dienst voor gezinnen, zonder abonnement.',
+      copy: 'Ouders in Amsterdam plaatsen een gratis oproep. Oppassen die kunnen helpen reageren. Met één betaling van €15 voor de eerste 100 gezinnen (daarna €24,95) ontgrendel je WhatsApp voor elke oppas en dienst voor gezinnen, zonder abonnement.',
     },
   },
   {
@@ -92,16 +118,43 @@ const pages = [
     },
   },
   {
+    // Price and payment facts for crawlers and AI (Zdeny 21. 12. 2026). Keep in
+    // sync with src/lib/listingUtils.js: when the first-100 offer ends, change
+    // the copy, the description and the price in membershipJsonLd.
     path: 'membership',
-    title: 'RaisingAmsterdam membership for expat parents',
-    description: 'See how RaisingAmsterdam membership unlocks direct contact with babysitters, services and other parents in Amsterdam.',
+    title: 'RaisingAmsterdam membership: one-time payment, no subscription',
+    description: 'RaisingAmsterdam membership unlocks direct WhatsApp contact with babysitters and family services in Amsterdam. One-time €15 for the first 100 families, then €24.95. No subscription. Pay securely with Stripe.',
     heading: 'RaisingAmsterdam membership',
-    copy: 'Join the community for free, browse local listings and meetups, and choose when you want to unlock direct contact.',
+    copy: [
+      'RaisingAmsterdam membership is a one-time payment, not a subscription. You pay once and keep it forever.',
+      'The first 100 families pay €15. After that the price is €24.95 (incl. VAT).',
+      'You pay securely with Stripe on raisingamsterdam.com (iDEAL, card or Apple Pay). Payments are handled by Yoga Therapy Moment (KvK 66686024), Amsterdam.',
+      'Membership unlocks direct WhatsApp contact with babysitters and local family services, and lets you send SOS requests.',
+      'Browsing listings and posting your own listing or request is free.',
+    ],
+    jsonLd: membershipJsonLd({
+      url: `${SITE}/membership`,
+      name: 'RaisingAmsterdam membership',
+      description: 'One-time membership for parents in Amsterdam, no subscription. Unlocks direct WhatsApp contact with babysitters and local family services, and SOS requests. €15 for the first 100 families, then €24.95 (incl. VAT).',
+      image: `${SITE}/og-image.jpg`,
+    }),
     nl: {
-      title: 'RaisingAmsterdam lidmaatschap voor ouders in Amsterdam',
-      description: 'Lees hoe het lidmaatschap van RaisingAmsterdam direct contact ontgrendelt met oppassen, diensten en andere ouders in Amsterdam.',
+      title: 'RaisingAmsterdam lidmaatschap: eenmalige betaling, geen abonnement',
+      description: 'Het lidmaatschap van RaisingAmsterdam ontgrendelt direct contact via WhatsApp met oppassen en diensten voor gezinnen in Amsterdam. Eenmalig €15 voor de eerste 100 gezinnen, daarna €24,95. Geen abonnement. Veilig betalen met Stripe.',
       heading: 'RaisingAmsterdam lidmaatschap',
-      copy: 'Meld je gratis aan, bekijk lokale profielen en bijeenkomsten, en kies zelf wanneer je direct contact wilt ontgrendelen.',
+      copy: [
+        'Het lidmaatschap van RaisingAmsterdam is een eenmalige betaling, geen abonnement. Je betaalt één keer en houdt het voor altijd.',
+        'De eerste 100 gezinnen betalen €15. Daarna is de prijs €24,95 (incl. btw).',
+        'Je betaalt veilig met Stripe op raisingamsterdam.com (iDEAL, kaart of Apple Pay). Betalingen worden verwerkt door Yoga Therapy Moment (KvK 66686024), Amsterdam.',
+        'Met het lidmaatschap stuur je oppassen en lokale diensten voor gezinnen direct een bericht op WhatsApp en kun je SOS-oproepen sturen.',
+        'Profielen bekijken en zelf een profiel of oproep plaatsen is gratis.',
+      ],
+      jsonLd: membershipJsonLd({
+        url: `${SITE}/nl/membership`,
+        name: 'RaisingAmsterdam lidmaatschap',
+        description: 'Eenmalig lidmaatschap voor ouders in Amsterdam, geen abonnement. Ontgrendelt direct contact via WhatsApp met oppassen en lokale diensten voor gezinnen, en SOS-oproepen. €15 voor de eerste 100 gezinnen, daarna €24,95 (incl. btw).',
+        image: `${SITE}/og-image-nl.jpg`,
+      }),
     },
   },
   {
@@ -162,7 +215,7 @@ function hreflangLinks(page) {
 }
 
 function dutchPage(page) {
-  return { ...page, ...page.nl, path: `nl/${page.path}`, lang: 'nl', hreflang: hreflangLinks(page), links: undefined, jsonLd: undefined }
+  return { ...page, ...page.nl, path: `nl/${page.path}`, lang: 'nl', hreflang: hreflangLinks(page), links: undefined, jsonLd: page.nl.jsonLd }
 }
 
 function replaceHead(html, page, robots = 'index, follow, max-snippet:-1, max-image-preview:large') {
@@ -210,7 +263,8 @@ function renderFallback(page) {
   const links = [...(page.links || []), ...(page.lang === 'nl' ? sharedLinksNl : sharedLinks)]
     .map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`)
     .join('')
-  return `<main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.copy)}</p><nav aria-label="RaisingAmsterdam pages"><ul>${links}</ul></nav></main>`
+  const copy = [page.copy].flat().map((text) => `<p>${escapeHtml(text)}</p>`).join('')
+  return `<main><h1>${escapeHtml(page.heading)}</h1>${copy}<nav aria-label="RaisingAmsterdam pages"><ul>${links}</ul></nav></main>`
 }
 
 function setRoot(html, content) {

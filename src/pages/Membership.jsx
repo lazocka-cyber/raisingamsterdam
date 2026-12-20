@@ -235,7 +235,7 @@ export default function Membership() {
       <p className="mt-2 text-white/60">
         {stripeUrl ? (
           tr(
-            '<0>{now} once</0> for the first 100 families this December (then {full}), incl. VAT — no subscription, no recurring fees.',
+            '<0>{now} once</0> for the first 100 families (then {full}), incl. VAT — no subscription, no recurring fees.',
             (c) => <strong className="text-white">{c}</strong>,
             { now: MEMBERSHIP_STRIPE_PRICE, full: MEMBERSHIP_PRICE },
           )
