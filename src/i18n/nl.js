@@ -114,6 +114,13 @@ export default {
     'Incl. btw. Je betaalt pas als je iemand een bericht wilt sturen.',
   'See babysitters': 'Bekijk oppassen',
 
+  // ── Share card on the home page (ShareCard) ──────────────────────────────
+  'Know someone who could use this?': 'Ken je iemand die dit kan gebruiken?',
+  'Pass it on to friends or family.': 'Stuur het door aan vrienden of familie.',
+  'Share': 'Deel',
+  'Copied': 'Gekopieerd',
+  'Copy this address:': 'Kopieer dit adres:',
+
   // ── SOS card (SosSpotlight) ──────────────────────────────────────────────
   'Post an SOS': 'Plaats een SOS',
   'Their phones ping': 'Hun telefoon gaat af',

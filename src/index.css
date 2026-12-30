@@ -387,15 +387,66 @@ body {
   font-weight: 600;
   margin-top: 3px;
 }
-.home-sos__btn {
+.home-sos__btn,
+.home-share__btn {
+  position: relative;
   flex: none;
-  background: linear-gradient(90deg, #ef4444, #f97316);
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
   font-weight: 800;
   font-size: 15px;
   border-radius: 999px;
   padding: 9px 16px;
   white-space: nowrap;
+}
+.home-sos__btn {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+  color: white;
+}
+.home-share__btn {
+  background: #a78bfa;
+  color: #1b1440;
+  cursor: pointer;
+}
+.home-share__btn:active {
+  transform: scale(0.96);
+}
+/* Waves leave the SOS button; half a beat later the arrow on Share hops. Never both at once. */
+.home-sos__btn::before,
+.home-sos__btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid #fb7a3c;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  animation: home-sos-wave 2.6s ease-out infinite;
+}
+.home-sos__btn::after {
+  animation-delay: 0.5s;
+}
+.home-share__btn--hop svg {
+  animation: home-share-hop 2.6s ease-in-out 1.3s infinite;
+}
+@keyframes home-sos-wave {
+  0% { transform: scale(1); opacity: 0.9; }
+  55%, 100% { transform: scale(1.16, 1.5); opacity: 0; }
+}
+@keyframes home-share-hop {
+  0%, 40%, 100% { transform: translateY(0); }
+  12% { transform: translateY(-6px); }
+  22% { transform: translateY(0); }
+  30% { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-sos__btn::before,
+  .home-sos__btn::after,
+  .home-share__btn--hop svg {
+    animation: none;
+  }
 }
 .home-label {
   margin-top: 26px;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import LogoBall from '../components/LogoBall'
+import ShareCard from '../components/ShareCard'
 import { supabase } from '../lib/supabase'
 import { formatPrice } from '../lib/listingUtils'
 import { t, tr } from '../i18n'
@@ -100,7 +101,7 @@ export default function Home() {
             color="#06301f"
           />
 
-          {/* SOS — on the first screen, calm: same background as the page, only the button is orange */}
+          {/* SOS, on the first screen: same background as the page, orange waves leave the button */}
           <div className="home-sos">
             <span>
               <span className="home-sos__title">{t('Need a babysitter today?')}</span>
@@ -110,6 +111,8 @@ export default function Home() {
               {t('Send SOS')}
             </Link>
           </div>
+
+          <ShareCard />
 
           {/* fixed room for the three cards, so the page does not jump when they arrive */}
           <div className="home-sitters">
